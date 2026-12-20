@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Magnetwirkung des Stroms
+description: "Zeigen, dass Strom ein Magnetfeld erzeugt, und den Elektromagneten erklären."
+competencies: [magnetwirkung-strom]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du zeigen, dass Strom ein Magnetfeld erzeugt, und erklären, wie ein Elektromagnet funktioniert. Auf der Seite davor hast du gesehen, dass ein Stromkreis geschlossen sein muss. Du kennst die Kompassnadel und das Feld eines Magneten.
+      - type: text
+        text: |
+          Das Bild zeigt von oben auf ein Blatt, durch das ein Draht senkrecht hindurchgeht. Der Punkt im Kreis heißt: Der Strom kommt aus dem Bild heraus. Ein Kreuz hieße: Er geht in das Bild hinein. Die Erde zieht die Nadeln nach oben. Schalte den Strom ein und aus und kehre ihn um. Was machen die Nadeln?
+      - type: vue-component
+        id: draht-ausprobieren
+        component: Feldbild
+        props:
+          name: Ein Draht, durch den der Strom aus dem Bild kommt, umgeben von Kompassnadeln. Ohne Strom zeigen alle Nadeln nach oben.
+          quelle: leiter
+          darstellung: nadeln
+          hintergrund: true
+          strom: 1
+          drahtZeichen: true
+          stellbar: [schalter, strom, darstellung]
+        nojs: |
+          Ein Draht senkrecht zum Bild, Strom aus dem Bild heraus. Ohne Strom zeigen alle Nadeln nach oben, zu Norden. Mit Strom laufen die Nadeln im Kreis um den Draht, nahe dem Draht stark, weiter weg nur schwach. Kehrt man den Strom um, laufen sie in die andere Richtung.
+  - type: section
+    id: erklaerung
+    title: Strom und Magnetfeld
+    blocks:
+      - type: text
+        text: |
+          Fließt Strom durch einen Draht, ist der Draht von einem **Magnetfeld** umgeben. Man zeichnet die Feldlinien als Kreise um den Draht. Feldlinien sind ein Modell, mit dem man die Richtung des Feldes zeigt. Die Nadeln zeigen es an: Nahe dem Draht folgen sie dem Kreis, weiter weg gewinnt wieder die Erde. Ohne Strom gibt es das Feld nicht. Kehrt man den Strom um, kehrt sich der Umlaufsinn um. Der Umlaufsinn sagt, in welcher Richtung die Nadelspitzen im Kreis laufen.
+      - type: text
+        text: |
+          Die **Rechte-Hand-Regel** verbindet Strom und Feld: Der Daumen zeigt in die technische Stromrichtung (von Plus nach Minus). Die gekrümmten Finger zeigen den Umlaufsinn der Feldlinien, in den die Nadelspitzen zeigen. Kommt der Strom auf dich zu (Punkt), laufen die Nadelspitzen gegen den Uhrzeigersinn.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Nur fließender Strom erzeugt das Feld. Der Draht selbst wird nicht dauerhaft magnetisch. Beim Elektromagneten kehrt das Umpolen der Batterie die Pole um, die Stärke bleibt gleich.
+  - type: section
+    id: ausprobieren
+    title: Der Elektromagnet
+    blocks:
+      - type: text
+        text: |
+          Hier siehst du eine Spule an einer Batterie von der Seite. Die Pfeile zeigen die technische Stromrichtung. Unter der Spule steht eine Kompassnadel („Norden“ ist oben). An den Enden hängen Büroklammern. Stelle Strom, Windungen und Eisenkern ein und zähle die Büroklammern.
+      - type: vue-component
+        id: elektromagnet-ausprobieren
+        component: Spule
+        props:
+          name: Eine Spule an einer Batterie mit Büroklammern an ihren Enden und einer Kompassnadel darunter.
+          windungen: 12
+          strom: 1
+          stellbar: [strom, windungen, kern, umpolen]
+          zeigeWerte: true
+        nojs: |
+          Eine Spule mit 12 Windungen an einer Batterie, Strom 1 A, ohne Eisenkern. Sie hält eine Büroklammer. Mehr Windungen, mehr Strom und ein Eisenkern (dreifache Wirkung) lassen sie mehr Klammern halten, bis zu 12. Die Kompassnadel schlägt mit Strom zur Seite aus, ohne Strom zeigt sie nach Norden. Umpolen der Batterie lässt die Nadel zur anderen Seite ausschlagen.
+      - type: text
+        text: |
+          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. In dieser App gilt: Der Kern macht den Magneten dreimal so stark. Im Versuch wirkt ein Eisenkern oft noch viel stärker. Je mehr Windungen, je mehr Strom und mit Eisenkern, desto mehr Büroklammern hält der Magnet. Schaltet man den Strom aus, ist das Feld weg.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: strom-aus-nadeln
+        component: FeldAufgabe
+        props:
+          art: strom
+          frage: In welche Richtung fließt der Strom in jedem der beiden Drähte?
+        examples:
+          accepted:
+            - { answer: "+-", seed: 2 }
+          rejected:
+            - { answer: "-+", seed: 2 }
+      - type: vue-component
+        id: staerkster-magnet
+        component: SpuleAufgabe
+        props:
+          art: elektromagnet
+          frage: Welcher Elektromagnet hält die meisten Büroklammern?
+        examples:
+          accepted:
+            - { answer: "2", seed: 1 }
+          rejected:
+            - { answer: "0", seed: 1 }
+      - type: single-choice
+        id: batterie-umpolen
+        text: Du polst die Batterie eines Elektromagneten um. Alles andere bleibt gleich. Was ändert sich?
+        options:
+          - text: Nordpol und Südpol tauschen die Seiten, die Zahl der Klammern bleibt gleich.
+            correct: true
+            info: Die Stromrichtung kehrt sich um, darum kehrt sich das Feld um. Die Stärke hängt nur vom Betrag des Stroms ab.
+          - text: Der Magnet wird schwächer und hält weniger Klammern, weil der Strom rückwärts fließt.
+            correct: false
+            info: Rückwärts fließender Strom ist genauso stark. Nur die Richtung des Feldes ändert sich.
+          - text: Der Magnet hält gleich viele Klammern, und die Pole bleiben, wo sie waren.
+            correct: false
+            info: "Die Rechte-Hand-Regel zeigt: Kehrt sich der Strom um, kehrt sich das Feld um. Die Pole tauschen die Seiten."
+          - text: Der Magnet verliert seine Wirkung, weil Eisen nur in eine Richtung magnetisch wird.
+            correct: false
+            info: Eisen wird in beide Richtungen magnetisiert. Die Elementarmagnete ordnen sich dann anders herum.
+        explanation: Umpolen kehrt das Feld um, aber nicht seine Stärke.
+      - type: vue-component
+        id: pol-aus-nadel
+        component: SpuleAufgabe
+        props:
+          art: ablesen
+          frage: Wo liegt der Nordpol der Spule?
+        examples:
+          accepted:
+            - { answer: keiner, seed: 5 }
+          rejected:
+            - { answer: links, seed: 5 }
+      - type: true-false
+        id: feldlinien-um-draht
+        text: Die Feldlinien um einen geraden Draht, durch den Strom fließt, verlaufen entlang des Drahtes, parallel zu ihm.
+        answer: false
+        explanation: Die Feldlinien sind Kreise um den Draht, senkrecht zur Richtung des Stroms.

@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Elektromotor
+description: "Erklären, wie ein Elektromotor mit der Kraft auf einen Leiter im Magnetfeld arbeitet."
+competencies: [elektromotor]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie ein Elektromotor aus Strom Drehung macht und wozu er einen Kommutator braucht. Du weißt schon: Ein Draht mit Strom hat ein Magnetfeld, und Magnetfelder wirken aufeinander mit Kräften.
+      - type: text
+        text: |
+          Das Bild zeigt von oben auf die Drehachse eines Motors. Links steht ein Nordpol, rechts ein Südpol, dazwischen eine drehbare Leiterschleife. Ihre beiden Seiten A und B sind die Kreise. Der Punkt heißt: Strom auf dich zu. Das Kreuz heißt: Strom von dir weg. Die dicken Pfeile sind die Kräfte auf die Seiten. „Motor starten“ lässt ihn in Echtzeit laufen. In der Mitte der Schleife sitzt der Umpoler: zwei Halbringe (Kommutator) oder zwei Ringe (Schleifringe), und links und rechts je eine Bürste (Kästchen). Mit dem Regler „Stellung“ stellst du die Schleife selbst. Dreht sich der Motor immer weiter? Was ändert sich mit umgepolter Batterie oder mit Schleifringen?
+      - type: vue-component
+        id: motor-ausprobieren
+        component: MotorGenerator
+        props:
+          name: Eine Leiterschleife zwischen einem Nordpol links und einem Südpol rechts, an einer Batterie. Die Seiten A und B tragen Strom, auf sie wirken Kräfte.
+          art: motor
+          umpoler: kommutator
+          zeigeStrom: true
+          stellung: 30
+          stellbar: [start, polung, umpoler, stellung]
+        nojs: |
+          Eine Leiterschleife zwischen einem Nordpol links und einem Südpol rechts, an einer Batterie. In der Seite rechts fließt der Strom auf dich zu, in der Seite links von dir weg. Die Kräfte auf die beiden Seiten zeigen entgegengesetzt, eine nach oben, eine nach unten, und drehen die Schleife gegen den Uhrzeigersinn. Steht die Schleife senkrecht zum Feld, wirkt kein Drehmoment. Mit Kommutator wird der Strom dort umgepolt, und der Motor dreht sich weiter, etwa 1,2 Umdrehungen je Sekunde. Mit Schleifringen pendelt die Schleife und bleibt senkrecht stehen. Polt man die Batterie um, dreht sich der Motor andersherum.
+  - type: section
+    id: erklaerung
+    title: Wie der Motor dreht
+    blocks:
+      - type: text
+        text: |
+          Ein Draht mit Strom im Magnetfeld erfährt eine **Kraft**. Ihre Richtung gibt die **Drei-Finger-Regel** der rechten Hand an: Daumen = Strom (technische Richtung), Zeigefinger = Feld (vom Nordpol zum Südpol), Mittelfinger = Kraft. Kehrt man Strom oder Feld um, kehrt sich die Kraft um.
+      - type: text
+        text: |
+          In der Schleife fließt der Strom auf den beiden Seiten in entgegengesetzter Richtung. Darum zeigen die Kräfte entgegengesetzt und drehen die Schleife. Die Kraft dreht die Schleife umso stärker, je weiter ihre Angriffspunkte von der Achse quer zur Kraft entfernt sind (der Hebelarm). Das Maß für die Drehwirkung heißt **Drehmoment**. Steht die Schleife senkrecht zum Feld, liegen die Angriffspunkte genau über und unter der Achse, der Hebelarm ist null, und das Drehmoment ist null. Mit Schwung dreht sie sich weiter, aber dann würden die Kräfte sie zurückdrehen.
+      - type: text
+        text: |
+          Der **Kommutator** ist der Umpoler im Motor. Er besteht aus zwei Halbringen, die Bürsten berühren. Jedes Mal, wenn die Schleife senkrecht steht, wechseln die Halbringe die Bürste, und der Strom fließt in der Schleife in die andere Richtung. So treiben die Kräfte immer in dieselbe Drehrichtung. Mit Schleifringen wechselt der Strom nicht, und die Schleife pendelt sich senkrecht ein.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Der Kommutator schaltet den Strom nicht ab, er kehrt ihn um. Kehrt man die Batterie um, dreht sich der Motor andersherum. Kehrt man gleichzeitig das Feld um, dreht er sich wie vorher.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: kraft-auf-leiter
+        component: MotorAufgabe
+        props:
+          art: kraft
+          frage: In welche Richtung zeigt die Kraft auf den Leiter?
+        examples:
+          accepted:
+            - { answer: oben, seed: 1 }
+          rejected:
+            - { answer: unten, seed: 1 }
+      - type: single-choice
+        id: kommutator-aufgabe
+        text: Wozu hat ein Elektromotor einen Kommutator?
+        options:
+          - text: Er kehrt den Strom in der Schleife um, wenn sie senkrecht steht, damit die Kräfte weiter in dieselbe Richtung drehen.
+            correct: true
+            info: Ohne Umpolen würden die Kräfte die Schleife nach dem senkrechten Stand zurückdrehen.
+          - text: Er schaltet den Strom in der Schleife kurz ab, damit sie sich ausruhen kann.
+            correct: false
+            info: Der Strom wird nicht abgeschaltet, sondern umgekehrt. Ein Abschalten gäbe keine Drehung.
+          - text: Er verstärkt das Magnetfeld des Motors, damit er sich schneller dreht.
+            correct: false
+            info: Das Feld kommt von den Magneten. Der Kommutator verändert es nicht.
+          - text: Er macht aus der Spannung der Batterie eine größere Spannung für die Schleife.
+            correct: false
+            info: Der Kommutator verändert die Spannung nicht. Er polt nur die Schleife um.
+        explanation: Der Kommutator kehrt den Strom immer dann um, wenn die Schleife senkrecht zum Feld steht.
+      - type: single-choice
+        id: batterie-und-feld
+        text: Du polst die Batterie eines Motors um und drehst zugleich die Magnete um, sodass Nordpol und Südpol die Seiten tauschen. Wie dreht sich der Motor?
+        options:
+          - text: Wie vorher, denn Strom und Feld sind beide umgekehrt, die Kraft bleibt gleich.
+            correct: true
+            info: Die Kraft hängt von Strom und Feld ab. Kehren sich beide um, kehrt sich die Kraft zweimal um, also gar nicht.
+          - text: Andersherum, denn der Strom ist umgekehrt.
+            correct: false
+            info: Das gälte nur, wenn allein der Strom umgekehrt würde. Hier kehrt sich auch das Feld um.
+          - text: Er dreht sich nicht, denn die beiden Änderungen heben sich auf und der Motor blockiert.
+            correct: false
+            info: Die Kräfte bleiben so groß wie vorher. Der Motor läuft wie zuvor.
+          - text: Schneller, denn beide Änderungen verstärken sich.
+            correct: false
+            info: Die Stärke ändert sich nicht, nur die Richtung. Zweimal umkehren ergibt die alte Richtung.
+        explanation: Kraft, Strom und Feld hängen so zusammen, dass zwei Umkehrungen die Kraft gleich lassen.
+      - type: single-choice
+        id: schleifringe-motor
+        text: Ein Motor bekommt statt des Kommutators zwei Schleifringe. Er wird eingeschaltet. Was geschieht?
+        options:
+          - text: Die Schleife pendelt hin und her und bleibt in der Stellung senkrecht zum Feld stehen.
+            correct: true
+            info: Dort ist das Drehmoment null. Bei jeder Abweichung dreht es sie zurück, bis sie ruht.
+          - text: Die Schleife dreht sich schneller als mit Kommutator, weil der Strom nie umgepolt wird.
+            correct: false
+            info: Ohne Umpolen wirkt das Drehmoment in der zweiten Halbdrehung gegen die Drehung. Der Motor bremst sich selbst.
+          - text: Die Schleife dreht sich gleichmäßig weiter wie mit Kommutator.
+            correct: false
+            info: Der Kommutator macht die Drehrichtung des Drehmoments immer gleich. Ohne ihn wechselt sie.
+          - text: Die Schleife bewegt sich gar nicht, weil Schleifringe den Strom hemmen.
+            correct: false
+            info: Der Strom fließt, und die Kräfte wirken. Die Schleife dreht sich zuerst auch, pendelt dann aber.
+        explanation: Mit Schleifringen kehrt sich das Drehmoment bei jeder halben Drehung um. Die Schleife pendelt sich ein.
+      - type: true-false
+        id: motor-ohne-feld
+        text: Ein Elektromotor könnte auch ohne Magnetfeld laufen, wenn der Strom nur groß genug wäre.
+        answer: false
+        explanation: Die Kraft entsteht aus Strom und Feld zusammen. Ohne Feld gibt es keine Kraft, so groß der Strom auch ist.

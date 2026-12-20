@@ -1,0 +1,64 @@
+# Generatoren: Bauart, Art der Spannung und wie oft sie sich wiederholt; Umdrehungen je Sekunde und der häufigste Fehler
+- id: g1
+  bauart: "mit Schleifringen"
+  art: "Wechselspannung mit"
+  f: 20
+  einheit: "Hz"
+  antwort: 20
+  falsch: 10
+- id: g2
+  bauart: "mit Schleifringen"
+  art: "Wechselspannung mit"
+  f: 50
+  einheit: "Hz"
+  antwort: 50
+  falsch: 25
+- id: g3
+  bauart: "mit Kommutator"
+  art: "pulsierende Gleichspannung mit"
+  f: 20
+  einheit: "Buckeln je Sekunde"
+  antwort: 10
+  falsch: 20
+- id: g4
+  bauart: "mit Kommutator"
+  art: "pulsierende Gleichspannung mit"
+  f: 40
+  einheit: "Buckeln je Sekunde"
+  antwort: 20
+  falsch: 40
+- id: g5
+  bauart: "mit Kommutator"
+  art: "pulsierende Gleichspannung mit"
+  f: 50
+  einheit: "Buckeln je Sekunde"
+  antwort: 25
+  falsch: 50
+- id: g6
+  bauart: "mit Kommutator"
+  art: "pulsierende Gleichspannung mit"
+  f: 60
+  einheit: "Buckeln je Sekunde"
+  antwort: 30
+  falsch: 60
+- id: g7
+  bauart: "mit Kommutator"
+  art: "pulsierende Gleichspannung mit"
+  f: 100
+  einheit: "Buckeln je Sekunde"
+  antwort: 50
+  falsch: 100
+- id: g8
+  bauart: "mit Kommutator"
+  art: "pulsierende Gleichspannung mit"
+  f: 30
+  einheit: "Buckeln je Sekunde"
+  antwort: 15
+  falsch: 30
+- id: g9
+  bauart: "mit Kommutator"
+  art: "pulsierende Gleichspannung mit"
+  f: 80
+  einheit: "Buckeln je Sekunde"
+  antwort: 40
+  falsch: 80

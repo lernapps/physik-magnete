@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Transformator
+description: "Erklären, wie ein Transformator Spannungen verändert, und die Spannungen berechnen."
+competencies: [transformator]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie ein Transformator (kurz Trafo) die Spannung ändert, und die Spannung an der Sekundärspule berechnen. Du kennst die Induktion und weißt, was Wechselspannung ist.
+      - type: text
+        text: |
+          Das Bild zeigt zwei Spulen auf einem Eisenring. Links liegt die **Primärspule** an der Quelle, rechts liegt die **Sekundärspule** am Voltmeter. Mit den Knöpfen wählst du die Windungen beider Spulen, die Spannung an der Primärspule und die Art der Spannung. Beide Voltmeter sind Zeigergeräte: Die Zahl für den Wert steht nicht da, du liest ihn an der Skala ab. Den Messbereich des unteren Voltmeters stellst du selbst ein: Ist er zu klein, steht der Zeiger am Anschlag. Wie hängt U₂ von den Windungen ab? Was zeigt das Gerät bei Gleichspannung?
+      - type: vue-component
+        id: trafo-ausprobieren
+        component: Trafo
+        props:
+          name: Zwei Spulen auf einem Eisenring, die Primärspule an einer Spannungsquelle, die Sekundärspule an einem Voltmeter.
+          windungen1: 200
+          windungen2: 400
+          spannung: 12
+          art: wechsel
+          messbereich: 24
+          stellbar: [n1, n2, u1, art, messbereich]
+        nojs: |
+          Zwei Spulen auf einem Eisenring. Die Primärspule (200 Windungen) liegt an 12 V Wechselspannung, die Sekundärspule hat 400 Windungen. Das Voltmeter an der Sekundärspule zeigt 24 V, so viel wie 12 V mal 400 : 200. Bei halb so vielen Windungen wäre es die Hälfte. Schließt man die Primärspule statt dessen an eine Batterie, zeigt das Voltmeter nur im Augenblick des Einschaltens einen kurzen Ausschlag und danach null.
+  - type: section
+    id: erklaerung
+    title: Wie der Transformator rechnet
+    blocks:
+      - type: text
+        text: |
+          Fließt Wechselstrom durch die Primärspule, entsteht in ihr ein Magnetfeld, das sich ständig ändert. Der Eisenring leitet es durch die Sekundärspule. Dort ändert sich das Feld auch, und es wird eine Spannung induziert: eine Wechselspannung.
+      - type: formula
+        formula: 'U_2 = U_1 \cdot \frac{n_2}{n_1}'
+      - type: text
+        text: |
+          Dabei sind $n_1$ und $n_2$ die Windungen der Primär- und der Sekundärspule. Die Spannung verhält sich wie die Windungen. Doppelt so viele Windungen auf der Sekundärseite geben doppelt so viel Spannung. Mit weniger Windungen sekundär wird die Spannung kleiner. Ohne Verluste bleibt die Leistung gleich: $U_1 \cdot I_1 = U_2 \cdot I_2$. Hoch transformierte Spannung bedeutet also kleineren Strom.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Ein Trafo arbeitet nur mit Wechselspannung. Bei Gleichspannung ändert sich das Feld nur beim Ein- und Ausschalten, und die Sekundärspannung ist sonst null. Ein Trafo erzeugt keine Energie: Er wandelt nur Spannung und Strom um. Beim Ausschalten gibt es einen kurzen Ausschlag in die andere Richtung. An Gleichspannung zieht die Primärspule dauernd einen großen Strom und wird heiß: Das probierst du nicht aus.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: trafo-sekundaerspannung
+        given:
+          e: { pick: 1, from: { data: trafos } }
+        task:
+          text: "Ein Trafo hat {{e.n1}} Windungen auf der Primärspule und {{e.n2}} Windungen auf der Sekundärspule. Er liegt an {{e.u1}} V Wechselspannung. Welche Spannung liegt an der Sekundärspule?"
+        answer:
+          value: "e.u2"
+          compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "V" } }
+        mistakes:
+          - value: "e.u1 * e.n1 / e.n2"
+            message: Du hast die Windungen verkehrt herum eingesetzt. Die Sekundärspannung wächst mit den Windungen der Sekundärspule, also steht n₂ im Zähler.
+          - value: "e.u1"
+            message: Die Spannung bleibt nur gleich, wenn beide Spulen gleich viele Windungen haben. Hier sind es verschieden viele.
+        hint: "Die Spannung verhält sich wie die Windungen: Wie oft passen {{e.n1}} Windungen in {{e.n2}}?"
+        steps:
+          - '$U_2 = U_1 \cdot \frac{n_2}{n_1} = {{e.u1}}\ \text{V} \cdot \frac{{{e.n2}}}{{{e.n1}}} = {{answer}}\ \text{V}$'
+      - type: generated
+        id: trafo-art
+        given:
+          e: { pick: 1, from: { data: trafos-art } }
+        task:
+          text: "Ein Trafo hat {{e.n1}} Windungen primär und {{e.n2}} Windungen sekundär. Er liegt an {{e.u1}} V {{e.art}} und ist schon eine Weile eingeschaltet. Wie viel Volt zeigt ein Voltmeter an der Sekundärspule?"
+        answer:
+          value: "e.u2"
+          compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "V" } }
+        mistakes:
+          - value: "e.falsch"
+            message: Prüfe zwei Dinge. Ein Trafo arbeitet nur mit Wechselspannung. Bei Gleichspannung ändert sich das Feld nach dem Einschalten nicht mehr. Bei Wechselspannung steht die Windungszahl der Sekundärspule im Zähler.
+        hint: Ein Trafo braucht ein Feld, das sich ändert. Ändert sich das Feld bei dieser Spannung?
+        steps:
+          - "Die Art der Spannung entscheidet: Nur eine Wechselspannung ändert das Feld ständig."
+          - "Hier steht {{e.art}}. Ein Voltmeter an der Sekundärspule zeigt {{answer}} V."
+      - type: generated
+        id: trafo-strom-windungen
+        given:
+          i: { oneOf: [1, 2, 4] }
+          n1: { oneOf: [100, 200, 400] }
+          n2: { oneOf: [50, 100, 800] }
+        where: ["n1 != n2", "decimals(i * n1 / n2) <= 2"]
+        task:
+          text: "Ein Trafo ohne Verluste hat {{n1}} Windungen primär und {{n2}} Windungen sekundär. Primär fließen {{i}} A. Welcher Strom fließt sekundär?"
+        answer:
+          value: "i * n1 / n2"
+          compare: { number: { format: decimal, decimals: 2, tolerance: 0.01, unit: "A" } }
+        mistakes:
+          - value: "i * n2 / n1"
+            message: Du hast gedacht, mehr Windungen geben auch mehr Strom. Mehr Windungen geben mehr Spannung, und bei gleicher Leistung dafür weniger Strom.
+        hint: "Mehr Windungen sekundär geben mehr Spannung. Die Leistung bleibt gleich, also wird der Strom kleiner. Um denselben Faktor."
+        steps:
+          - "Die Spannung wächst wie die Windungen: sekundär {{n2}} zu {{n1}}. Die Leistung bleibt gleich."
+          - "Also ist der Strom um denselben Faktor kleiner: {{i}} A mal {{n1}} geteilt durch {{n2}} ergibt {{answer}} A."
+      - type: generated
+        id: trafo-messbereich
+        given:
+          e: { pick: 1, from: { data: trafos } }
+        task:
+          text: "Eine Schülerin misst die Sekundärspannung eines Trafos. Er hat {{e.n1}} Windungen primär und {{e.n2}} Windungen sekundär und liegt an {{e.u1}} V Wechselspannung. Welchen Messbereich stellt sie am Voltmeter ein, damit der Zeiger nicht am Anschlag steht und möglichst weit ausschlägt?"
+        answer:
+          value: "e.bereich"
+          compare: { choice: ["6 V", "12 V", "24 V", "48 V", "96 V"] }
+        hint: "Rechne zuerst die Sekundärspannung aus. Der Messbereich muss mindestens so groß sein, aber möglichst nicht größer."
+        steps:
+          - "Die Sekundärspannung ist {{e.u1}} V mal {{e.n2}} geteilt durch {{e.n1}}, also {{e.u2}} V."
+          - "Der kleinste Messbereich, der {{e.u2}} V zeigt, ist {{e.bereich}}."
+      - type: single-choice
+        id: trafo-batterie
+        text: Du schließt die Primärspule eines Trafos an eine 12-V-Batterie an und schaltest ein. Was zeigt das Voltmeter an der Sekundärspule?
+        options:
+          - text: Einen kurzen Ausschlag im Augenblick des Einschaltens, danach null.
+            correct: true
+            info: Beim Einschalten baut sich das Feld auf und ändert sich kurz. Danach ist es konstant, und es wird keine Spannung mehr induziert.
+          - text: Dauerhaft die Spannung, die das Windungsverhältnis ergibt.
+            correct: false
+            info: Das gälte nur bei Wechselspannung. Bei Gleichspannung ändert sich das Feld nach dem Einschalten nicht mehr.
+          - text: Dauerhaft null, denn eine Batterie liefert keine Spannung an einen Trafo.
+            correct: false
+            info: Die Batterie liefert Spannung. Beim Einschalten ändert sich das Feld, und es entsteht ein kurzer Ausschlag.
+          - text: Eine Wechselspannung mit der halben Frequenz der Steckdose.
+            correct: false
+            info: Eine Batterie liefert keine Wechselspannung. Es entsteht nur ein einzelner Stoß beim Einschalten.
+        explanation: Ein Trafo braucht ein sich änderndes Feld, also Wechselspannung.
+      - type: single-choice
+        id: trafo-fehler
+        text: "Eine Schülerin schreibt auf: n₁ = 100, n₂ = 300, U₁ = 6 V, U₂ = 2 V. Beide Spulen und das Messgerät waren in Ordnung. Wo steckt der Fehler?"
+        options:
+          - text: Sie hat die Spulen vertauscht, denn U₂ müsste 18 V sein.
+            correct: true
+            info: Sekundär sind 300 Windungen, dreimal so viele wie primär. Die Spannung wird dreimal so groß, 18 V.
+          - text: Sie hat zu wenig Windungen gezählt, denn U₂ müsste gleich U₁ sein.
+            correct: false
+            info: Gleiche Spannung gäbe es nur bei gleich vielen Windungen. Hier sind es verschieden viele.
+          - text: Es gibt keinen Fehler, denn mehr Windungen geben weniger Spannung.
+            correct: false
+            info: Mehr Windungen auf der Sekundärseite geben mehr Spannung, nicht weniger.
+          - text: Die Messung ist richtig, aber nur bei Gleichspannung.
+            correct: false
+            info: Bei Gleichspannung gäbe es sekundär gar keine Spannung. Hier hat der Messwert ein falsches Verhältnis.
+        explanation: Das Verhältnis der Spannungen muss dem Verhältnis der Windungen entsprechen. Hier fehlt das Dreifache.

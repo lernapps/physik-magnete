@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+format: 2
+strand: physik/elektrizitaetslehre
+title: Magnete, Motor, Generator
+intro: |
+  Magnete sind von einem unsichtbaren **Feld** umgeben. Mit Kompassnadeln und Eisenfeilspänen machst du es sichtbar.
+  Auch Strom erzeugt ein Magnetfeld. Daraus bauen wir einen Motor, der aus Strom Bewegung macht, und einen Generator,
+  der aus Bewegung Strom macht. Du sagst vorher, was passiert, und siehst nach, ob es stimmt.
+languages: [de]
+chapters: [magnete, strom-magnetismus, spule-motor, induktion]

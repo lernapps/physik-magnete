@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Wiederholung für das Kapitel: der einfache Stromkreis."
+recap: physik/einfacher-stromkreis
+blocks:
+  - type: section
+    id: stromkreis
+    title: Der einfache Stromkreis
+    blocks:
+      - type: text
+        text: |
+          Kannst du das schon? „Ich kann einen einfachen Stromkreis aus Batterie, Lampe und Kabeln aufbauen und erklären, warum er geschlossen sein muss.“ Du brauchst es auf der nächsten Seite, denn dort liegt eine Spule an einer Batterie.
+      - type: example
+        title: Ein Stromkreis
+        blocks:
+          - type: text
+            text: |
+              Eine Lampe leuchtet nur, wenn Kabel von der Batterie zur Lampe und zurück führen. Dann ist der Kreis geschlossen. Der Strom fließt außerhalb der Batterie vom Pluspol durch die Lampe zum Minuspol. Das nennt man die **technische Stromrichtung**. Wird ein Kabel getrennt, ist der Kreis offen, und es fließt kein Strom.
+      - type: single-choice
+        id: kreis-offen
+        text: Du löst ein Kabel zwischen Batterie und Lampe. Warum geht die Lampe aus?
+        options:
+          - text: Der Kreis ist offen, darum fließt kein Strom mehr durch die Lampe.
+            correct: true
+            info: Strom fließt nur, wenn der Kreis geschlossen ist.
+          - text: Die Batterie ist beim Lösen des Kabels sofort leer geworden.
+            correct: false
+            info: Die Batterie bleibt gefüllt. Es fließt nur kein Strom, solange der Kreis offen ist.
+          - text: Der Strom fließt weiter, aber er ist zu schwach für die Lampe.
+            correct: false
+            info: Bei offenem Kreis fließt gar kein Strom, auch kein schwacher.
+        explanation: Ein offener Kreis unterbricht den Strom.

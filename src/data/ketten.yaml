@@ -1,0 +1,65 @@
+# Ketten aus drei Stabmagneten: Pole und Ergebnis
+- {
+    id: k1,
+    a: "Nordpol",
+    l1: "ziehen sich an",
+    l2: "ziehen sich an",
+    antwort: "B rechts: Nordpol, C links: Südpol",
+    falsch: "B rechts: Südpol, C links: Südpol",
+  }
+- {
+    id: k2,
+    a: "Nordpol",
+    l1: "ziehen sich an",
+    l2: "stoßen sich ab",
+    antwort: "B rechts: Nordpol, C links: Nordpol",
+    falsch: "B rechts: Südpol, C links: Nordpol",
+  }
+- {
+    id: k3,
+    a: "Nordpol",
+    l1: "stoßen sich ab",
+    l2: "ziehen sich an",
+    antwort: "B rechts: Südpol, C links: Nordpol",
+    falsch: "B rechts: Nordpol, C links: Nordpol",
+  }
+- {
+    id: k4,
+    a: "Nordpol",
+    l1: "stoßen sich ab",
+    l2: "stoßen sich ab",
+    antwort: "B rechts: Südpol, C links: Südpol",
+    falsch: "B rechts: Nordpol, C links: Südpol",
+  }
+- {
+    id: k5,
+    a: "Südpol",
+    l1: "ziehen sich an",
+    l2: "ziehen sich an",
+    antwort: "B rechts: Südpol, C links: Nordpol",
+    falsch: "B rechts: Nordpol, C links: Nordpol",
+  }
+- {
+    id: k6,
+    a: "Südpol",
+    l1: "ziehen sich an",
+    l2: "stoßen sich ab",
+    antwort: "B rechts: Südpol, C links: Südpol",
+    falsch: "B rechts: Nordpol, C links: Südpol",
+  }
+- {
+    id: k7,
+    a: "Südpol",
+    l1: "stoßen sich ab",
+    l2: "ziehen sich an",
+    antwort: "B rechts: Nordpol, C links: Südpol",
+    falsch: "B rechts: Südpol, C links: Südpol",
+  }
+- {
+    id: k8,
+    a: "Südpol",
+    l1: "stoßen sich ab",
+    l2: "stoßen sich ab",
+    antwort: "B rechts: Nordpol, C links: Nordpol",
+    falsch: "B rechts: Südpol, C links: Nordpol",
+  }
