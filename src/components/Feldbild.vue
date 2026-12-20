@@ -6,7 +6,7 @@ import { computed, onMounted, ref, useId } from "vue";
 import { aufbau, betrag, bezug, feld, feldlinie, imKoerper, nadelWinkel, richtungVon, zufall } from "./Magnet.ts";
 import type { Quelle, Rechteck, Vek } from "./Magnet.ts";
 
-type Stell = "darstellung" | "umpolen" | "kompass" | "form" | "strom";
+type Stell = "darstellung" | "umpolen" | "kompass" | "form" | "strom" | "schalter";
 type Zeige = "nadeln" | "spaene" | "linien" | "keine";
 
 const props = defineProps<{
@@ -57,6 +57,7 @@ const darst = ref<Zeige>(props.darstellung ?? "nadeln");
 const umgekehrt = ref(props.umgekehrt === true);
 const form = ref<Quelle>(props.quelle);
 const stromRichtung = ref(props.strom ?? 1);
+const an = ref(true);
 const kompass = ref<Vek>({ x: props.kompassX ?? 2.2, y: props.kompassY ?? 1.7 });
 const zieht = ref(false);
 
@@ -87,8 +88,8 @@ const a = computed(() => {
     return {
       ...basis,
       draehte: [
-        { x: -2, y: 0, i: props.stromLinks ?? 0 },
-        { x: 2, y: 0, i: props.strom ?? stromRichtung.value },
+        ...(props.stromLinks !== undefined ? [{ x: -2, y: 0, i: props.stromLinks }] : []),
+        { x: 2, y: 0, i: an.value ? stromRichtung.value : 0 },
       ],
       hintergrund: hinter,
     };
@@ -428,7 +429,7 @@ const darstellungen: { d: Zeige; t: string }[] = [
       Kompass: {{ kompassText }} Zieh ihn mit der Maus oder dem Finger, oder nutze die Pfeiltasten.
     </p>
 
-    <div v-if="st('darstellung') || st('umpolen') || st('form') || st('strom')" class="regler">
+    <div v-if="st('darstellung') || st('umpolen') || st('form') || st('strom') || st('schalter')" class="regler">
       <div v-if="st('darstellung')" class="gruppe" role="group" aria-label="Darstellung">
         <button v-for="d in darstellungen" :key="d.d" type="button" :aria-pressed="darst === d.d" @click="darst = d.d">
           {{ d.t }}
@@ -440,6 +441,9 @@ const darstellungen: { d: Zeige; t: string }[] = [
         </button>
       </div>
       <button v-if="st('umpolen')" type="button" @click="umgekehrt = !umgekehrt">Magnet umdrehen</button>
+      <button v-if="st('schalter')" type="button" @click="an = !an">
+        Strom {{ an ? "ausschalten" : "einschalten" }}
+      </button>
       <button v-if="st('strom')" type="button" @click="stromRichtung = -stromRichtung">Strom umkehren</button>
     </div>
   </div>

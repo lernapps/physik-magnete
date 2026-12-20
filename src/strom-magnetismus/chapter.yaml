@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Strom macht Magnetismus
+summary: Du zeigst, dass Strom ein Magnetfeld erzeugt, und erklärst den Elektromagneten.
+pages: [das-brauchst-du, magnetwirkung-strom]
