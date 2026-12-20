@@ -28,7 +28,7 @@
   <path d="M165 280V304M159 296L165 304L171 296" class="p"/>
   <rect x="25" y="304" width="280" height="50" rx="6" class="k"/>
   <text x="165" y="325" text-anchor="middle" class="u">Ortsnetz-Trafo in der Straße</text>
-  <text x="165" y="344" text-anchor="middle" class="t">von 10 kV auf 230 V</text>
+  <text x="165" y="344" text-anchor="middle" class="t">von 10 kV auf 400 V und 230 V</text>
   <path d="M165 354V378M159 370L165 378L171 370" class="p"/>
   <rect x="25" y="378" width="280" height="44" rx="6" class="k"/>
   <text x="165" y="405" text-anchor="middle" class="u">Steckdose: 230 V</text>

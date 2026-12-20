@@ -28,7 +28,7 @@ blocks:
           Der Grund steht in der Leistung $P = U \cdot I$. Das Kraftwerk gibt eine bestimmte Leistung ab. Bei **hoher Spannung** genügt dafür ein **kleiner Strom**: $I = P : U$. Ein Draht erwärmt sich, wenn Strom durch ihn fließt, und dabei geht Leistung als Wärme verloren. Dieser Verlust wächst mit dem **Quadrat** des Stroms. Halber Strom heißt: nur ein Viertel Verlust.
       - type: text
         text: |
-          Darum überträgt man Strom mit hoher Spannung und kleinem Strom. Nur Wechselspannung lässt sich mit Trafos so einfach hinauf- und hinuntertransformieren. Im Haus braucht man aus Sicherheit nur 230 V.
+          Darum überträgt man Strom mit hoher Spannung und kleinem Strom. Nur Wechselspannung lässt sich mit Trafos so einfach hinauf- und hinuntertransformieren. Im Haus genügen 230 V. Auch sie können lebensgefährlich sein.
       - type: note
         title: Merke
         blocks:
@@ -64,8 +64,8 @@ blocks:
         pairs:
           - { left: Generator im Kraftwerk, right: 20 kV }
           - { left: Fernleitung, right: 380 kV }
-          - { left: Leitung zwischen den Umspannwerken, right: 110 kV }
-          - { left: Ortsnetz vor dem Trafo in der Straße, right: 10 kV }
+          - { left: Hochspannungsnetz (Regionalnetz), right: 110 kV }
+          - { left: Mittelspannungsnetz vor dem Trafo in der Straße, right: 10 kV }
           - { left: Steckdose, right: 230 V }
         explanation: "Die Spannung geht für die Fernleitung hinauf auf 380 kV und kommt in Stufen wieder herunter: 110 kV, 10 kV, 230 V."
       - type: single-choice
@@ -83,7 +83,7 @@ blocks:
             info: Die Spannung treibt den Strom an, aber sie macht ihn nicht schneller durch die Leitung.
           - text: Hohe Spannung macht den Strom ungefährlicher, darum ist sie für Leitungen gut.
             correct: false
-            info: Hohe Spannung ist gefährlicher. Darum gibt es im Haus nur 230 V.
+            info: Hohe Spannung ist gefährlicher. Das ist ein Nachteil und kein Grund für die hohe Spannung in den Leitungen.
         explanation: Hohe Spannung, kleiner Strom, kleiner Verlust.
       - type: single-choice
         id: ohne-trafo

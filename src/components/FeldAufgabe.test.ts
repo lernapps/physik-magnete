@@ -16,7 +16,7 @@ import {
   wrong,
 } from "./FeldAufgabe.ts";
 import type { Art } from "./FeldAufgabe.ts";
-import { nadelWinkel } from "./Magnet.ts";
+import { abstandZurMitte, nadelWinkel, richtungVon } from "./Magnet.ts";
 
 const ARTEN: Art[] = ["pol", "nadel", "strom", "erde"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
@@ -131,4 +131,20 @@ test("strom: vier Kombinationen kommen vor; die Umkehr beider Drähte ist der na
     expect(t.bild.hintergrund).toBe(true);
     expect(t.naiv).toBe(t.richtig.replace(/./g, (c) => (c === "+" ? "-" : "+")));
   }
+});
+
+test("nadel und erde: die Lösung ist die Feldrichtung am Punkt P, eindeutig, für 200 Nummern, mit Stab, Hufeisen und Erde", () => {
+  const formen = new Set<string>();
+  for (const art of ["nadel", "erde"] as const) {
+    for (let seed = 1; seed <= 200; seed++) {
+      const t = gen(art, seed);
+      formen.add(t.bild.quelle);
+      const a = aufbauDerAufgabe(t);
+      const w = nadelWinkel(a, { x: Number(t.bild.punktX), y: Number(t.bild.punktY) });
+      expect(t.richtig).toBe(richtungVon(w));
+      expect(abstandZurMitte(w)).toBeLessThanOrEqual(11);
+      expect(t.richtig).not.toBe(t.naiv);
+    }
+  }
+  expect(formen).toEqual(new Set(["stab", "hufeisen", "erde"]));
 });

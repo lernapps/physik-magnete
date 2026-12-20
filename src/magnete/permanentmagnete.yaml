@@ -43,7 +43,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Nur ein Magnet kann einen anderen Magneten abstoßen. Wird ein Gegenstand von beiden Polen angezogen, ist er aus Eisen oder Stahl, aber kein Magnet.
+              Nur ein Magnet kann einen anderen Magneten abstoßen. Wird ein Gegenstand von beiden Polen angezogen, ist er aus Eisen, Stahl, Nickel oder Kobalt, aber kein Magnet.
   - type: section
     id: uebung
     title: Übung
@@ -74,10 +74,10 @@ blocks:
         id: beide-pole-angezogen
         text: Du hältst nacheinander den Nordpol und den Südpol eines Magneten an einen grauen Stab. Beide Pole ziehen ihn an. Was weißt du über den Stab?
         options:
-          - text: Der Stab ist aus Eisen oder Stahl, aber kein Magnet.
+          - text: Der Stab ist aus Eisen oder Nickel, aber kein Magnet.
             correct: true
             info: Ein Magnet würde einen der beiden Pole abstoßen. Eisen wird von beiden Polen angezogen.
-          - text: Der Stab ist aus Eisen oder Stahl und ein Magnet.
+          - text: Der Stab ist aus Eisen oder Nickel und ein Magnet.
             correct: false
             info: Auch Eisen ohne Magnetismus wird von beiden Polen angezogen. Ein Magnet würde einen der Pole abstoßen.
           - text: Der Stab ist aus Kupfer oder Aluminium und ein Magnet.

@@ -72,9 +72,9 @@ blocks:
           - text: Er verstärkt das Magnetfeld des Motors, damit er sich schneller dreht.
             correct: false
             info: Das Feld kommt von den Magneten. Der Kommutator verändert es nicht.
-          - text: Er wandelt die Gleichspannung der Batterie in Wechselspannung um, damit ein Strom fließt.
+          - text: Er macht aus der Spannung der Batterie eine größere Spannung für die Schleife.
             correct: false
-            info: Der Kommutator polt nur die Schleife um. Ein Strom fließt auch ohne ihn.
+            info: Der Kommutator verändert die Spannung nicht. Er polt nur die Schleife um.
         explanation: Der Kommutator kehrt den Strom immer dann um, wenn die Schleife senkrecht zum Feld steht.
       - type: single-choice
         id: batterie-und-feld

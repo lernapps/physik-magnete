@@ -5,7 +5,6 @@ import {
   abstandZurMitte,
   aufbau,
   betrag,
-  bezug,
   draehte,
   feld,
   imKoerper,
@@ -20,6 +19,8 @@ export type Art = "pol" | "nadel" | "strom" | "erde";
 
 export interface Props {
   art: Art;
+  /** Unter der Abdeckung liegt nie eine Spule (Kapitel 1). */
+  ohneSpule?: boolean;
   /** Die Frage über der Zeichnung. */
   frage: string;
 }
@@ -87,13 +88,14 @@ const SEITEN: { id: Richtung; x: number; y: number; text: string }[] = [
 // ---------------------------------------------------------------------------------------------------------------
 // pol: ein Magnet unter einer Abdeckung, rundherum Nadeln; auf welcher Seite liegt der Nordpol?
 
-function pol(seed: number): Task {
+function pol(seed: number, ohneSpule = false): Task {
   const next = zufall(seed);
   const winkel = 90 * Math.floor(next() * 4);
   const umgekehrt = next() < 0.5;
   const verschiebung = [-0.4, 0, 0.4];
   // gut jede dritte Aufgabe versteckt eine Spule mit Strom statt eines Stabmagneten
-  const spule = next() < 0.35;
+  const wuerfel = next();
+  const spule = !ohneSpule && wuerfel < 0.35;
   const bild: Bild = {
     name: "Unter einer grauen Abdeckung liegt ein Stabmagnet oder eine Spule mit Strom. Rundherum stehen Kompassnadeln.",
     quelle: spule ? "spule" : "stab",
@@ -154,7 +156,12 @@ function nadel(seed: number, planet = false): Task {
   };
   const a = aufbauVon(bild);
   const n = a.nord as Vek;
-  const bez = planet ? betrag(feld(a, { x: 2.5, y: 0 })) : bezug(a);
+  // Bezug: die Stärke des Feldes zwei Einheiten hinter dem Nordpol (die Ringe selbst liegen zu nah an den Polen)
+  const sued = a.sued ?? { x: -n.x, y: -n.y };
+  const lang = Math.hypot(n.x - sued.x, n.y - sued.y) || 1;
+  const bez = planet
+    ? betrag(feld(a, { x: 2.5, y: 0 }))
+    : betrag(feld(a, { x: n.x + (2 * (n.x - sued.x)) / lang, y: n.y + (2 * (n.y - sued.y)) / lang }));
   let p: Vek = { x: 3, y: 2 };
   let richtig: Richtung = "rechts";
   let naiv: Richtung = "links";
@@ -175,6 +182,8 @@ function nadel(seed: number, planet = false): Task {
     naiv = z;
     break;
   }
+  // Rückfall, falls keine Stelle taugte: der Schlüssel kommt trotzdem aus der Rechnung
+  richtig = richtungVon(nadelWinkel(a, p));
   const k = RICHTUNGEN.indexOf(richtig);
   const gegen = RICHTUNGEN[(k + 4) % 8] as Richtung;
   const uebrig = RICHTUNGEN.filter((r) => r !== richtig && r !== naiv && r !== gegen);
@@ -240,7 +249,7 @@ export function generate(seed: number, props?: Props): Task {
     case "strom":
       return strom(seed);
     default:
-      return pol(seed);
+      return pol(seed, props?.ohneSpule === true);
   }
 }
 

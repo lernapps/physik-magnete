@@ -41,7 +41,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Feldlinien gibt es nicht wirklich. Sie sind ein Modell, das man zeichnet, um das Feld zu beschreiben. Das Feld ist überall um den Magneten, die Linien zeigen nur einzelne Wege.
+              Feldlinien gibt es nicht wirklich. Sie sind ein Modell, das man zeichnet, um das Feld zu beschreiben. Das Feld ist überall um den Magneten. Die Zeichnung zeigt nur einige Linien.
   - type: section
     id: uebung
     title: Übung
@@ -51,6 +51,7 @@ blocks:
         component: FeldAufgabe
         props:
           art: pol
+          ohneSpule: true
           frage: Ein Magnet liegt unter der Abdeckung. Auf welcher Seite liegt sein Nordpol?
         examples:
           accepted:
@@ -82,9 +83,9 @@ blocks:
           frage: Im Punkt P steht eine Kompassnadel, die nur vom gezeichneten Magneten beeinflusst wird. In welche Richtung zeigt ihre Spitze?
         examples:
           accepted:
-            - { answer: rechts, seed: 5 }
+            - { answer: rechts oben, seed: 5 }
           rejected:
-            - { answer: links, seed: 5 }
+            - { answer: oben, seed: 5 }
       - type: true-false
         id: linien-kreuzen
         text: Zwei Feldlinien eines Magneten können sich an einer Stelle kreuzen.

@@ -38,7 +38,7 @@ blocks:
           Nach jeder halben Umdrehung läuft die Schleife durch die senkrechte Stellung, und die Richtung der Spannung kehrt sich um. Mit **Schleifringen** gibt das **Wechselspannung**: Der Zeiger pendelt hin und her, und eine Umdrehung ist eine ganze Schwingung. Die Anzahl der Schwingungen je Sekunde heißt Frequenz, in Hertz (Hz). Mit einem **Kommutator** wird jede zweite Halbschwingung umgepolt: Die Spannung hat immer dieselbe Richtung, schwankt aber noch.
       - type: text
         text: |
-          Mehr Drehzahl heißt mehr Spannung und schnelleren Wechsel. In einem Kraftwerk treibt eine Turbine den Generator an. Das Stromnetz hat 50 Hz: Die Spannung wechselt 50 mal je Sekunde ihre Schwingung.
+          Mehr Drehzahl heißt mehr Spannung und schnelleren Wechsel. In einem Kraftwerk treibt eine Turbine den Generator an. Das Stromnetz hat 50 Hz: Die Spannung schwingt 50-mal je Sekunde hin und her, die Richtung wechselt dabei 100-mal.
       - type: note
         title: Merke
         blocks:

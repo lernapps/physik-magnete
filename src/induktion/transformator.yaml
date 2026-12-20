@@ -43,7 +43,7 @@ blocks:
         blocks:
           - type: text
             text: |
-              Ein Trafo arbeitet nur mit Wechselspannung. Bei Gleichspannung ändert sich das Feld nur beim Ein- und Ausschalten, und die Sekundärspannung ist sonst null. Ein Trafo erzeugt keine Energie: Er wandelt nur Spannung und Strom um.
+              Ein Trafo arbeitet nur mit Wechselspannung. Bei Gleichspannung ändert sich das Feld nur beim Ein- und Ausschalten, und die Sekundärspannung ist sonst null. Ein Trafo erzeugt keine Energie: Er wandelt nur Spannung und Strom um. Beim Ausschalten gibt es einen kurzen Ausschlag in die andere Richtung. An Gleichspannung zieht die Primärspule dauernd einen großen Strom und wird heiß: Das probierst du nicht aus.
   - type: section
     id: uebung
     title: Übung

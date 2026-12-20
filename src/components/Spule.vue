@@ -176,7 +176,7 @@ const NADEL_S = "M0 -5L-21 0L0 5Z";
         </button>
       </div>
       <button v-if="st('kern')" type="button" :aria-pressed="kern" @click="kern = !kern">
-        Eisenkern {{ kern ? "entfernen" : `einsetzen (Wirkung ×${KERN_FAKTOR})` }}
+        Eisenkern {{ kern ? "entfernen" : `einsetzen (im Modell: Wirkung ×${KERN_FAKTOR})` }}
       </button>
       <button v-if="st('umpolen')" type="button" @click="richtung = richtung > 0 ? -1 : 1">Batterie umpolen</button>
     </div>

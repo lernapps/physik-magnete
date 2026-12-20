@@ -37,7 +37,7 @@ blocks:
           Der **geografische Nordpol** ist darum ein magnetischer Südpol. Am geografischen Südpol liegt ein magnetischer Nordpol. Die Namen „Nordpol“ und „Südpol“ eines Magneten kommen davon, dass ein Pol nach Norden und der andere nach Süden zeigt.
       - type: text
         text: |
-          Nahe am Äquator verläuft das Erdfeld waagerecht, und der Kompass zeigt genau nach Norden. Nahe den Polen läuft es schräg in die Erde hinein oder aus ihr heraus. Ein Magnet in der Nähe stört den Kompass, denn sein Feld ist dann viel stärker.
+          Nahe am Äquator verläuft das Erdfeld waagerecht, und der Kompass zeigt ziemlich genau nach Norden. Nahe den Polen läuft es schräg in die Erde hinein oder aus ihr heraus. Ein Magnet in der Nähe stört den Kompass, denn sein Feld ist dann viel stärker.
       - type: note
         title: Merke
         blocks:
@@ -72,7 +72,7 @@ blocks:
           - text: Im Norden liegt ein magnetischer Nordpol der Erde, und er stößt die Südseite der Nadel ab.
             correct: false
             info: Die Südseite der Nadel wird von einem Nordpol angezogen, nicht abgestoßen. Prüfe, welcher Pol im Norden liegt.
-          - text: Die Nadel dreht sich nach der Sonne, die im Norden am höchsten steht.
+          - text: Die Nadel dreht sich nach der Sonne, die im Süden am höchsten steht.
             correct: false
             info: Die Sonne hat damit nichts zu tun. Ein Kompass funktioniert auch nachts und im Keller.
         explanation: Der Nordpol der Nadel zeigt zum magnetischen Südpol der Erde, und der liegt im geografischen Norden.
