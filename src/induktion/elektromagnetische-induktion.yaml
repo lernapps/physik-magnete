@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Elektromagnetische Induktion
+description: "Erklären, wie sich durch ein sich änderndes Magnetfeld in einer Spule eine Spannung erzeugen lässt."
+competencies: [elektromagnetische-induktion]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie ein bewegter Magnet in einer Spule eine Spannung erzeugt. Beim Motor machte Strom im Feld Bewegung. Hier ist es umgekehrt: Bewegung im Feld macht Spannung. Du kennst die Spannung in Volt.
+      - type: text
+        text: |
+          Das Bild zeigt eine Spule an einem Zeigermessgerät (Voltmeter). Die Null liegt in der Mitte der Skala. Der Zeiger schlägt nach rechts aus, wenn der Nordpol voran in die Spule fährt. Der dünne gestrichelte Zeiger hält den größten Ausschlag fest. Du kannst den Magneten mit Maus oder Finger ziehen (oder mit den Pfeiltasten schieben) oder ihn mit den Knöpfen in 4 oder 1,5 Sekunden hindurchführen. Probiere: Was zeigt der Zeiger, wenn der Magnet still liegt, in der Spule und draußen? Was, wenn du schneller bist? Was, wenn du ihn wieder herausziehst?
+      - type: vue-component
+        id: induktion-ausprobieren
+        component: Induktion
+        props:
+          name: Eine Spule an einem Zeigermessgerät und ein Stabmagnet, den man hindurchschieben kann.
+          windungen: 600
+          staerke: 1
+          stellbar: [tempo, ruhe, windungen, staerke, umdrehen]
+        nojs: |
+          Ein Stabmagnet wird durch eine Spule mit 600 Windungen geschoben, ein Zeigermessgerät zeigt die Spannung. Liegt der Magnet still, zeigt das Gerät null, auch in der Spule. Fährt der Nordpol voran hinein, schlägt der Zeiger nach rechts aus, beim Herausziehen nach links. Je schneller der Magnet bewegt wird, je mehr Windungen die Spule hat und je stärker der Magnet ist, desto weiter schlägt der Zeiger aus. Fährt der Südpol voran, schlägt der Zeiger beim Hineinfahren nach links aus.
+  - type: section
+    id: erklaerung
+    title: Wann entsteht eine Spannung?
+    blocks:
+      - type: text
+        text: |
+          Ändert sich das Magnetfeld in einer Spule, entsteht in ihr eine Spannung. Das heißt **Induktion**. Es kommt nur auf die Änderung an: Ein Magnet, der still in der Spule liegt, erzeugt keine Spannung, so stark er auch ist. Bewegt man ihn, ändert sich das Feld in der Spule, und der Zeiger schlägt aus.
+      - type: text
+        text: |
+          Die Spannung ist größer, wenn sich das Feld **schneller** ändert, wenn die Spule **mehr Windungen** hat und wenn der Magnet **stärker** ist. Die Richtung kehrt sich um, wenn der Magnet herausfährt statt hinein, oder wenn der andere Pol voran fährt. Ist der Stromkreis geschlossen, treibt die Spannung einen Strom an.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Der Motor macht aus Strom und Feld Bewegung. Die Induktion macht aus Bewegung und Feld Spannung. Beide hängen zusammen: Dasselbe Bauteil kann beides, je nachdem, was man hineingibt.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: groesster-ausschlag
+        component: InduktionAufgabe
+        props:
+          art: ausschlag
+          frage: Bei welchem Aufbau schlägt der Zeiger beim Hineinfahren am weitesten nach rechts aus?
+        examples:
+          accepted:
+            - { answer: "3", seed: 1 }
+          rejected:
+            - { answer: "0", seed: 1 }
+      - type: single-choice
+        id: magnet-ruht
+        text: Ein starker Magnet liegt still mitten in einer Spule mit 1200 Windungen. Was zeigt das Messgerät?
+        options:
+          - text: Null, denn das Feld in der Spule ändert sich nicht.
+            correct: true
+            info: Nur ein sich änderndes Feld induziert eine Spannung.
+          - text: Eine große gleichbleibende Spannung, denn das Feld ist in der Spule am stärksten.
+            correct: false
+            info: Die Stärke des Feldes allein erzeugt keine Spannung. Dazu muss es sich ändern.
+          - text: Eine kleine gleichbleibende Spannung, denn der Magnet wirkt weiter auf die Windungen.
+            correct: false
+            info: Das Feld wirkt weiter, aber es ändert sich nicht. Darum fließt nichts.
+          - text: Die Spannung schwankt schnell hin und her, denn die Windungen zittern im Feld.
+            correct: false
+            info: Es gibt kein Zittern. Ohne Änderung des Feldes bleibt der Zeiger bei null.
+        explanation: Ohne Änderung des Feldes keine Spannung, auch wenn das Feld stark ist.
+      - type: generated
+        id: induktion-faktor
+        given:
+          u: { oneOf: [0.4, 0.5] }
+          a: { oneOf: [2, 3] }
+          b: { oneOf: [2, 3] }
+        task:
+          text: "Mit einer Spule von 300 Windungen und einem Durchgang des Magneten in 4 s schlägt der Zeiger bis {{u}} V aus. Du nimmst eine Spule mit {{a}} mal so vielen Windungen und lässt den Magneten {{b}} mal so schnell hindurchfahren. Bis wie viel V schlägt der Zeiger jetzt aus?"
+        answer:
+          value: "u * a * b"
+          compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "V" } }
+        mistakes:
+          - value: "u * a"
+            message: Du hast nur die Windungen berücksichtigt. Auch das Tempo des Magneten geht in die Spannung ein.
+          - value: "u * b"
+            message: Du hast nur das Tempo berücksichtigt. Auch die Windungen gehen in die Spannung ein.
+          - value: "u + a + b"
+            message: Die Faktoren werden nicht addiert, sondern multipliziert. Doppelte Windungen und doppeltes Tempo machen viermal so viel Spannung.
+        hint: Die Spannung wächst im gleichen Maß wie die Windungen und wie das Tempo. Rechne beide Faktoren hintereinander.
+        steps:
+          - "Die Spannung ist so groß wie die Windungen: {{a}} mal so viele Windungen ergeben {{a}} mal so viel Spannung."
+          - "Sie ist so groß wie das Tempo: {{b}} mal so schnell ergibt {{b}} mal so viel Spannung. Zusammen: {{u}} V mal {{a}} mal {{b}} ergibt {{answer}} V."
+      - type: single-choice
+        id: heraus-ziehen
+        text: Du schiebst den Nordpol eines Magneten in eine Spule, der Zeiger schlägt nach rechts aus. Du ziehst den Magneten am selben Pol wieder heraus. Was macht der Zeiger?
+        options:
+          - text: Er schlägt nach links aus, denn die Richtung der Spannung kehrt sich um.
+            correct: true
+            info: Beim Herausziehen nimmt das Feld in der Spule ab. Das kehrt die Richtung der Spannung um.
+          - text: Er schlägt wieder nach rechts aus, denn die Spannung hängt nur vom Pol ab.
+            correct: false
+            info: Es kommt auf die Änderung an. Hinein und heraus sind entgegengesetzte Änderungen.
+          - text: Er bleibt bei null, denn der Magnet verlässt die Spule.
+            correct: false
+            info: Während der Magnet sich bewegt, ändert sich das Feld, und es entsteht eine Spannung.
+          - text: Er schlägt nach rechts aus, aber schwächer, denn der Magnet wird langsamer.
+            correct: false
+            info: Das Tempo bestimmt die Stärke, nicht die Richtung. Die Richtung kehrt sich um.
+        explanation: Hinein und heraus ändern das Feld entgegengesetzt, also kehrt sich die Richtung der Spannung um.

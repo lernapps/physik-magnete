@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 430" width="330" height="430" role="img">
+  <style>
+    .k { fill: #ffffff; stroke: #111827; stroke-width: 2; }
+    .t { fill: #111827; font: 14px system-ui, sans-serif; }
+    .u { fill: #111827; font: 700 14px system-ui, sans-serif; }
+    .p { fill: none; stroke: #111827; stroke-width: 2.2; }
+    @media (prefers-color-scheme: dark) {
+      .k { fill: #111827; stroke: #f3f4f6; }
+      .t, .u { fill: #f3f4f6; }
+      .p { stroke: #f3f4f6; }
+    }
+  </style>
+  <rect x="25" y="8" width="280" height="50" rx="6" class="k"/>
+  <text x="165" y="29" text-anchor="middle" class="u">Kraftwerk: Generator</text>
+  <text x="165" y="48" text-anchor="middle" class="t">20 000 V (20 kV)</text>
+  <path d="M165 58V82M159 74L165 82L171 74" class="p"/>
+  <rect x="25" y="82" width="280" height="50" rx="6" class="k"/>
+  <text x="165" y="103" text-anchor="middle" class="u">Umspannwerk: Trafo hinauf</text>
+  <text x="165" y="122" text-anchor="middle" class="t">auf 380 000 V (380 kV)</text>
+  <path d="M165 132V156M159 148L165 156L171 148" class="p"/>
+  <rect x="25" y="156" width="280" height="50" rx="6" class="k"/>
+  <text x="165" y="177" text-anchor="middle" class="u">Fernleitung (Höchstspannung)</text>
+  <text x="165" y="196" text-anchor="middle" class="t">380 kV, kleiner Strom</text>
+  <path d="M165 206V230M159 222L165 230L171 222" class="p"/>
+  <rect x="25" y="230" width="280" height="50" rx="6" class="k"/>
+  <text x="165" y="251" text-anchor="middle" class="u">Umspannwerk: Trafo hinunter</text>
+  <text x="165" y="270" text-anchor="middle" class="t">auf 110 kV, dann auf 10 kV</text>
+  <path d="M165 280V304M159 296L165 304L171 296" class="p"/>
+  <rect x="25" y="304" width="280" height="50" rx="6" class="k"/>
+  <text x="165" y="325" text-anchor="middle" class="u">Ortsnetz-Trafo in der Straße</text>
+  <text x="165" y="344" text-anchor="middle" class="t">von 10 kV auf 230 V</text>
+  <path d="M165 354V378M159 370L165 378L171 370" class="p"/>
+  <rect x="25" y="378" width="280" height="44" rx="6" class="k"/>
+  <text x="165" y="405" text-anchor="middle" class="u">Steckdose: 230 V</text>
+</svg>

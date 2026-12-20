@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Wiederholung für das Kapitel: Spannung, Gleich- und Wechselstrom und elektrische Leistung."
+recap: [physik/spannung, physik/gleich-wechselstrom, physik/elektrische-leistung]
+blocks:
+  - type: section
+    id: wiederholung
+    title: Spannung, Wechselstrom und Leistung
+    blocks:
+      - type: text
+        text: |
+          Kannst du das schon? Du brauchst es auf den nächsten Seiten.
+
+          **Spannung:** „Ich kann die Spannung als Antrieb des Stroms erklären und sie in Volt angeben.“ Eine Batterie hat eine Spannung, zum Beispiel 9 V. Sie treibt den Strom an.
+
+          **Gleich- und Wechselstrom:** „Ich kann die Unterschiede von Gleich- und Wechselstrom benennen und Beispiele für beide nennen.“ Bei Gleichstrom fließt der Strom immer in dieselbe Richtung, wie bei einer Batterie. Bei Wechselstrom wechselt die Richtung ständig, wie bei der Steckdose.
+
+          **Elektrische Leistung:** „Ich kann die elektrische Leistung aus Spannung und Stromstärke berechnen.“ Es gilt $P = U \cdot I$, in Watt (W).
+      - type: single-choice
+        id: leistung-rechnen
+        text: Ein Gerät liegt an 10 V, und durch es fließen 3 A. Welche Leistung hat es?
+        options:
+          - text: 30 W, denn Leistung ist Spannung mal Stromstärke.
+            correct: true
+            info: "$P = U \\cdot I = 10\\ \\text{V} \\cdot 3\\ \\text{A} = 30\\ \\text{W}$."
+          - text: 13 W, denn Leistung ist Spannung plus Stromstärke.
+            correct: false
+            info: Spannung und Stromstärke werden nicht addiert, sondern multipliziert.
+          - text: 3,3 W, denn Leistung ist Spannung geteilt durch Stromstärke.
+            correct: false
+            info: Geteilt durch Stromstärke ergäbe den Widerstand, nicht die Leistung.
+        explanation: Die Leistung ist das Produkt aus Spannung und Stromstärke.

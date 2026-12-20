@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Generator
+description: "Erklären, wie ein Generator mit Induktion Wechselspannung erzeugt."
+competencies: [generator]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, wie ein Generator aus Drehung Wechselspannung macht. Du kennst die Induktion: Ändert sich das Feld in einer Spule, entsteht eine Spannung. Und du kennst den Aufbau des Motors: eine Leiterschleife zwischen Nordpol und Südpol.
+      - type: text
+        text: |
+          Das Bild zeigt denselben Aufbau, aber ohne Batterie. Stattdessen dreht jemand die Schleife, und ein Voltmeter zeigt die Spannung. Der Regler stellt die Drehzahl ein, der Knopf „Kurbel drehen“ lässt die Schleife in Echtzeit kreisen. Mit dem Regler „Stellung“ stellst du die Schleife selbst. Die Kreise zeigen, wie die Spannung in den Seiten der Schleife fließt. Wie bewegt sich der Zeiger? Was ändert sich mit der Drehzahl? Was geschieht, wenn du auf Schleifringe oder Kommutator umschaltest?
+      - type: vue-component
+        id: generator-ausprobieren
+        component: MotorGenerator
+        props:
+          name: Eine Leiterschleife zwischen einem Nordpol links und einem Südpol rechts, die gedreht wird, an einem Voltmeter.
+          art: generator
+          umpoler: ringe
+          drehzahl: 0.5
+          stellung: 0
+          zeigeStrom: true
+          stellbar: [start, drehzahl, umpoler, stellung]
+        nojs: |
+          Eine Leiterschleife zwischen einem Nordpol links und einem Südpol rechts wird gedreht, ein Voltmeter zeigt die Spannung. Mit Schleifringen pendelt der Zeiger: Bei waagerechter Schleife ist die Spannung am größten, bei senkrechter null, und nach jeder halben Umdrehung kehrt sie sich um. Das ist Wechselspannung. Mit Kommutator wird die Richtung nach jeder halben Umdrehung umgepolt: Der Zeiger bleibt auf einer Seite, bleibt aber nicht gleich hoch. Eine höhere Drehzahl gibt mehr Spannung und schnelleren Wechsel.
+  - type: section
+    id: erklaerung
+    title: Wie der Generator Spannung macht
+    blocks:
+      - type: text
+        text: |
+          Ein **Generator** hat denselben Aufbau wie der Motor. Man dreht die Schleife von außen, zum Beispiel mit einer Turbine. Dabei ändert sich das Feld, das durch die Schleife geht, und es entsteht eine Spannung. Sie ist am größten, wenn die Schleife waagerecht liegt. Dann ändert sich das Feld am schnellsten. Steht die Schleife senkrecht zum Feld, ist die Spannung null.
+      - type: text
+        text: |
+          Nach jeder halben Umdrehung läuft die Schleife durch die senkrechte Stellung, und die Richtung der Spannung kehrt sich um. Mit **Schleifringen** gibt das **Wechselspannung**: Der Zeiger pendelt hin und her, und eine Umdrehung ist eine ganze Schwingung. Die Anzahl der Schwingungen je Sekunde heißt Frequenz, in Hertz (Hz). Mit einem **Kommutator** wird jede zweite Halbschwingung umgepolt: Die Spannung hat immer dieselbe Richtung, schwankt aber noch.
+      - type: text
+        text: |
+          Mehr Drehzahl heißt mehr Spannung und schnelleren Wechsel. In einem Kraftwerk treibt eine Turbine den Generator an. Das Stromnetz hat 50 Hz: Die Spannung wechselt 50 mal je Sekunde ihre Schwingung.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Der Generator macht Spannung aus Bewegung. Er braucht dafür ein Feld, eine Spule oder Schleife und eine Bewegung, die das Feld in ihr ändert. Mit Schleifringen entsteht Wechselspannung.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: umdrehung-aus-kurve
+        component: MotorAufgabe
+        props:
+          art: kurve
+          frage: Wie lange dauert eine Umdrehung der Spule?
+        examples:
+          accepted:
+            - { answer: "2", seed: 4 }
+          rejected:
+            - { answer: "1", seed: 4 }
+      - type: generated
+        id: drehzahl-fuer-frequenz
+        given:
+          f: { oneOf: [10, 20, 25, 40, 50] }
+        task:
+          text: "Ein Generator mit Schleifringen soll eine Wechselspannung mit {{f}} Hz erzeugen. Wie viele Umdrehungen je Sekunde muss seine Spule machen?"
+        answer:
+          value: "f"
+          compare: { number: { format: integer, unit: "Umdrehungen je Sekunde" } }
+        mistakes:
+          - value: "f / 2"
+            message: Du hast angenommen, dass eine halbe Umdrehung schon eine Schwingung ergibt. Nach einer halben Umdrehung ist erst die halbe Schwingung vorbei.
+          - value: "f * 2"
+            message: Du hast die Richtungswechsel gezählt. Eine Schwingung hat zwei Richtungswechsel, und sie entsteht bei einer Umdrehung.
+        hint: Bei Schleifringen ist eine Umdrehung eine ganze Schwingung. Wie viele Schwingungen je Sekunde sind es bei der gefragten Frequenz?
+        steps:
+          - "Eine Umdrehung ist eine ganze Schwingung. {{f}} Hz sind {{f}} Schwingungen je Sekunde."
+          - "Also macht die Spule {{answer}} Umdrehungen je Sekunde."
+      - type: single-choice
+        id: doppelt-so-schnell
+        text: Du drehst die Schleife eines Generators mit Schleifringen doppelt so schnell. Was ändert sich am Ausschlag des Zeigers?
+        options:
+          - text: Er schlägt doppelt so weit aus und pendelt doppelt so oft hin und her.
+            correct: true
+            info: Das Feld ändert sich doppelt so schnell, also ist die Spannung doppelt so groß. Die Umdrehung dauert halb so lang, also schwingt die Spannung doppelt so oft.
+          - text: Er schlägt doppelt so weit aus, pendelt aber genauso oft wie vorher.
+            correct: false
+            info: Eine Umdrehung ist eine ganze Schwingung. Dreht man doppelt so schnell, schwingt es doppelt so oft.
+          - text: Er schlägt genauso weit aus, pendelt aber doppelt so oft.
+            correct: false
+            info: Die Spannung hängt von der Geschwindigkeit der Änderung ab. Doppelt so schnell ergibt doppelt so viel.
+          - text: Er schlägt halb so weit aus, denn die Schleife hat weniger Zeit im Feld.
+            correct: false
+            info: Es kommt auf die Geschwindigkeit der Änderung an, nicht auf die Zeit je Position.
+        explanation: "Doppelte Drehzahl: doppelte Spannung und doppelte Frequenz."
+      - type: single-choice
+        id: generator-gleich
+        text: Ein Fahrraddynamo erzeugt beim Fahren Strom für das Licht. Wie hängt das mit der Induktion zusammen?
+        options:
+          - text: Ein Magnet dreht sich in einer Spule, das Feld ändert sich, und es entsteht eine Wechselspannung.
+            correct: true
+            info: Das ist ein kleiner Generator. Je schneller man fährt, desto heller leuchtet das Licht.
+          - text: Die Batterie im Dynamo gibt den Strom ab, die Drehung schaltet ihn nur ein.
+            correct: false
+            info: Ein Dynamo hat keine Batterie. Der Strom entsteht aus der Drehung.
+          - text: Der Magnet im Dynamo magnetisiert die Speichen, und diese geben den Strom ab.
+            correct: false
+            info: Die Speichen haben mit dem Strom nichts zu tun. Der Strom entsteht in der Spule des Dynamos.
+          - text: Die Reibung am Reifen erzeugt Wärme, und die Wärme wird in Strom umgewandelt.
+            correct: false
+            info: Die Reibung treibt nur die Drehung an. Den Strom macht die Induktion.
+        explanation: Der Dynamo ist ein Generator. Aus Drehung entsteht Wechselspannung.

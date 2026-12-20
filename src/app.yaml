@@ -7,4 +7,4 @@ intro: |
   Auch Strom erzeugt ein Magnetfeld. Daraus bauen wir einen Motor, der aus Strom Bewegung macht, und einen Generator,
   der aus Bewegung Strom macht. Du sagst vorher, was passiert, und siehst nach, ob es stimmt.
 languages: [de]
-chapters: [magnete, strom-magnetismus, spule-motor]
+chapters: [magnete, strom-magnetismus, spule-motor, induktion]
