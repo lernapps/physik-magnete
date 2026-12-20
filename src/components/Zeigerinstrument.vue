@@ -61,7 +61,8 @@ const bogen = computed(() => {
   const b = punkt(SPREIZ, R);
   return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}A${R} ${R} 0 0 1 ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
 });
-const zeiger = computed(() => punkt(winkel(props.wert), R - 4));
+const zeiger = computed(() => punkt(winkel(props.wert), R - 34));
+const zeigerSpitze = computed(() => punkt(winkel(props.wert), R - 4));
 const schleppZeiger = computed(() => (props.schlepp === undefined ? undefined : punkt(winkel(props.schlepp), R - 4)));
 const beschreibung = computed(
   () =>
@@ -79,6 +80,7 @@ const beschreibung = computed(
     </g>
     <text :x="PX" :y="H - 4" text-anchor="middle" class="einheit">{{ einheit }}</text>
     <line v-if="schleppZeiger" :x1="PX" :y1="PY" :x2="schleppZeiger.x" :y2="schleppZeiger.y" class="schlepp" />
+    <line :x1="zeiger.x" :y1="zeiger.y" :x2="zeigerSpitze.x" :y2="zeigerSpitze.y" class="zeiger-spitze" />
     <line :x1="PX" :y1="PY" :x2="zeiger.x" :y2="zeiger.y" class="zeiger" />
     <circle :cx="PX" :cy="PY" r="5" class="nabe" />
   </svg>
@@ -122,6 +124,10 @@ const beschreibung = computed(
   stroke: var(--page-text);
   stroke-width: 2.6;
   stroke-linecap: round;
+}
+.zeiger-spitze {
+  stroke: var(--page-text);
+  stroke-width: 1.3;
 }
 .schlepp {
   stroke: var(--page-muted);

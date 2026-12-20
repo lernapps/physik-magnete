@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du erklären, wie ein Elektromotor aus Strom Drehung macht und wozu er einen Kommutator braucht. Du weißt schon: Ein Draht mit Strom hat ein Magnetfeld, und Magnetfelder wirken aufeinander mit Kräften.
       - type: text
         text: |
-          Das Bild zeigt von oben auf die Drehachse eines Motors. Links steht ein Nordpol, rechts ein Südpol, dazwischen eine drehbare Leiterschleife. Ihre beiden Seiten A und B sind die Kreise. Der Punkt heißt: Strom auf dich zu. Das Kreuz heißt: Strom von dir weg. Die dicken Pfeile sind die Kräfte auf die Seiten. „Motor starten“ lässt ihn in Echtzeit laufen. In der Mitte der Schleife sitzt der Umpoler: zwei Halbringe (Kommutator) oder zwei Ringe (Schleifringe), und links und rechts je eine Bürste (Kästchen). Mit dem Regler „Stellung“ stellst du die Schleife selbst. Dreht sich der Motor immer weiter? Was ändert sich, wenn du die Batterie umpolst oder die Schleifringe nimmst?
+          Das Bild zeigt von oben auf die Drehachse eines Motors. Links steht ein Nordpol, rechts ein Südpol, dazwischen eine drehbare Leiterschleife. Ihre beiden Seiten A und B sind die Kreise. Der Punkt heißt: Strom auf dich zu. Das Kreuz heißt: Strom von dir weg. Die dicken Pfeile sind die Kräfte auf die Seiten. „Motor starten“ lässt ihn in Echtzeit laufen. In der Mitte der Schleife sitzt der Umpoler: zwei Halbringe (Kommutator) oder zwei Ringe (Schleifringe), und links und rechts je eine Bürste (Kästchen). Mit dem Regler „Stellung“ stellst du die Schleife selbst. Dreht sich der Motor immer weiter? Was ändert sich mit umgepolter Batterie oder mit Schleifringen?
       - type: vue-component
         id: motor-ausprobieren
         component: MotorGenerator

@@ -23,7 +23,10 @@ test("Nullmitte: die Null steht in der Mitte, positive Werte schlagen nach recht
   const x2 = async (wert: number) => {
     const html = await render({ ...grundProps, wert });
     return Number(
-      /class="zeiger"[^>]* x2="([\d.]+)"|x2="([\d.]+)"[^>]*class="zeiger"/.exec(html)?.slice(1).find(Boolean),
+      /class="zeiger-spitze"[^>]* x2="([\d.]+)"|x2="([\d.]+)"[^>]*class="zeiger-spitze"/
+        .exec(html)
+        ?.slice(1)
+        .find(Boolean),
     );
   };
   expect(await x2(0)).toBeCloseTo(85, 0);

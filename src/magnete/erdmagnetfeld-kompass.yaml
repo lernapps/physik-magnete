@@ -110,3 +110,12 @@ blocks:
             correct: false
             info: Die Nadel dreht sich nach den Feldlinien des Magneten. Die laufen in verschiedene Richtungen.
         explanation: Die Nadel zeigt in Richtung des stärksten Feldes an ihrem Ort.
+      - type: matching
+        id: pole-der-erde
+        text: Ordne jedem Ort der Erde den Pol des Erdmagneten zu, der dort liegt.
+        pairs:
+          - { left: Am geografischen Nordpol, right: ein magnetischer Südpol }
+          - { left: Am geografischen Südpol, right: ein magnetischer Nordpol }
+        distractors:
+          - ein Pol, der immer nach Osten zeigt
+        explanation: Der Nordpol einer Kompassnadel zeigt zum geografischen Norden. Dort muss ein magnetischer Südpol liegen, denn er zieht den Nordpol der Nadel an.

@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du zeigen, dass Strom ein Magnetfeld erzeugt, und erklären, wie ein Elektromagnet funktioniert. Auf der Seite davor hast du gesehen, dass ein Stromkreis geschlossen sein muss. Du kennst die Kompassnadel und das Feld eines Magneten.
       - type: text
         text: |
-          Das Bild zeigt von oben auf ein Blatt, durch das ein Draht senkrecht hindurchgeht. Der Kreis mit dem Punkt ist der Draht: Der Punkt heißt, der Strom kommt aus dem Bild heraus. Das Kreuz würde heißen, er geht in das Bild hinein. Rundherum stehen Kompassnadeln, und die Erde zieht sie nach oben. Schalte den Strom ein und aus und kehre ihn um. Was machen die Nadeln?
+          Das Bild zeigt von oben auf ein Blatt, durch das ein Draht senkrecht hindurchgeht. Der Punkt im Kreis heißt: Der Strom kommt aus dem Bild heraus. Ein Kreuz hieße: Er geht in das Bild hinein. Die Erde zieht die Nadeln nach oben. Schalte den Strom ein und aus und kehre ihn um. Was machen die Nadeln?
       - type: vue-component
         id: draht-ausprobieren
         component: Feldbild
@@ -36,9 +36,6 @@ blocks:
       - type: text
         text: |
           Die **Rechte-Hand-Regel** verbindet Strom und Feld: Der Daumen zeigt in die technische Stromrichtung (von Plus nach Minus). Die gekrümmten Finger zeigen den Umlaufsinn der Feldlinien, in den die Nadelspitzen zeigen. Kommt der Strom auf dich zu (Punkt), laufen die Nadelspitzen gegen den Uhrzeigersinn.
-      - type: text
-        text: |
-          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. In dieser App gilt: Der Kern macht den Magneten dreimal so stark. Im Versuch wirkt ein Eisenkern oft noch viel stärker. Je mehr Windungen, je mehr Strom und mit Eisenkern, desto mehr Büroklammern hält der Magnet. Schaltet man den Strom aus, ist das Feld weg.
       - type: note
         title: Merke
         blocks:
@@ -51,7 +48,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Hier siehst du eine Spule an einer Batterie, in Seitenansicht. Die Pfeile zeigen die technische Stromrichtung. Unter der Spule steht eine Kompassnadel, die Erde zieht sie nach oben („Norden“). An den Enden hängen Büroklammern. Stelle Strom, Windungen und Eisenkern ein und zähle die Büroklammern. Wie viele Windungen und wie viel Strom braucht es für 6 Büroklammern, mit und ohne Kern?
+          Hier siehst du eine Spule an einer Batterie von der Seite. Die Pfeile zeigen die technische Stromrichtung. Unter der Spule steht eine Kompassnadel („Norden“ ist oben). An den Enden hängen Büroklammern. Stelle Strom, Windungen und Eisenkern ein und zähle die Büroklammern.
       - type: vue-component
         id: elektromagnet-ausprobieren
         component: Spule
@@ -63,6 +60,9 @@ blocks:
           zeigeWerte: true
         nojs: |
           Eine Spule mit 12 Windungen an einer Batterie, Strom 1 A, ohne Eisenkern. Sie hält eine Büroklammer. Mehr Windungen, mehr Strom und ein Eisenkern (dreifache Wirkung) lassen sie mehr Klammern halten, bis zu 12. Die Kompassnadel schlägt mit Strom zur Seite aus, ohne Strom zeigt sie nach Norden. Umpolen der Batterie lässt die Nadel zur anderen Seite ausschlagen.
+      - type: text
+        text: |
+          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. In dieser App gilt: Der Kern macht den Magneten dreimal so stark. Im Versuch wirkt ein Eisenkern oft noch viel stärker. Je mehr Windungen, je mehr Strom und mit Eisenkern, desto mehr Büroklammern hält der Magnet. Schaltet man den Strom aus, ist das Feld weg.
   - type: section
     id: uebung
     title: Übung

@@ -21,7 +21,7 @@ const id = useId();
 const SPALTEN = 8;
 const ZEILEN = 3;
 const W = 330;
-const H = 170;
+const H = 192;
 const X0 = 45;
 const DX = 30;
 const Y0 = 74;
@@ -157,13 +157,12 @@ const NORD = "M0 -3.2L9 0L0 3.2Z";
       </g>
 
       <g class="legende">
-        <g :transform="`translate(18 ${H - 12})`">
+        <g :transform="`translate(18 ${H - 30})`">
           <use :href="`#${id}-s`" />
           <use :href="`#${id}-n`" />
         </g>
-        <text x="36" :y="H - 8" class="beschr">
-          Ausgefüllte Hälfte = Nordpol des kleinen Magneten{{ fertig ? "; grau = Nordpol, gestrichelt = Südpol" : "" }}
-        </text>
+        <text x="36" :y="H - 26" class="beschr">Ausgefüllte Hälfte = Nordpol</text>
+        <text v-if="fertig" x="12" :y="H - 8" class="beschr">Stück: grau = Nordpol, gestrichelt = Südpol</text>
       </g>
     </svg>
     <div v-if="stellbar && stellbar.length" class="regler">
