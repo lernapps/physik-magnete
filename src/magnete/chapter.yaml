@@ -1,4 +1,4 @@
 # yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 title: Magnete und ihr Feld
 summary: Du beschreibst Magnete, ihr Feld und den Kompass.
-pages: [magnetfeld-feldlinien]
+pages: [permanentmagnete, magnetfeld-feldlinien]

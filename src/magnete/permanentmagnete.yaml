@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Permanentmagnete
+description: "Pole, Anziehen und Abstoßen und magnetisierbare Stoffe beschreiben."
+competencies: [permanentmagnete]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du Eigenschaften von Magneten beschreiben: ihre Pole, wann sie sich anziehen oder abstoßen und welche Stoffe ein Magnet anzieht. Einen Magneten kennst du vom Kühlschrank. Ein **Permanentmagnet** bleibt dauerhaft magnetisch.
+      - type: text
+        text: |
+          Das Bild zeigt einen Stabmagneten. Seine zwei Enden heißen **Pole**: der Nordpol (N, ausgefüllt) und der Südpol (S, nur umrandet). Der Kreis mit der großen Nadel ist ein Kompass, den du mit Maus, Finger oder Pfeiltasten führst. Die Nadel ist selbst ein kleiner Magnet, ihre ausgefüllte Spitze ihr Nordpol. Führe sie dicht an den Nordpol des Magneten und dann dicht an den Südpol. Wohin dreht sich die Spitze jedes Mal?
+      - type: vue-component
+        id: pole-ausprobieren
+        component: Feldbild
+        props:
+          name: Ein Stabmagnet mit Nordpol rechts und Südpol links und ein Kompass, den man führen kann.
+          quelle: stab
+          darstellung: keine
+          stellbar: [kompass, umpolen]
+          kompassX: 0
+          kompassY: 1.8
+        nojs: |
+          Ein Stabmagnet, rechts der Nordpol (N), links der Südpol (S). Ein Kompass lässt sich um ihn führen. Nahe dem Südpol zeigt die Nadelspitze zum Magneten hin. Nahe dem Nordpol zeigt sie vom Magneten weg.
+  - type: section
+    id: erklaerung
+    title: Pole, Kräfte und Stoffe
+    blocks:
+      - type: text
+        text: |
+          Zwei Magnete wirken aufeinander, auch ohne sich zu berühren. **Ungleiche Pole ziehen sich an** (Nordpol und Südpol). **Gleiche Pole stoßen sich ab** (Nordpol und Nordpol, Südpol und Südpol). Darum dreht sich die Spitze der Nadel zum Südpol des Magneten hin.
+      - type: text
+        text: |
+          Ein Magnet zieht nicht alles an. **Magnetisierbar** sind Eisen, Nickel und Kobalt und Stoffe, die daraus bestehen, zum Beispiel Stahl. Eisen wird von beiden Polen angezogen. Kupfer, Aluminium, Holz, Glas und Kunststoff zieht ein Magnet nicht an.
+      - type: text
+        text: |
+          Jeder Magnet hat zwei Pole. Man kann sie nicht trennen: Zerbricht man einen Magneten, hat jedes Stück wieder einen Nordpol und einen Südpol.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Nur ein Magnet kann einen anderen Magneten abstoßen. Wird ein Gegenstand von beiden Polen angezogen, ist er aus Eisen oder Stahl, aber kein Magnet.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: generated
+        id: kette-aus-drei-magneten
+        given:
+          e: { pick: 1, from: { data: ketten } }
+        task:
+          text: "Drei Stabmagnete A, B und C liegen in einer Reihe. Das rechte Ende von A ist ein {{e.a}}. Es und das linke Ende von B {{e.l1}}. Das rechte Ende von B und das linke Ende von C {{e.l2}}. Welche Pole haben die rechte Seite von B und die linke Seite von C?"
+        answer:
+          value: "e.antwort"
+          compare:
+            choice:
+              - "B rechts: Nordpol, C links: Nordpol"
+              - "B rechts: Nordpol, C links: Südpol"
+              - "B rechts: Südpol, C links: Nordpol"
+              - "B rechts: Südpol, C links: Südpol"
+        hint: "Jeder Magnet hat zwei verschiedene Pole. Gehe von A aus Schritt für Schritt nach rechts: Erst das linke Ende von B, dann sein rechtes Ende."
+        steps:
+          - "A rechts ist ein {{e.a}}. Ungleiche Pole ziehen sich an, gleiche stoßen sich ab. So folgt der Pol am linken Ende von B."
+          - "Das rechte Ende von B ist der andere Pol von B. Mit der zweiten Aussage folgt daraus der Pol am linken Ende von C."
+          - "Das Ergebnis: {{e.antwort}}."
+      - type: single-choice
+        id: beide-pole-angezogen
+        text: Du hältst nacheinander den Nordpol und den Südpol eines Magneten an einen grauen Stab. Beide Pole ziehen ihn an. Was weißt du über den Stab?
+        options:
+          - text: Der Stab besteht aus Eisen oder Stahl und ist kein Magnet.
+            correct: true
+            info: Ein Magnet würde einen der beiden Pole abstoßen. Eisen wird von beiden Polen angezogen.
+          - text: Der Stab ist ein Magnet, denn nur Magnete werden angezogen.
+            correct: false
+            info: Auch Eisen ohne Magnetismus wird angezogen. Ein Magnet würde einen Pol abstoßen.
+          - text: Der Stab ist ein Magnet, dessen Pole in der Mitte liegen.
+            correct: false
+            info: Jeder Magnet hat Pole an den Enden und stößt gleiche Pole ab. Beide Pole zogen den Stab an.
+          - text: Der Stab besteht aus Kupfer, denn Metalle werden angezogen.
+            correct: false
+            info: Kupfer zieht ein Magnet nicht an, obwohl es ein Metall ist.
+        explanation: Anziehen beweist keinen Magneten. Abstoßen beweist ihn.
+      - type: multiple-choice
+        id: gegenstaende-sortieren
+        text: Welche dieser Gegenstände zieht ein Magnet an?
+        options:
+          - text: Ein Nagel aus Stahl
+            correct: true
+            info: Stahl besteht überwiegend aus Eisen und wird angezogen.
+          - text: Eine Konservendose aus Weißblech
+            correct: true
+            info: Weißblech ist dünner Stahl mit einer Zinnschicht. Der Stahl wird angezogen.
+          - text: Eine Folie aus Aluminium
+            correct: false
+            info: Aluminium ist ein Metall, aber nicht magnetisierbar.
+          - text: Ein Schlüssel aus Messing
+            correct: false
+            info: Messing besteht aus Kupfer und Zink. Beide sind nicht magnetisierbar.
+          - text: Ein Löffel aus Silber
+            correct: false
+            info: Silber ist ein Metall, das ein Magnet nicht anzieht.
+        explanation: Nicht jedes Metall ist magnetisierbar. Es kommt darauf an, ob Eisen, Nickel oder Kobalt im Stoff stecken.
+      - type: single-choice
+        id: magnet-zerbrechen
+        text: Du brichst einen Stabmagneten in der Mitte durch. Was hast du dann?
+        options:
+          - text: Zwei kleinere Magnete, jeder mit einem Nordpol und einem Südpol.
+            correct: true
+            info: Pole lassen sich nicht trennen. Jedes Stück hat wieder zwei Pole.
+          - text: Ein Stück nur mit Nordpol und ein Stück nur mit Südpol.
+            correct: false
+            info: Einen Nordpol allein gibt es nicht. Jedes Stück hat wieder beide Pole.
+          - text: Zwei Stücke Eisen, die nicht mehr magnetisch sind.
+            correct: false
+            info: Die Stücke bleiben magnetisch, denn jedes ist ein kleiner Magnet.
+          - text: Ein Stück mit zwei Nordpolen und ein Stück mit zwei Südpolen.
+            correct: false
+            info: Jedes Stück hat einen Nordpol und einen Südpol, so wie der ganze Magnet.
+        explanation: Jeder Magnet hat zwei Pole, auch jedes Bruchstück.
