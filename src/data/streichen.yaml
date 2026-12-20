@@ -1,0 +1,9 @@
+# Streichen eines Eisennagels: Pol, Richtung, gefragtes Ende und der Pol dort
+- { id: s1, p: "Nordpol", weg: "von links nach rechts", ende: "linken", antwort: "Es entsteht ein Nordpol." }
+- { id: s2, p: "Nordpol", weg: "von links nach rechts", ende: "rechten", antwort: "Es entsteht ein Südpol." }
+- { id: s3, p: "Nordpol", weg: "von rechts nach links", ende: "linken", antwort: "Es entsteht ein Südpol." }
+- { id: s4, p: "Nordpol", weg: "von rechts nach links", ende: "rechten", antwort: "Es entsteht ein Nordpol." }
+- { id: s5, p: "Südpol", weg: "von links nach rechts", ende: "linken", antwort: "Es entsteht ein Südpol." }
+- { id: s6, p: "Südpol", weg: "von links nach rechts", ende: "rechten", antwort: "Es entsteht ein Nordpol." }
+- { id: s7, p: "Südpol", weg: "von rechts nach links", ende: "linken", antwort: "Es entsteht ein Nordpol." }
+- { id: s8, p: "Südpol", weg: "von rechts nach links", ende: "rechten", antwort: "Es entsteht ein Südpol." }
