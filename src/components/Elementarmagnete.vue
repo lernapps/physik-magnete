@@ -138,12 +138,12 @@ const NORD = "M0 -3.2L9 0L0 3.2Z";
         </template>
         <template v-else>
           <rect :x="links - 2" :y="oben" width="9" :height="unten - oben" rx="3" class="n-kappe" />
-          <rect :x="mitte + 3" :y="oben" width="9" :height="unten - oben" rx="3" class="s-kappe" />
+          <rect :x="mitte - 6" :y="oben" width="9" :height="unten - oben" rx="3" class="s-kappe" />
           <rect :x="mitte + 13" :y="oben" width="9" :height="unten - oben" rx="3" class="n-kappe" />
           <rect :x="rechts - 7" :y="oben" width="9" :height="unten - oben" rx="3" class="s-kappe" />
           <text :x="links + 3" :y="oben - 6" text-anchor="middle" class="pol-text">N</text>
-          <text :x="mitte + 8" :y="oben - 6" text-anchor="middle" class="pol-text">S</text>
-          <text :x="mitte + 18" :y="oben - 6" text-anchor="middle" class="pol-text">N</text>
+          <text :x="mitte - 8" :y="oben - 6" text-anchor="middle" class="pol-text">S</text>
+          <text :x="mitte + 20" :y="oben - 6" text-anchor="middle" class="pol-text">N</text>
           <text :x="rechts - 3" :y="oben - 6" text-anchor="middle" class="pol-text">S</text>
         </template>
       </g>
@@ -161,7 +161,9 @@ const NORD = "M0 -3.2L9 0L0 3.2Z";
           <use :href="`#${id}-s`" />
           <use :href="`#${id}-n`" />
         </g>
-        <text x="36" :y="H - 8" class="beschr">Ausgefüllte Seite = Nordseite</text>
+        <text x="36" :y="H - 8" class="beschr">
+          Ausgefüllte Seite = Nordseite{{ fertig ? "; grau = Nordpol, gestrichelt = Südpol" : "" }}
+        </text>
       </g>
     </svg>
     <div v-if="stellbar && stellbar.length" class="regler">
@@ -249,7 +251,7 @@ svg {
 .beschr {
   fill: var(--page-muted);
   font:
-    11.5px system-ui,
+    12.6px system-ui,
     sans-serif;
 }
 .regler {

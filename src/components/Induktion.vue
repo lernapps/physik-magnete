@@ -188,7 +188,7 @@ const nordRechts = computed(() => !umgedreht.value);
         :bereich="SKALA"
         einheit="V"
         :teilung="1"
-        :zahlen="2"
+        :zahlen="3"
         null-mitte
         v-bind="schlepp === undefined ? {} : { schlepp }"
       />
@@ -239,7 +239,7 @@ svg {
 .beschr {
   fill: var(--page-muted);
   font:
-    11.5px system-ui,
+    12.6px system-ui,
     sans-serif;
 }
 .rueck {

@@ -8,7 +8,7 @@ const render = async (props: Record<string, unknown>) => {
   const { default: Zeigerinstrument } = await import(/* @vite-ignore */ datei);
   return renderToString(createSSRApp(Zeigerinstrument, props));
 };
-const grundProps = { name: "Voltmeter", wert: 0, bereich: 6, einheit: "V", teilung: 1, zahlen: 2, nullMitte: true };
+const grundProps = { name: "Voltmeter", wert: 0, bereich: 6, einheit: "V", teilung: 1, zahlen: 3, nullMitte: true };
 
 test("das Gerät zeigt Skala und Zeiger, aber keine Zahl für den Wert", async () => {
   const html = await render({ ...grundProps, wert: 3.7 });

@@ -214,7 +214,7 @@ svg {
 .beschr {
   fill: var(--page-muted);
   font:
-    11.5px system-ui,
+    12.6px system-ui,
     sans-serif;
 }
 .pfeil {

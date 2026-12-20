@@ -162,6 +162,8 @@ function nadel(seed: number, planet = false): Task {
     const q = { x: Math.round((next() * 9 - 4.5) * 2) / 2, y: Math.round((next() * 5.4 - 2.7) * 2) / 2 };
     if (planet ? Math.hypot(q.x, q.y) < (a.kugel ?? 0) + 0.8 : imKoerper(a, q, 0.9)) continue;
     if (betrag(feld(a, q)) < 0.05 * bez) continue;
+    // auf der Erde: weder genau am Äquator (dort zeigt die Nadel nach oben) noch über den Beschriftungen der Pole
+    if (planet && (Math.abs(q.y) < 1 || (Math.abs(q.x) < 2.4 && Math.abs(q.y) > 1.2))) continue;
     const w = nadelWinkel(a, q);
     if (abstandZurMitte(w) > 11) continue;
     const r = richtungVon(w);
@@ -309,7 +311,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
         : "Sieh dir die Nadeln an den vier Seiten an: Zeigen die Spitzen zum Magneten hin oder von ihm weg? Daraus folgt, welcher Pol dort liegt.";
     case "erde":
       return treffer === 0
-        ? "Du hast die Nadel nach oben gerichtet. Das gilt nur nahe dem Äquator. Die Nadel folgt der Feldlinie an ihrem Ort, und diese Linien laufen um die Erde herum, wie bei einem Stabmagneten."
+        ? "Du hast die Nadel nach oben gerichtet. Das gilt nur genau am Äquator. Die Nadel folgt der Feldlinie an ihrem Ort, und diese Linien laufen um die Erde herum, wie bei einem Stabmagneten."
         : treffer === 1
           ? "Du hast die Linie in der falschen Richtung gelesen. Außen laufen die Feldlinien vom Nordpol zum Südpol des Erdmagneten, und die Spitze zeigt mit."
           : "Verfolge die Feldlinie, die durch den Punkt P läuft: Sie verläuft außen vom Nordpol des Erdmagneten zu seinem Südpol. Die Spitze zeigt in diese Richtung.";

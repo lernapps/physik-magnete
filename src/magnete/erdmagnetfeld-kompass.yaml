@@ -56,7 +56,7 @@ blocks:
           frage: Im Punkt P steht frei eine Kompassnadel. In welche Richtung zeigt ihre Spitze?
         examples:
           accepted:
-            - { answer: rechts unten, seed: 1 }
+            - { answer: rechts oben, seed: 1 }
           rejected:
             - { answer: oben, seed: 1 }
       - type: single-choice

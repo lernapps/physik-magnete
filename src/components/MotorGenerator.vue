@@ -236,7 +236,7 @@ const umdrehung = computed(() => umdrehungen(zustand.value));
     </svg>
 
     <div v-if="art === 'generator' && ohneMessgeraet !== true" class="messung">
-      <Zeigerinstrument name="Voltmeter" :wert="u" :bereich="6" einheit="V" :teilung="1" :zahlen="2" null-mitte />
+      <Zeigerinstrument name="Voltmeter" :wert="u" :bereich="6" einheit="V" :teilung="1" :zahlen="3" null-mitte />
       <p class="zeile" aria-live="off">Drehzahl: {{ drehzahlText }} Umdrehungen je Sekunde.</p>
     </div>
     <p v-else-if="art === 'motor' && ohneKraefte !== true" class="zeile" aria-live="polite">
@@ -332,7 +332,7 @@ svg {
 .beschr {
   fill: var(--page-muted);
   font:
-    11.5px system-ui,
+    12.6px system-ui,
     sans-serif;
 }
 .draht {

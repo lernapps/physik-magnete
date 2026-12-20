@@ -62,6 +62,9 @@ blocks:
               - "B rechts: Nordpol, C links: Südpol"
               - "B rechts: Südpol, C links: Nordpol"
               - "B rechts: Südpol, C links: Südpol"
+        mistakes:
+          - value: "e.falsch"
+            message: "Du hast gerechnet, als zögen sich gleiche Pole an. Es ist umgekehrt: Ungleiche Pole ziehen sich an, gleiche stoßen sich ab."
         hint: "Jeder Magnet hat zwei verschiedene Pole. Gehe von A aus Schritt für Schritt nach rechts: Erst das linke Ende von B, dann sein rechtes Ende."
         steps:
           - "A rechts ist ein {{e.a}}. Ungleiche Pole ziehen sich an, gleiche stoßen sich ab. So folgt der Pol am linken Ende von B."
@@ -71,18 +74,18 @@ blocks:
         id: beide-pole-angezogen
         text: Du hältst nacheinander den Nordpol und den Südpol eines Magneten an einen grauen Stab. Beide Pole ziehen ihn an. Was weißt du über den Stab?
         options:
-          - text: Der Stab besteht aus Eisen oder Stahl und ist kein Magnet.
+          - text: Der Stab ist aus Eisen oder Stahl, aber kein Magnet.
             correct: true
             info: Ein Magnet würde einen der beiden Pole abstoßen. Eisen wird von beiden Polen angezogen.
-          - text: Der Stab ist ein Magnet, denn nur Magnete werden angezogen.
+          - text: Der Stab ist aus Eisen oder Stahl und ein Magnet.
             correct: false
-            info: Auch Eisen ohne Magnetismus wird angezogen. Ein Magnet würde einen Pol abstoßen.
-          - text: Der Stab ist ein Magnet, dessen Pole in der Mitte liegen.
+            info: Auch Eisen ohne Magnetismus wird von beiden Polen angezogen. Ein Magnet würde einen der Pole abstoßen.
+          - text: Der Stab ist aus Kupfer oder Aluminium und ein Magnet.
             correct: false
-            info: Jeder Magnet hat Pole an den Enden und stößt gleiche Pole ab. Beide Pole zogen den Stab an.
-          - text: Der Stab besteht aus Kupfer, denn Metalle werden angezogen.
+            info: Kupfer und Aluminium sind nicht magnetisierbar. Sie werden von keinem Pol angezogen.
+          - text: Der Stab ist aus Kupfer oder Aluminium, aber kein Magnet.
             correct: false
-            info: Kupfer zieht ein Magnet nicht an, obwohl es ein Metall ist.
+            info: Kupfer und Aluminium zieht ein Magnet nicht an. Der Stab wurde aber von beiden Polen angezogen.
         explanation: Anziehen beweist keinen Magneten. Abstoßen beweist ihn.
       - type: multiple-choice
         id: gegenstaende-sortieren
@@ -108,7 +111,7 @@ blocks:
         id: magnet-zerbrechen
         text: Du brichst einen Stabmagneten in der Mitte durch. Was hast du dann?
         options:
-          - text: Zwei kleinere Magnete, jeder mit einem Nordpol und einem Südpol.
+          - text: Zwei kleine Magnete mit je einem Nordpol und einem Südpol.
             correct: true
             info: Pole lassen sich nicht trennen. Jedes Stück hat wieder zwei Pole.
           - text: Ein Stück nur mit Nordpol und ein Stück nur mit Südpol.
@@ -117,7 +120,7 @@ blocks:
           - text: Zwei Stücke Eisen, die nicht mehr magnetisch sind.
             correct: false
             info: Die Stücke bleiben magnetisch, denn jedes ist ein kleiner Magnet.
-          - text: Ein Stück mit zwei Nordpolen und ein Stück mit zwei Südpolen.
+          - text: Ein Stück mit zwei Nordpolen und eins mit zwei Südpolen.
             correct: false
             info: Jedes Stück hat einen Nordpol und einen Südpol, so wie der ganze Magnet.
         explanation: Jeder Magnet hat zwei Pole, auch jedes Bruchstück.

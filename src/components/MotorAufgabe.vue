@@ -108,7 +108,7 @@ const geraet = computed(() =>
 
     <svg v-else viewBox="0 0 330 210" role="img" :aria-label="`${geraet}: Kurve der Spannung über der Zeit.`">
       <rect x="0" y="0" width="330" height="210" class="grund" />
-      <text x="12" y="18" class="titel">{{ geraet }}</text>
+      <text x="12" y="16" class="titel">{{ geraet }}</text>
       <path :d="`M${X0} ${YM}H${X0 + 2 * BX + 6}M${X0} ${YM - 76}V${YM + 76}`" class="achse" />
       <g v-for="k in 5" :key="k">
         <path :d="`M${X0 + (k - 1) * 0.5 * BX} ${YM - 3}V${YM + 3}`" class="achse" />
@@ -120,7 +120,7 @@ const geraet = computed(() =>
       <text x="32" :y="YM - 70 + 4" text-anchor="end" class="beschr">4</text>
       <text x="32" :y="YM + 70 + 4" text-anchor="end" class="beschr">−4</text>
       <text x="32" :y="YM + 4" text-anchor="end" class="beschr">0</text>
-      <text x="12" y="36" class="beschr">Spannung in V</text>
+      <text x="12" y="33" class="beschr">Spannung in V</text>
       <path :d="kurve" class="kurve" />
       <g v-if="aufgedeckt">
         <path v-for="(x, k) in umdrehungsmarken" :key="k" :d="`M${x} ${YM - 76}V${YM + 76}`" class="marke" />
@@ -200,7 +200,7 @@ svg {
 .beschr {
   fill: var(--page-muted);
   font:
-    11.5px system-ui,
+    12.6px system-ui,
     sans-serif;
 }
 .titel {

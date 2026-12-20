@@ -22,10 +22,10 @@ const props = defineProps<{
 }>();
 
 const W = 170;
-const H = 110;
+const H = 114;
 const PX = W / 2;
-const PY = 98;
-const R = 66;
+const PY = 92;
+const R = 80;
 const SPREIZ = 52;
 
 const unten = computed(() => (props.nullMitte === true ? -props.bereich : 0));
@@ -45,8 +45,8 @@ const striche = computed(() => {
     const v = Math.round((von + k * props.teilung) * 1e6) / 1e6;
     const lang = Math.abs(v / props.zahlen - Math.round(v / props.zahlen)) < 1e-6;
     const a = punkt(winkel(v), R);
-    const b = punkt(winkel(v), R - (lang ? 11 : 6));
-    const z = punkt(winkel(v), R - 22);
+    const b = punkt(winkel(v), R - (lang ? 12 : 7));
+    const z = punkt(winkel(v), R - 26);
     liste.push({
       d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`,
       zx: z.x,
@@ -77,7 +77,7 @@ const beschreibung = computed(
       <path :d="s.d" class="strich" />
       <text v-if="s.zahl" :x="s.zx" :y="s.zy" text-anchor="middle" class="zahl">{{ s.zahl }}</text>
     </g>
-    <text :x="PX" :y="PY - 28" text-anchor="middle" class="einheit">{{ einheit }}</text>
+    <text :x="PX" :y="H - 4" text-anchor="middle" class="einheit">{{ einheit }}</text>
     <line v-if="schleppZeiger" :x1="PX" :y1="PY" :x2="schleppZeiger.x" :y2="schleppZeiger.y" class="schlepp" />
     <line :x1="PX" :y1="PY" :x2="zeiger.x" :y2="zeiger.y" class="zeiger" />
     <circle :cx="PX" :cy="PY" r="5" class="nabe" />

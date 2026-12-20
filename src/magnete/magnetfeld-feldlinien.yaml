@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du das Feld eines Stabmagneten mit Feldlinien zeichnen und lesen. Du kennst die Pole eines Magneten: Nordpol (N) und Südpol (S). Ein Magnet zieht Eisen auch aus der Ferne an. Den Raum um ihn, in dem er wirkt, nennt man **Magnetfeld**. Man sieht es nicht, aber Kompassnadeln zeigen es an.
       - type: text
         text: |
-          Im Bild stehen viele Kompassnadeln um einen Stabmagneten. Bei jeder Nadel ist die ausgefüllte Spitze der Nordpol der Nadel. Der Kreis mit der großen Nadel ist ein Kompass, den du führst: Ziehe ihn mit der Maus oder dem Finger, oder nimm die Pfeiltasten. Die drei Knöpfe oben wechseln zwischen Kompassnadeln, Eisenfeilspänen und Feldlinien, die Knöpfe darunter zwischen Stabmagnet und Hufeisenmagnet. „Magnet umdrehen“ vertauscht die Pole. Wohin zeigt die Spitze nahe dem Nordpol des Magneten, wohin nahe dem Südpol?
+          Im Bild stehen viele Kompassnadeln um einen Stabmagneten. Bei jeder Nadel ist die ausgefüllte Spitze der Nordpol der Nadel. Der Kreis mit der großen Nadel ist ein Kompass, den du führst: Ziehe ihn mit der Maus oder dem Finger, oder nimm die Pfeiltasten. Die drei Knöpfe oben wechseln zwischen Kompassnadeln, Eisenfeilspänen und Feldlinien (gezeichneten Linien, die dem Feld folgen), die Knöpfe darunter zwischen Stabmagnet und Hufeisenmagnet. „Magnet umdrehen“ vertauscht die Pole. Wohin zeigt die Spitze nahe dem Nordpol des Magneten, wohin nahe dem Südpol?
       - type: vue-component
         id: feld-ausprobieren
         component: Feldbild
@@ -94,16 +94,16 @@ blocks:
         id: spaene-oder-nadeln
         text: Über einem Magneten haben sich Eisenfeilspäne in Reihen gelegt. Du zeichnest die Reihen ab. Was fehlt in deiner Zeichnung noch, damit sie ein Feldlinienbild ist?
         options:
-          - text: Die Pfeile, die Richtung der Feldlinien, denn die Späne zeigen sie nicht.
+          - text: Die Pfeile, denn die Späne zeigen die Richtung nicht.
             correct: true
             info: "Späne legen sich nur in Reihen. Die Richtung zeigt eine Kompassnadel: Die Spitze folgt der Linie."
-          - text: Die Stärke der Pole, denn die Späne zeigen sie nicht.
+          - text: Die Stärke des Feldes, denn die Späne zeigen sie nicht.
             correct: false
             info: Wo die Späne dicht liegen, ist das Feld stark. Die Späne zeigen die Stärke also schon.
-          - text: Der Verlauf der Linien, denn die Späne zeigen nur Punkte.
+          - text: Den Verlauf der Linien, denn die Späne zeigen nur Punkte.
             correct: false
-            info: "Die Späne zeigen den Verlauf: Sie legen sich in Reihen entlang des Feldes."
-          - text: Nichts, denn die Späne zeigen alles, auch welches Ende der Nordpol ist.
+            info: Die Späne zeigen den Verlauf, denn sie legen sich in Reihen entlang des Feldes.
+          - text: Nichts, denn die Späne zeigen schon alles über das Feld.
             correct: false
-            info: Welches Ende des Magneten Nordpol und welches Südpol ist, sehen die Späne nicht. Dazu braucht man die Nadel.
+            info: Welches Ende des Magneten Nordpol ist und in welche Richtung das Feld läuft, sehen die Späne nicht.
         explanation: Späne zeigen den Verlauf des Feldes, die Nadel dazu die Richtung.

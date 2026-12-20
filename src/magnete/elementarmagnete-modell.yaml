@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du erklären, wie man ein Stück Eisen zu einem Magneten macht und wie es seine Wirkung wieder verliert. Du weißt schon: Ein Magnet hat einen Nordpol und einen Südpol, und beim Durchbrechen hat jedes Stück wieder beide Pole.
       - type: text
         text: |
-          Das Bild zeigt ein Eisenstück, in dem viele kleine Magnete liegen. Jeder ist ein Pfeil: die ausgefüllte Seite ist seine Nordseite. Der Knopf „Mit dem Nordpol streichen“ führt den Nordpol eines Magneten in 4 Sekunden von links nach rechts über das Stück. „Schütteln“ wirft die kleinen Magnete durcheinander. „In der Mitte durchbrechen“ teilt das Stück, sobald es geordnet ist. Streiche, schüttle, brich durch. Was ändert sich an den kleinen Magneten, was am Stück?
+          Das Bild zeigt ein Eisenstück, in dem viele kleine Magnete liegen. Jeder ist ein Pfeil: die ausgefüllte Seite ist seine Nordseite. Zeigen alle Nordseiten nach links, liegt am linken Ende des Stücks ein Nordpol (grauer Balken) und am rechten Ende ein Südpol (gestrichelt). Der Knopf „Mit dem Nordpol streichen“ führt den Nordpol eines Magneten in 4 Sekunden von links nach rechts über das Stück. „Schütteln“ wirft die kleinen Magnete durcheinander. „In der Mitte durchbrechen“ geht erst, wenn das Stück geordnet ist, und teilt es. „Schütteln“ macht es wieder unmagnetisch. Streiche, schüttle, brich durch. Was ändert sich an den kleinen Magneten, was am Stück?
       - type: vue-component
         id: eisenstueck-ausprobieren
         component: Elementarmagnete
@@ -58,10 +58,13 @@ blocks:
               - "Es entsteht ein Nordpol."
               - "Es entsteht ein Südpol."
               - "Es entsteht kein Pol, Eisen bleibt Eisen."
+        mistakes:
+          - value: "e.falsch"
+            message: Du hast den Pol des Magneten für den Pol am Abhebeende genommen. Am Ende, an dem du abhebst, entsteht der andere Pol.
         hint: "Die Elementarmagnete drehen sich, weil der Pol des Magneten sie anzieht oder abstößt. Überlege, wohin ihre Nordseiten zeigen, wenn der Magnet sie verlässt."
         steps:
           - "Der {{e.p}} des Magneten dreht die Elementarmagnete. Nach dem Streichen liegen sie geordnet, und am Ende, an dem du abhebst, entsteht der andere Pol als der, mit dem du streichst."
-          - "Am anderen Ende liegt der gleiche Pol wie der des Magneten. Für das {{e.ende}} Ende gilt: {{e.antwort}}"
+          - "Am anderen Ende liegt der gleiche Pol wie der des Magneten. Am {{e.ende}} Ende gilt also: {{e.antwort}}"
       - type: single-choice
         id: heisser-magnet
         text: Ein Magnet verliert seine Wirkung, wenn man ihn lange erhitzt. Was sagt das Modell der Elementarmagnete dazu?
@@ -69,15 +72,15 @@ blocks:
           - text: Die Elementarmagnete geraten durcheinander und wirken nicht mehr zusammen.
             correct: true
             info: Hitze bewegt die kleinen Magnete. Sie zeigen nicht mehr in eine Richtung, ihre Wirkungen heben sich auf.
-          - text: Die Elementarmagnete verschwinden, weil die Hitze sie verbraucht.
+          - text: Jeder Elementarmagnet wird durch die Hitze schwächer und wirkt kaum noch.
+            correct: false
+            info: Die einzelnen Elementarmagnete bleiben so stark wie vorher. Nur ihre Ordnung geht verloren.
+          - text: Die Elementarmagnete schmelzen und verbinden sich zu einem einzigen Stück.
+            correct: false
+            info: Die Elementarmagnete bleiben einzeln. Das wäre auch das Gegenteil von Unordnung.
+          - text: Die Elementarmagnete verschwinden, weil die Hitze sie verbraucht hat.
             correct: false
             info: Die Elementarmagnete sind in jedem Eisen vorhanden. Sie verschwinden nicht, sie liegen nur nicht mehr geordnet.
-          - text: Die Elementarmagnete drehen sich alle um, und der Nordpol wird zum Südpol.
-            correct: false
-            info: Wenn sich alle gemeinsam umdrehen, bleibt der Magnet ein Magnet. Hitze bewirkt Unordnung, keine neue Ordnung.
-          - text: Die Elementarmagnete werden zu einem einzigen großen Magneten.
-            correct: false
-            info: "Das wäre das Gegenteil: Dann wäre das Stück noch stärker magnetisch."
         explanation: Beim Erhitzen geraten die Elementarmagnete durcheinander. Der Magnet wird entmagnetisiert.
       - type: true-false
         id: elementarmagnete-erst-nach-streichen
@@ -88,16 +91,16 @@ blocks:
         id: modell-grenze
         text: Eine Mitschülerin fragt, ob man Elementarmagnete mit einem guten Mikroskop sehen kann. Was antwortest du?
         options:
-          - text: Nein, sie sind ein Modell, mit dem man Beobachtungen erklärt.
+          - text: Nein, man sieht nur Wirkungen. Eine Vorstellung hilft, sie zu erklären.
             correct: true
-            info: Das Modell erklärt zum Beispiel das Durchbrechen und das Entmagnetisieren. Es zeigt kein Foto vom Eisen.
+            info: Die Vorstellung der Elementarmagnete erklärt zum Beispiel das Durchbrechen und das Entmagnetisieren. Sie ist kein Foto vom Eisen.
           - text: Ja, man sieht sie als winzige Pfeile, wenn man das Eisen stark vergrößert.
             correct: false
-            info: Die Pfeile im Bild sind gezeichnet, um das Modell zu zeigen. Im Eisen sieht man keine solchen Pfeile.
-          - text: Ja, aber nur im Eisen, das schon ein Magnet ist.
+            info: Die Pfeile im Bild sind gezeichnet. Im Eisen sieht man keine solchen Pfeile.
+          - text: Ja, aber nur in Eisen, das schon ein Magnet ist, sieht man sie.
             correct: false
             info: Auch dann sieht man sie nicht. Nach dem Modell sind sie in jedem Eisen, magnetisch oder nicht.
-          - text: Nein, denn sie sind zu schwach, um sie zu erkennen.
+          - text: Nein, denn sie sind zu schwach, als dass ein Mikroskop sie zeigen könnte.
             correct: false
-            info: Es liegt nicht an der Stärke. Das Modell ist eine Vorstellung, die Beobachtungen erklärt.
+            info: Es liegt nicht an der Stärke. Die Elementarmagnete sind eine Vorstellung, die Beobachtungen erklärt.
         explanation: Elementarmagnete sind ein Modell. Es erklärt, was man beobachtet, aber es ist kein Bild.
