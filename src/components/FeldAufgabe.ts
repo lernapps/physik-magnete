@@ -16,7 +16,7 @@ import {
 } from "./Magnet.ts";
 import type { Aufbau, Richtung, Vek } from "./Magnet.ts";
 
-export type Art = "pol" | "nadel" | "strom";
+export type Art = "pol" | "nadel" | "strom" | "erde";
 
 export interface Props {
   art: Art;
@@ -30,7 +30,7 @@ export type Answer = string;
 /** Die Zeichnung der Aufgabe: die Props von Feldbild.vue. */
 export interface Bild {
   name: string;
-  quelle: "stab" | "hufeisen" | "leiter";
+  quelle: "stab" | "hufeisen" | "leiter" | "erde";
   winkel: number;
   umgekehrt: boolean;
   mitteX?: number;
@@ -55,6 +55,7 @@ export interface Task {
 }
 
 const aufbauVon = (b: Bild): Aufbau => {
+  if (b.quelle === "erde") return aufbau("erde");
   if (b.quelle === "leiter")
     return { ...draehte(b.stromLinks ?? 0, b.strom ?? 0), hintergrund: b.hintergrund ? { x: 0, y: 0.2 } : undefined };
   return aufbau(b.quelle, { winkel: b.winkel, umgekehrt: b.umgekehrt, x: b.mitteX ?? 0, y: b.mitteY ?? 0 });
@@ -125,16 +126,18 @@ function pol(seed: number): Task {
 // ---------------------------------------------------------------------------------------------------------------
 // nadel: ein beschrifteter Magnet und ein Punkt; wohin zeigt die Spitze einer Nadel dort?
 
-function nadel(seed: number): Task {
+function nadel(seed: number, planet = false): Task {
   const next = zufall(seed);
-  const hufeisen = next() < 0.4;
-  const winkel = 45 * Math.floor(next() * 8);
-  const umgekehrt = next() < 0.5;
+  const hufeisen = !planet && next() < 0.4;
+  const winkel = planet ? 0 : 45 * Math.floor(next() * 8);
+  const umgekehrt = planet ? false : next() < 0.5;
   const bild: Bild = {
-    name: hufeisen
-      ? "Ein beschrifteter Hufeisenmagnet und ein Punkt P."
-      : "Ein beschrifteter Stabmagnet und ein Punkt P.",
-    quelle: hufeisen ? "hufeisen" : "stab",
+    name: planet
+      ? "Die Erde als Modell: ein Stabmagnet im Inneren, rundherum ein Punkt P."
+      : hufeisen
+        ? "Ein beschrifteter Hufeisenmagnet und ein Punkt P."
+        : "Ein beschrifteter Stabmagnet und ein Punkt P.",
+    quelle: planet ? "erde" : hufeisen ? "hufeisen" : "stab",
     winkel,
     umgekehrt,
     darstellung: "keine",
@@ -143,17 +146,19 @@ function nadel(seed: number): Task {
   };
   const a = aufbauVon(bild);
   const n = a.nord as Vek;
-  const bez = bezug(a);
+  const bez = planet ? betrag(feld(a, { x: 2.5, y: 0 })) : bezug(a);
   let p: Vek = { x: 3, y: 2 };
   let richtig: Richtung = "rechts";
   let naiv: Richtung = "links";
   for (let versuch = 0; versuch < 400; versuch++) {
     const q = { x: Math.round((next() * 9 - 4.5) * 2) / 2, y: Math.round((next() * 5.4 - 2.7) * 2) / 2 };
-    if (imKoerper(a, q, 0.9) || betrag(feld(a, q)) < 0.05 * bez) continue;
+    if (planet ? Math.hypot(q.x, q.y) < (a.kugel ?? 0) + 0.8 : imKoerper(a, q, 0.9)) continue;
+    if (betrag(feld(a, q)) < 0.05 * bez) continue;
     const w = nadelWinkel(a, q);
     if (abstandZurMitte(w) > 11) continue;
     const r = richtungVon(w);
-    const z = richtungVon((Math.atan2(n.y - q.y, n.x - q.x) * 180) / Math.PI);
+    // Mensch ohne die Seite: am Magneten zeigt die Spitze zum Nordpol, auf der Erde nach Norden (oben)
+    const z: Richtung = planet ? "oben" : richtungVon((Math.atan2(n.y - q.y, n.x - q.x) * 180) / Math.PI);
     if (r === z) continue;
     p = q;
     richtig = r;
@@ -167,7 +172,7 @@ function nadel(seed: number): Task {
   while (vier.size < 4) vier.add(wahl(next, uebrig));
   const optionen = mischen(next, [...vier]).map((r) => ({ id: r, text: `Nach ${r}` }));
   return {
-    art: "nadel",
+    art: planet ? "erde" : "nadel",
     bild: { ...bild, punktX: p.x, punktY: p.y },
     optionen,
     richtig,
@@ -220,6 +225,8 @@ export function generate(seed: number, props?: Props): Task {
   switch (props?.art ?? "pol") {
     case "nadel":
       return nadel(seed);
+    case "erde":
+      return nadel(seed, true);
     case "strom":
       return strom(seed);
     default:
@@ -258,6 +265,16 @@ const FEHLER: Fehler[] = [
     antwort: (t) => String(t.daten["gegen"]),
   },
   {
+    art: "erde",
+    text: "Die Spitze nach oben gerichtet, so wie ein Kompass am Äquator nach Norden zeigt, statt der Feldlinie am Ort zu folgen.",
+    antwort: (t) => t.naiv,
+  },
+  {
+    art: "erde",
+    text: "Die Richtung der Feldlinie umgekehrt gelesen: vom Nordpol zum Südpol der Erde statt umgekehrt.",
+    antwort: (t) => String(t.daten["gegen"]),
+  },
+  {
     art: "strom",
     text: "Den Umlaufsinn der Nadeln mit der Stromrichtung verwechselt: beide Drähte verkehrt herum.",
     antwort: (t) => t.naiv,
@@ -282,6 +299,12 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       return treffer >= 0
         ? "Du hast die Seite gewählt, zu der die Nadelspitzen zeigen. Die Spitze ist der Nordpol der Nadel, und der wird vom Südpol des Magneten angezogen. Sieh dir an, auf welcher Seite die Spitzen vom Magneten wegzeigen."
         : "Sieh dir die Nadeln an den vier Seiten an: Zeigen die Spitzen zum Magneten hin oder von ihm weg? Daraus folgt, welcher Pol dort liegt.";
+    case "erde":
+      return treffer === 0
+        ? "Du hast die Nadel nach oben gerichtet. Das gilt nur nahe dem Äquator. Die Nadel folgt der Feldlinie an ihrem Ort, und diese Linien laufen um die Erde herum, wie bei einem Stabmagneten."
+        : treffer === 1
+          ? "Du hast die Linie in der falschen Richtung gelesen. Außen laufen die Feldlinien vom Nordpol zum Südpol des Erdmagneten, und die Spitze zeigt mit."
+          : "Verfolge die Feldlinie, die durch den Punkt P läuft: Sie verläuft außen vom Nordpol des Erdmagneten zu seinem Südpol. Die Spitze zeigt in diese Richtung.";
     case "nadel":
       return treffer === 0
         ? "Du hast die Spitze zum Nordpol des Magneten gerichtet. Die Nadel folgt aber der Feldlinie an ihrem Ort, und die Feldlinien laufen außen vom Nordpol zum Südpol. Verfolge die Linie durch den Punkt."
@@ -301,6 +324,10 @@ export const angaben = (task: Task): string => {
   switch (task.art) {
     case "pol":
       return `Ein Stabmagnet liegt unter einer Abdeckung. Die Spitze der Nadel zeigt oben nach ${String(d["oben"])}, rechts nach ${String(d["rechts"])}, unten nach ${String(d["unten"])} und links nach ${String(d["links"])}.`;
+    case "erde": {
+      const g = (v: unknown) => String(Math.round(Number(v) * 10) / 10).replace(".", ",");
+      return `Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 | 0), oben ist Norden. Der Punkt P liegt bei (${g(d["px"])} | ${g(d["py"])}).`;
+    }
     case "nadel": {
       const a = aufbauDerAufgabe(task);
       const n = a.nord as Vek;
@@ -337,6 +364,7 @@ export function mistakes(task: Task, _props?: Props): (Answer | undefined)[] {
 
 const ABOUT: Record<Art, string> = {
   pol: "Ein Stabmagnet liegt unter einer Abdeckung, rundherum stehen Kompassnadeln. Das Kind wählt die Seite, auf der der Nordpol liegt (oben, rechts, unten, links).",
+  erde: "Die Erde als Modell mit einem Stabmagneten im Inneren und ein Punkt P. Das Kind wählt, in welche von vier Richtungen die Spitze einer Nadel in P zeigt.",
   nadel:
     "Ein beschrifteter Stab- oder Hufeisenmagnet und ein Punkt P. Das Kind wählt, in welche von vier Richtungen die Spitze einer Nadel in P zeigt.",
   strom:

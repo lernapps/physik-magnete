@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Erdmagnetfeld und Kompass
+description: "Erklären, wie ein Kompass mit dem Magnetfeld der Erde die Himmelsrichtung anzeigt."
+competencies: [erdmagnetfeld-kompass]
+blocks:
+  - type: section
+    id: einstieg
+    title: Ausprobieren
+    blocks:
+      - type: text
+        text: |
+          Nach dieser Seite kannst du erklären, warum ein Kompass nach Norden zeigt. Du kennst schon das Feld eines Stabmagneten und weißt, dass die Spitze einer Nadel zum Südpol eines Magneten zeigt.
+      - type: text
+        text: |
+          Das Bild zeigt die Erde als Modell: In ihrem Inneren steckt ein Stabmagnet. Oben ist Norden. Um die Erde stehen Kompassnadeln, und ein Kompass lässt sich führen. Die Knöpfe wechseln zwischen Nadeln und Feldlinien. Führe den Kompass vom Äquator nach oben und nach unten. Wohin zeigt die Spitze am Äquator, wohin über dem geografischen Nordpol?
+      - type: vue-component
+        id: erde-ausprobieren
+        component: Feldbild
+        props:
+          name: Die Erde als Modell mit einem Stabmagneten im Inneren, umgeben von Kompassnadeln, mit einem Kompass zum Führen. Oben ist Norden.
+          quelle: erde
+          darstellung: nadeln
+          stellbar: [darstellung, kompass]
+          kompassX: 3.2
+          kompassY: 0
+        nojs: |
+          Die Erde als Kugel mit einem Stabmagneten im Inneren. Sein Südpol liegt oben, im geografischen Norden, sein Nordpol unten, im geografischen Süden. Am Äquator zeigen die Nadeln nach oben, zum geografischen Nordpol. Über dem Nordpol zeigen sie nach unten, in die Erde hinein.
+  - type: section
+    id: erklaerung
+    title: Die Erde als Magnet
+    blocks:
+      - type: text
+        text: |
+          Die Erde hat ein Magnetfeld, ähnlich dem eines Stabmagneten. Ein Kompass ist eine Magnetnadel, die sich frei drehen kann. Sie folgt dem Feld der Erde. Ihre Spitze, die Nordseite der Nadel, zeigt zum geografischen Norden. Dort liegt in der Erde ein magnetischer **Südpol**, und der zieht die Nordspitze an.
+      - type: text
+        text: |
+          Der **geografische Nordpol** ist darum ein magnetischer Südpol. Am geografischen Südpol liegt ein magnetischer Nordpol. Die Namen „Nordpol“ und „Südpol“ eines Magneten kommen davon, dass ein Pol nach Norden und der andere nach Süden zeigt.
+      - type: text
+        text: |
+          Nahe am Äquator verläuft das Erdfeld waagerecht, und der Kompass zeigt genau nach Norden. Nahe den Polen läuft es schräg in die Erde hinein oder aus ihr heraus. Ein Magnet in der Nähe stört den Kompass, denn sein Feld ist dann viel stärker.
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: |
+              Das Bild mit dem Stabmagneten im Inneren ist ein Modell. Das Feld der Erde entsteht in Wirklichkeit durch Strömungen im flüssigen Erdkern, und es ändert sich über die Jahre.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: nadel-an-der-erde
+        component: FeldAufgabe
+        props:
+          art: erde
+          frage: Im Punkt P steht frei eine Kompassnadel. In welche Richtung zeigt ihre Spitze?
+        examples:
+          accepted:
+            - { answer: rechts unten, seed: 1 }
+          rejected:
+            - { answer: oben, seed: 1 }
+      - type: single-choice
+        id: warum-nach-norden
+        text: Warum zeigt die Spitze einer Kompassnadel nach Norden?
+        options:
+          - text: Im Norden liegt ein magnetischer Südpol der Erde, und er zieht die Nordspitze an.
+            correct: true
+            info: Ungleiche Pole ziehen sich an. Die Spitze ist der Nordpol der Nadel, also zieht sie ein Südpol an.
+          - text: Im Norden liegt ein magnetischer Nordpol der Erde, und er zieht die Nordspitze an.
+            correct: false
+            info: Ein Nordpol würde die Nordspitze abstoßen. Gleiche Pole stoßen sich ab.
+          - text: Im Norden liegt ein magnetischer Nordpol der Erde, und er stößt die Südseite der Nadel ab.
+            correct: false
+            info: Die Südseite der Nadel wird von einem Nordpol angezogen, nicht abgestoßen. Prüfe, welcher Pol im Norden liegt.
+          - text: Die Nadel dreht sich nach der Sonne, die im Norden am höchsten steht.
+            correct: false
+            info: Die Sonne hat damit nichts zu tun. Ein Kompass funktioniert auch nachts und im Keller.
+        explanation: Die Nordspitze der Nadel zeigt zum magnetischen Südpol der Erde, und der liegt im geografischen Norden.
+      - type: single-choice
+        id: pol-im-norden
+        text: Welche Aussage über die Pole der Erde ist richtig?
+        options:
+          - text: Der geografische Nordpol ist ein magnetischer Südpol.
+            correct: true
+            info: Dort zieht der Erdmagnet die Nordspitze der Kompassnadel an. Das geht nur mit einem Südpol.
+          - text: Der geografische Nordpol ist ein magnetischer Nordpol.
+            correct: false
+            info: Dann würde die Nordspitze der Nadel abgestoßen und zeigte nach Süden.
+          - text: Der geografische Südpol ist auch ein magnetischer Südpol.
+            correct: false
+            info: Die Erde ist ein Magnet mit zwei verschiedenen Polen. Am geografischen Südpol liegt der andere.
+          - text: Die Erde hat nur im Norden einen magnetischen Pol.
+            correct: false
+            info: Jeder Magnet hat zwei Pole. Der zweite liegt im Süden.
+        explanation: Am geografischen Nordpol liegt ein magnetischer Südpol. Am geografischen Südpol liegt ein magnetischer Nordpol.
+      - type: single-choice
+        id: kompass-am-magnet
+        text: Du legst einen Kompass dicht neben einen starken Stabmagneten. Die Nadel zeigt nicht mehr nach Norden. Warum?
+        options:
+          - text: Das Feld des Magneten ist dort viel stärker als das der Erde, und die Nadel folgt ihm.
+            correct: true
+            info: Die Nadel folgt immer dem stärkeren Feld an ihrem Ort. Nahe am Magneten ist das sein Feld.
+          - text: Der Magnet hat das Magnetfeld der Erde dauerhaft aufgehoben.
+            correct: false
+            info: Das Feld der Erde bleibt bestehen. Ein kleiner Magnet kann es nicht verändern, nur an seinem Ort übertönen.
+          - text: Der Kompass ist durch den Magneten kaputtgegangen und zeigt nie wieder nach Norden.
+            correct: false
+            info: Ein Kompass zeigt wieder nach Norden, wenn der Magnet weg ist.
+          - text: Die Nadel wird vom Nordpol des Magneten immer nach oben gezogen.
+            correct: false
+            info: Die Nadel dreht sich nach den Feldlinien des Magneten. Die laufen in verschiedene Richtungen.
+        explanation: Die Nadel zeigt in Richtung des stärksten Feldes an ihrem Ort.

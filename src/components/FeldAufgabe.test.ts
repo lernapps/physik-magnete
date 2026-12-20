@@ -16,7 +16,7 @@ import {
 } from "./FeldAufgabe.ts";
 import type { Art } from "./FeldAufgabe.ts";
 
-const ARTEN: Art[] = ["pol", "nadel", "strom"];
+const ARTEN: Art[] = ["pol", "nadel", "strom", "erde"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
 const props = (art: Art) => ({ art, frage: "Frage?" });
 const gen = (art: Art, seed: number) => generate(seed, props(art));
@@ -101,6 +101,18 @@ test("nadel: die Antwort folgt der Feldlinie; der Nordpol-Fehler und der Umkehr-
   }
   const t = gen("nadel", 3);
   expect(reason(t, t.naiv)).toContain("Nordpol des Magneten");
+});
+
+test("erde: Punkte rund um die Erde, die Nadel folgt der Feldlinie, „nach oben“ ist der Fehler des Alltags", () => {
+  for (const seed of seeds) {
+    const t = gen("erde", seed);
+    expect(t.naiv).toBe("oben");
+    expect(t.richtig).not.toBe("oben");
+    expect(t.bild.quelle).toBe("erde");
+    expect(t.optionen).toHaveLength(4);
+  }
+  const richtungen = new Set(seeds.map((s) => gen("erde", s).richtig));
+  expect(richtungen.size).toBeGreaterThanOrEqual(4);
 });
 
 test("strom: vier Kombinationen kommen vor; die Umkehr beider Drähte ist der naive Fehler", () => {

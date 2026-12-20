@@ -8,7 +8,7 @@ import { check, generate } from "./FeldAufgabe.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: pol (Nordpol unter einer Abdeckung), nadel (Nadel an einem Punkt), strom (Strom in zwei Drähten). */
-  art: "pol" | "nadel" | "strom";
+  art: "pol" | "nadel" | "strom" | "erde";
   /** Die Frage über der Zeichnung. Die Angaben stehen in der Zeichnung, nicht hier. */
   frage: string;
   /** Die Nummer der Aufgabe, die der Explainer gibt. */
