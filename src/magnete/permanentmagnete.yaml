@@ -34,7 +34,7 @@ blocks:
           Zwei Magnete wirken aufeinander, auch ohne sich zu berühren. **Ungleiche Pole ziehen sich an** (Nordpol und Südpol). **Gleiche Pole stoßen sich ab** (Nordpol und Nordpol, Südpol und Südpol). Darum dreht sich die Spitze der Nadel zum Südpol des Magneten hin.
       - type: text
         text: |
-          Ein Magnet zieht nicht alles an. **Magnetisierbar** sind Eisen, Nickel und Kobalt und Stoffe, die daraus bestehen, zum Beispiel Stahl. Eisen wird von beiden Polen angezogen. Kupfer, Aluminium, Holz, Glas und Kunststoff zieht ein Magnet nicht an.
+          Ein Magnet zieht nicht alles an. **Magnetisierbar** sind Eisen, Nickel und Kobalt und Stoffe, die daraus bestehen, zum Beispiel Stahl. Eisen wird von beiden Polen angezogen. Kupfer, Aluminium, Holz, Glas und Kunststoff zieht ein Magnet nicht an. Auch Münzen unterscheiden sich: Eine 1-Cent-Münze hat einen Kern aus Stahl unter der Kupferschicht, und ein Magnet zieht sie an. Eine 50-Cent-Münze besteht aus einer Kupferlegierung ohne Eisen, und ein Magnet zieht sie nicht an.
       - type: text
         text: |
           Jeder Magnet hat zwei Pole. Man kann sie nicht trennen: Zerbricht man einen Magneten, hat jedes Stück wieder einen Nordpol und einen Südpol.
@@ -91,21 +91,21 @@ blocks:
         id: gegenstaende-sortieren
         text: Welche dieser Gegenstände zieht ein Magnet an?
         options:
-          - text: Ein Nagel aus Stahl
+          - text: Eine 1-Cent-Münze
+            correct: true
+            info: Die 1-Cent-Münze hat einen Kern aus Stahl unter der Kupferschicht. Stahl besteht überwiegend aus Eisen und wird angezogen.
+          - text: Eine Büroklammer aus Stahl
             correct: true
             info: Stahl besteht überwiegend aus Eisen und wird angezogen.
-          - text: Eine Konservendose aus Weißblech
-            correct: true
-            info: Weißblech ist dünner Stahl mit einer Zinnschicht. Der Stahl wird angezogen.
-          - text: Eine Folie aus Aluminium
+          - text: Eine 50-Cent-Münze
             correct: false
-            info: Aluminium ist ein Metall, aber nicht magnetisierbar.
+            info: Sie besteht aus einer Kupferlegierung ohne Eisen. Ein Magnet zieht sie nicht an.
           - text: Ein Schlüssel aus Messing
             correct: false
             info: Messing besteht aus Kupfer und Zink. Beide sind nicht magnetisierbar.
-          - text: Ein Löffel aus Silber
+          - text: Eine Folie aus Aluminium
             correct: false
-            info: Silber ist ein Metall, das ein Magnet nicht anzieht.
+            info: Aluminium ist ein Metall, aber nicht magnetisierbar.
         explanation: Nicht jedes Metall ist magnetisierbar. Es kommt darauf an, ob Eisen, Nickel oder Kobalt im Stoff stecken.
       - type: single-choice
         id: magnet-zerbrechen

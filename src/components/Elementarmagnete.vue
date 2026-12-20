@@ -96,8 +96,8 @@ const beschreibung = computed(() => {
   const w = geordnetAnteil.value;
   const zustand = fertig.value
     ? geteilt.value
-      ? "Das Stück ist durchgebrochen, beide Teile haben links eine Nordseite und rechts eine Südseite."
-      : "Alle kleinen Magnete zeigen mit der Nordseite nach links. Links liegt ein Nordpol, rechts ein Südpol."
+      ? "Das Stück ist durchgebrochen, beide Teile haben links einen Nordpol und rechts einen Südpol."
+      : "Alle kleinen Magnete zeigen mit dem Nordpol nach links. Links liegt ein Nordpol, rechts ein Südpol."
     : w > 0
       ? "Ein Teil der kleinen Magnete ist schon geordnet."
       : "Die kleinen Magnete zeigen in alle Richtungen.";
@@ -162,7 +162,7 @@ const NORD = "M0 -3.2L9 0L0 3.2Z";
           <use :href="`#${id}-n`" />
         </g>
         <text x="36" :y="H - 8" class="beschr">
-          Ausgefüllte Seite = Nordseite{{ fertig ? "; grau = Nordpol, gestrichelt = Südpol" : "" }}
+          Ausgefüllte Hälfte = Nordpol des kleinen Magneten{{ fertig ? "; grau = Nordpol, gestrichelt = Südpol" : "" }}
         </text>
       </g>
     </svg>

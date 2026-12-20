@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du erklären, wie man ein Stück Eisen zu einem Magneten macht und wie es seine Wirkung wieder verliert. Du weißt schon: Ein Magnet hat einen Nordpol und einen Südpol, und beim Durchbrechen hat jedes Stück wieder beide Pole.
       - type: text
         text: |
-          Das Bild zeigt ein Eisenstück, in dem viele kleine Magnete liegen. Jeder ist ein Pfeil: die ausgefüllte Seite ist seine Nordseite. Zeigen alle Nordseiten nach links, liegt am linken Ende des Stücks ein Nordpol (grauer Balken) und am rechten Ende ein Südpol (gestrichelt). Der Knopf „Mit dem Nordpol streichen“ führt den Nordpol eines Magneten in 4 Sekunden von links nach rechts über das Stück. „Schütteln“ wirft die kleinen Magnete durcheinander. „In der Mitte durchbrechen“ geht erst, wenn das Stück geordnet ist, und teilt es. „Schütteln“ macht es wieder unmagnetisch. Streiche, schüttle, brich durch. Was ändert sich an den kleinen Magneten, was am Stück?
+          Das Bild zeigt ein Eisenstück, in dem viele kleine Magnete liegen. Jeder ist ein Pfeil: die ausgefüllte Hälfte ist sein Nordpol. Zeigen alle Nordpole der kleinen Magnete nach links, liegt am linken Ende des Stücks ein Nordpol (grauer Balken) und am rechten Ende ein Südpol (gestrichelt). Der Knopf „Mit dem Nordpol streichen“ führt den Nordpol eines Magneten in 4 Sekunden von links nach rechts über das Stück. „Schütteln“ wirft die kleinen Magnete durcheinander. „In der Mitte durchbrechen“ geht erst, wenn das Stück geordnet ist, und teilt es. „Schütteln“ macht es wieder unmagnetisch. Streiche, schüttle, brich durch. Was ändert sich an den kleinen Magneten, was am Stück?
       - type: vue-component
         id: eisenstueck-ausprobieren
         component: Elementarmagnete
@@ -20,7 +20,7 @@ blocks:
           name: Ein Eisenstück aus 24 kleinen Magneten, die man mit einem Magneten ordnen kann.
           stellbar: [streichen, schuetteln, teilen]
         nojs: |
-          Ein Eisenstück aus 24 kleinen Magneten. Zuerst zeigen sie in alle Richtungen, das Stück ist kein Magnet. Streicht man es mit dem Nordpol eines Magneten von links nach rechts, drehen sich die kleinen Magnete Spalte für Spalte, bis alle mit der Nordseite nach links zeigen. Links liegt dann ein Nordpol, rechts ein Südpol. Schütteln bringt sie wieder durcheinander. Bricht man das geordnete Stück durch, hat jedes Teil wieder einen Nordpol und einen Südpol.
+          Ein Eisenstück aus 24 kleinen Magneten. Zuerst zeigen sie in alle Richtungen, das Stück ist kein Magnet. Streicht man es mit dem Nordpol eines Magneten von links nach rechts, drehen sich die kleinen Magnete Spalte für Spalte, bis alle mit dem Nordpol nach links zeigen. Links liegt dann ein Nordpol, rechts ein Südpol. Schütteln bringt sie wieder durcheinander. Bricht man das geordnete Stück durch, hat jedes Teil wieder einen Nordpol und einen Südpol.
   - type: section
     id: erklaerung
     title: Kleine Magnete im Eisen
@@ -61,7 +61,7 @@ blocks:
         mistakes:
           - value: "e.falsch"
             message: Du hast den Pol des Magneten für den Pol am Abhebeende genommen. Am Ende, an dem du abhebst, entsteht der andere Pol.
-        hint: "Die Elementarmagnete drehen sich, weil der Pol des Magneten sie anzieht oder abstößt. Überlege, wohin ihre Nordseiten zeigen, wenn der Magnet sie verlässt."
+        hint: "Die Elementarmagnete drehen sich, weil der Pol des Magneten sie anzieht oder abstößt. Überlege, wohin ihre Nordpole zeigen, wenn der Magnet sie verlässt."
         steps:
           - "Der {{e.p}} des Magneten dreht die Elementarmagnete. Nach dem Streichen liegen sie geordnet, und am Ende, an dem du abhebst, entsteht der andere Pol als der, mit dem du streichst."
           - "Am anderen Ende liegt der gleiche Pol wie der des Magneten. Am {{e.ende}} Ende gilt also: {{e.antwort}}"
