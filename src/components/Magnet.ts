@@ -386,9 +386,11 @@ let steilste = 1;
 /** Der Fluss durch eine Windung (Radius 1 cm) bei der Lage d des Mittelpunkts des Magneten, ungenormt. */
 function fluss(d: number): number {
   const h = MAGNET_CM / 2;
+  // Die Windung (Radius 0,5 cm) liegt innerhalb der Ringe des Magneten (Radius 0,6 cm): so bleibt das Feld in ihrer
+  // Ebene glatt, auch wenn ein Ring genau in der Ebene liegt.
   const magnet: Aufbau = {
     quelle: "stab",
-    ringe: stapel(d - h, 0, d + h, 0, 11, 0.6, 1),
+    ringe: stapel(d - h, 0, d + h, 0, 21, 0.6, 1),
     draehte: [],
     koerper: [],
     saat: [],
@@ -396,7 +398,7 @@ function fluss(d: number): number {
   const n = 16;
   let summe = 0;
   for (let k = 0; k < n; k++) {
-    const rho = (k + 0.5) / n;
+    const rho = (0.5 * (k + 0.5)) / n;
     summe += feld(magnet, { x: 0, y: rho }).x * rho;
   }
   return summe / n;
@@ -406,8 +408,20 @@ function flusstafel(): number[] {
   if (tafel === undefined) {
     const roh: number[] = [];
     for (let d = -FLUSS_GRENZE; d <= FLUSS_GRENZE + 1e-9; d += FLUSS_SCHRITT) roh.push(fluss(d));
-    const hoechst = Math.max(...roh.map(Math.abs));
-    tafel = roh.map((f) => f / hoechst);
+    // Die Ringe des Magneten liegen in Abständen und machen das Feld wellig. Ein gleitender Mittelwert über einen Ringabstand glättet das.
+    const glatt = (liste: number[]): number[] =>
+      liste.map((_, i) => {
+        let summe = 0;
+        let anzahl = 0;
+        for (let j = Math.max(0, i - 2); j <= Math.min(liste.length - 1, i + 2); j++) {
+          summe += liste[j] as number;
+          anzahl++;
+        }
+        return summe / anzahl;
+      });
+    const glattRoh = glatt(glatt(roh));
+    const hoechst = Math.max(...glattRoh.map(Math.abs));
+    tafel = glattRoh.map((f) => f / hoechst);
     steilste = Math.max(...tafel.slice(1).map((f, k) => Math.abs(f - (tafel as number[])[k]!) / FLUSS_SCHRITT));
   }
   return tafel;

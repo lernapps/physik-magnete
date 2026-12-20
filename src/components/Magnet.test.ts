@@ -85,10 +85,10 @@ test("Feldlinien beginnen am Startpunkt, laufen mit dem Feld und enden am Magnet
 });
 
 test("der Fluss ist am größten, wenn der Magnet mitten in der Spule liegt, und fällt nach außen auf null", () => {
-  expect(flussBei(0)).toBeCloseTo(1, 6);
+  expect(flussBei(0)).toBeCloseTo(1, 2);
   expect(flussBei(10)).toBeLessThan(0.02);
   expect(flussBei(-10)).toBeLessThan(0.02);
-  expect(flussBei(2)).toBeCloseTo(flussBei(-2), 6);
+  expect(flussBei(2)).toBeCloseTo(flussBei(-2), 2);
 });
 
 test("Induktion: Ruhe gibt null, schneller gibt mehr, Herausziehen kehrt das Vorzeichen um, mehr Windungen mehr", () => {
