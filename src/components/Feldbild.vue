@@ -37,6 +37,8 @@ const props = defineProps<{
   /** Ein Punkt „P“ im Bild, an dem eine Nadel gefragt ist: x und y in Bildeinheiten. Ohne Wert: kein Punkt. */
   punktX?: number;
   punktY?: number;
+  /** Lässt die Nadeln auf den Achsen durch die Mitte weg (x = 0 oder y = 0), damit die Seiten des Magneten nicht an den Nadeln auf der Achse abzulesen sind. */
+  ohneAchsen?: boolean;
   /** Beschriftet die Pole „N“ und „S“. */
   ohnePole?: boolean;
   /** Die Drähte zeigen ihre Stromrichtung (Punkt oder Kreuz); sonst nur ihre Nummer. */
@@ -103,6 +105,7 @@ const nadeln = computed(() => {
       const x = ix + (a.value.quelle === "spule" ? 0.5 * (iy % 2 === 0 ? 0 : 0) : 0);
       const y = iy;
       if (imKoerper(a.value, { x, y }, 0.3) || nahe(x, y)) continue;
+      if (props.ohneAchsen === true && (x === 0 || y === 0)) continue;
       if (a.value.quelle === "spule" && Math.abs(y) < 0.95 && Math.abs(x) < 2.1) continue;
       if (a.value.quelle === "erde" && Math.hypot(x, y) < (a.value.kugel ?? 0) + 0.1) continue;
       liste.push({ x, y, w: nadelWinkel(a.value, { x, y }) });
@@ -244,6 +247,14 @@ const NADEL = (l: number): { n: string; s: string } => {
 const klein = NADEL(0.72 * E);
 const gross = NADEL(1.5 * E);
 
+// acht kurze Striche um den Punkt P: die Richtungen, aus denen man wählt
+const strahl = (x: number, y: number, grad: number): string => {
+  const w = (grad * Math.PI) / 180;
+  const c = Math.cos(w);
+  const s = Math.sin(w);
+  return `M${px(x) + c * 0.55 * E} ${py(y) - s * 0.55 * E}L${px(x) + c * 0.95 * E} ${py(y) - s * 0.95 * E}`;
+};
+
 const mounted = ref(false);
 onMounted(() => (mounted.value = true));
 const beschreibung = computed(() => {
@@ -256,7 +267,7 @@ const quellen: { q: Quelle; t: string }[] = [
 ];
 const darstellungen: { d: Zeige; t: string }[] = [
   { d: "nadeln", t: "Kompassnadeln" },
-  { d: "spaene", t: "Eisenspäne" },
+  { d: "spaene", t: "Eisenfeilspäne" },
   { d: "linien", t: "Feldlinien" },
 ];
 </script>
@@ -379,6 +390,7 @@ const darstellungen: { d: Zeige; t: string }[] = [
 
       <!-- Punkt P -->
       <g v-if="punktX !== undefined && punktY !== undefined">
+        <path v-for="k in 8" :key="k" :d="strahl(punktX, punktY, (k - 1) * 45)" class="strahl" />
         <circle :cx="px(punktX)" :cy="py(punktY)" :r="0.42 * E" class="punkt-p" />
         <text :x="px(punktX)" :y="py(punktY) + 5" text-anchor="middle" class="pol-text">P</text>
       </g>
@@ -400,7 +412,10 @@ const darstellungen: { d: Zeige; t: string }[] = [
       </g>
 
       <!-- Zeichenerklärung -->
-      <g v-if="darst === 'nadeln' || st('kompass')" class="legende">
+      <g v-if="punktX !== undefined && punktY !== undefined" class="legende">
+        <text x="12" :y="H - 9" class="beschr">Die acht Striche um P sind die acht Richtungen.</text>
+      </g>
+      <g v-else-if="darst === 'nadeln' || st('kompass')" class="legende">
         <g :transform="`translate(18 ${H - 13})`">
           <path :d="klein.s" class="s-teil" />
           <path :d="klein.n" class="n-teil" />
@@ -544,6 +559,11 @@ svg {
   stroke: var(--page-text);
   stroke-width: 2;
   stroke-dasharray: 4 3;
+}
+.strahl {
+  stroke: var(--page-muted);
+  stroke-width: 1.4;
+  fill: none;
 }
 .kompass {
   cursor: grab;

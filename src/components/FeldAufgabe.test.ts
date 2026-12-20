@@ -2,6 +2,7 @@ import { expect, test } from "vite-plus/test";
 import {
   about,
   angaben,
+  aufbauDerAufgabe,
   check,
   describe,
   generate,
@@ -15,6 +16,7 @@ import {
   wrong,
 } from "./FeldAufgabe.ts";
 import type { Art } from "./FeldAufgabe.ts";
+import { nadelWinkel } from "./Magnet.ts";
 
 const ARTEN: Art[] = ["pol", "nadel", "strom", "erde"];
 const seeds = Array.from({ length: 67 }, (_, i) => i + 1);
@@ -83,10 +85,16 @@ for (const art of ARTEN) {
 test("pol: alle vier Seiten kommen vor; der Nordpol liegt dort, wo die Nadelspitzen vom Magneten wegzeigen", () => {
   const seiten = new Set(seeds.map((s) => gen("pol", s).richtig));
   expect(seiten).toEqual(new Set(["oben", "rechts", "unten", "links"]));
-  const t = gen("pol", 1);
-  // die Nadel auf der Seite des Nordpols zeigt nach außen, die auf der Seite des Südpols nach innen
-  const aussen: Record<string, string> = { oben: "oben", rechts: "rechts", unten: "unten", links: "links" };
-  expect(t.daten[t.richtig]).toBe(aussen[t.richtig]);
+  // die Nadel neben der Seite des Nordpols zeigt vom Magneten weg, die neben der Seite des Südpols zu ihm hin
+  const seite: Record<string, [number, number]> = { oben: [1, 3], rechts: [3, -1], unten: [-1, -3], links: [-3, 1] };
+  for (const seed of seeds) {
+    const t = gen("pol", seed);
+    const a = aufbauDerAufgabe(t);
+    const [x, y] = seite[t.richtig] as [number, number];
+    const w = (nadelWinkel(a, { x, y }) * Math.PI) / 180;
+    const nord = a.nord as { x: number; y: number };
+    expect(Math.cos(w) * (x - nord.x) + Math.sin(w) * (y - nord.y)).toBeGreaterThan(0);
+  }
 });
 
 test("nadel: die Antwort folgt der Feldlinie; der Nordpol-Fehler und der Umkehr-Fehler kommen vor", () => {

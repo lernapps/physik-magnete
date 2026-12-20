@@ -19,7 +19,7 @@ test("das Feldbild rendert Nadeln, Pole und die Zeichenerklärung", async () => 
 
 test("stellbar bestimmt die Regler", async () => {
   const html = await render({ name: "Ein Stabmagnet", quelle: "stab", stellbar: ["darstellung", "umpolen"] });
-  expect(html).toContain("Eisenspäne");
+  expect(html).toContain("Eisenfeilspäne");
   expect(html).toContain("Magnet umdrehen");
   expect(html).not.toContain("Hufeisenmagnet");
 });

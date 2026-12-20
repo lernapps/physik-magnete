@@ -37,6 +37,7 @@ export interface Bild {
   mitteY?: number;
   darstellung: "nadeln" | "keine";
   abdecken: boolean;
+  ohneAchsen?: boolean;
   punktX?: number;
   punktY?: number;
   strom?: number;
@@ -73,11 +74,12 @@ const mischen = <T>(next: () => number, liste: readonly T[]): T[] => {
   return kopie;
 };
 
+// die Nadeln, an denen man die Seiten abliest: nicht auf den Achsen, sondern daneben
 const SEITEN: { id: Richtung; x: number; y: number; text: string }[] = [
-  { id: "oben", x: 0, y: 3, text: "oben" },
-  { id: "rechts", x: 3, y: 0, text: "rechts" },
-  { id: "unten", x: 0, y: -3, text: "unten" },
-  { id: "links", x: -3, y: 0, text: "links" },
+  { id: "oben", x: 1, y: 3, text: "oben" },
+  { id: "rechts", x: 3, y: -1, text: "rechts" },
+  { id: "unten", x: -1, y: -3, text: "unten" },
+  { id: "links", x: -3, y: 1, text: "links" },
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -97,6 +99,7 @@ function pol(seed: number): Task {
     mitteY: wahl(next, verschiebung),
     darstellung: "nadeln",
     abdecken: true,
+    ohneAchsen: true,
     hintergrund: false,
   };
   const a = aufbauVon(bild);
@@ -323,7 +326,7 @@ export const angaben = (task: Task): string => {
   const d = task.daten;
   switch (task.art) {
     case "pol":
-      return `Ein Stabmagnet liegt unter einer Abdeckung. Die Spitze der Nadel zeigt oben nach ${String(d["oben"])}, rechts nach ${String(d["rechts"])}, unten nach ${String(d["unten"])} und links nach ${String(d["links"])}.`;
+      return `Ein Stabmagnet liegt unter einer Abdeckung. Die Spitze der Nadel zeigt in der Nähe der oberen Seite nach ${String(d["oben"])}, in der Nähe der rechten Seite nach ${String(d["rechts"])}, in der Nähe der unteren Seite nach ${String(d["unten"])} und in der Nähe der linken Seite nach ${String(d["links"])}.`;
     case "erde": {
       const g = (v: unknown) => String(Math.round(Number(v) * 10) / 10).replace(".", ",");
       return `Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 | 0), oben ist Norden. Der Punkt P liegt bei (${g(d["px"])} | ${g(d["py"])}).`;

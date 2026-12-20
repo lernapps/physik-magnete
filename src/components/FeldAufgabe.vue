@@ -42,6 +42,7 @@ const bildProps = computed(() => {
     mitteX: bild.mitteX,
     mitteY: bild.mitteY,
     abdecken: bild.abdecken && !aufgedeckt.value,
+    ohneAchsen: bild.ohneAchsen,
     punktX: bild.punktX,
     punktY: bild.punktY,
     strom: bild.strom,
