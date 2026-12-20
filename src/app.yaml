@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
 format: 2
-# The strand of the learning map the app stays in, <subject>/<strand> (e.g. mathematik/stochastik); then each page
-# names its competencies. none: the app is on no strand, and no page names competencies. A unit app across the strands
-# of a subject whose map allows it names subject: <subject> (e.g. franzoesisch) instead of strand.
-strand: none
-title: Platzhalter
-intro: Dieses Kapitel hält den Platz frei, bis der geplante Inhalt da ist.
+strand: physik/elektrizitaetslehre
+title: Magnete, Motor, Generator
+intro: |
+  Magnete sind von einem unsichtbaren **Feld** umgeben. Mit Kompassnadeln und Eisenfeilspänen machst du es sichtbar.
+  Auch Strom erzeugt ein Magnetfeld. Daraus bauen wir einen Motor, der aus Strom Bewegung macht, und einen Generator,
+  der aus Bewegung Strom macht. Du sagst vorher, was passiert, und siehst nach, ob es stimmt.
 languages: [de]
-chapters: [thema]
+chapters: [magnete]
