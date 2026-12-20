@@ -57,7 +57,7 @@ for (const art of ARTEN) {
   });
 }
 
-test("pol: Strom vorn nach unten heißt Nordpol rechts; die richtige Menge ist nie leer und nie alle vier", () => {
+test("pol: Strom vorn nach unten heißt Nordpol rechts; die richtige Menge ist nie leer und nie alle drei", () => {
   expect(nordRechts({ windungen: 5, vorn: 1 })).toBe(true);
   expect(nordRechts({ windungen: 5, vorn: -1 })).toBe(false);
   const mengen = new Set<string>();
@@ -65,11 +65,11 @@ test("pol: Strom vorn nach unten heißt Nordpol rechts; die richtige Menge ist n
     const t = gen("pol", seed);
     const k = t.richtig.split(",");
     expect(k.length).toBeGreaterThanOrEqual(1);
-    expect(k.length).toBeLessThanOrEqual(3);
+    expect(k.length).toBeLessThanOrEqual(2);
     mengen.add(t.richtig);
-    expect(t.minis).toHaveLength(4);
+    expect(t.minis).toHaveLength(3);
   }
-  expect(mengen.size).toBeGreaterThanOrEqual(8);
+  expect(mengen.size).toBeGreaterThanOrEqual(4);
 });
 
 test("elektromagnet: der Stärkste ist eindeutig, hält mehr Klammern als der Zweite und hat nicht die meisten Windungen", () => {

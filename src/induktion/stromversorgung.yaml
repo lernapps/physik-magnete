@@ -40,29 +40,12 @@ blocks:
     title: Übung
     blocks:
       - type: generated
-        id: leitungsstrom
-        given:
-          p: { oneOf: [2, 4, 6, 10] }
-          u: { oneOf: [10, 20, 50, 100, 200, 400] }
-        task:
-          text: "Ein Kraftwerk gibt {{p}} MW Leistung in eine Leitung mit {{u}} kV Spannung. Wie groß ist die Stromstärke in der Leitung? Rechne in W und V: 1 MW sind 1 000 000 W, 1 kV sind 1000 V."
-        answer:
-          value: "p * 1000 / u"
-          compare: { number: { format: integer, unit: "A" } }
-        mistakes:
-          - value: "p / u"
-            message: Du hast die Umrechnung der Einheiten vergessen. MW durch kV ergibt noch nicht A. Ein Megawatt sind eine Million Watt, ein Kilovolt tausend Volt.
-          - value: "p * u"
-            message: Die Stromstärke ist Leistung geteilt durch Spannung, nicht Leistung mal Spannung.
-        hint: "Aus $P = U \\cdot I$ folgt $I = P : U$. Rechne zuerst P und U in W und V."
-        steps:
-          - '$I = \frac{P}{U} = \frac{{{p}}\ 000\ 000\ \text{W}}{{{u}}\ 000\ \text{V}} = {{answer}}\ \text{A}$'
-      - type: generated
         id: verlust-prozent
         given:
           k: { oneOf: [4, 5, 10] }
+          p: { oneOf: [2, 4, 6, 10] }
         task:
-          text: "Eine Leitung überträgt eine feste Leistung. Man erhöht die Spannung auf das {{k}}-Fache. Der Verlust in der Leitung wächst mit dem Quadrat der Stromstärke. Auf wie viel Prozent des bisherigen Verlustes sinkt er?"
+          text: "Eine Leitung überträgt eine feste Leistung von {{p}} MW. Man erhöht die Spannung auf das {{k}}-Fache. Auf wie viel Prozent des bisherigen Verlustes in der Leitung sinkt er?"
         answer:
           value: "100 / (k * k)"
           compare: { number: { format: decimal, decimals: 2, tolerance: 0.01, unit: "%" } }

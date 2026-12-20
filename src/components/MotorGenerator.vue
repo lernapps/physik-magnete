@@ -63,6 +63,7 @@ function stoppen(): void {
   if (uhr !== undefined) clearInterval(uhr);
   uhr = undefined;
   laeuft.value = false;
+  zustand.value = { ...zustand.value, tempo: 0 };
 }
 function los(): void {
   stoppen();

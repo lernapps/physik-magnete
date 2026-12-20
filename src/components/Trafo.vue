@@ -178,7 +178,7 @@ const beschreibung = computed(
       </div>
       <div v-if="st('u1')" class="gruppe" role="group" aria-label="Spannung an der Primärspule">
         <button v-for="s in SPANNUNGEN" :key="s" type="button" :aria-pressed="u1 === s" @click="wechsle('u1', s)">
-          {{ s }} V
+          U₁ = {{ s }} V
         </button>
       </div>
       <div v-if="st('art')" class="gruppe" role="group" aria-label="Art der Spannung">
@@ -191,7 +191,7 @@ const beschreibung = computed(
       </div>
       <div v-if="st('messbereich')" class="gruppe" role="group" aria-label="Messbereich des Voltmeters">
         <button v-for="b in BEREICHE" :key="b" type="button" :aria-pressed="bereich === b" @click="bereich = b">
-          {{ b }} V
+          Bereich {{ b }} V
         </button>
       </div>
     </div>

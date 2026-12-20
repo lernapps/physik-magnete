@@ -35,11 +35,11 @@ const ringe = Array.from({ length: 6 }, (_, k) => 96 + k * 5.6);
       <svg
         v-for="(l, i) in task.laeufe"
         :key="i"
-        viewBox="0 0 150 128"
+        viewBox="0 0 150 144"
         role="img"
         :aria-label="`Aufbau ${BUCHSTABEN[i]}: ${l.windungen} Windungen, ${l.staerke === 2 ? 'starker' : 'schwacher'} Magnet, ${l.dauer === 0 ? 'der Magnet liegt still in der Spule' : `Durchgang in ${l.dauer} Sekunden`}, ${l.voran} fährt voran.`"
       >
-        <rect x="0" y="0" width="150" height="128" class="grund" />
+        <rect x="0" y="0" width="150" height="144" class="grund" />
         <text x="8" y="18" class="beschriftung">{{ BUCHSTABEN[i] }}</text>
         <!-- Spule rechts, Magnet links davon (oder in der Spule, wenn er still liegt) -->
         <g v-for="(x, k) in ringe" :key="k">
@@ -65,6 +65,7 @@ const ringe = Array.from({ length: 6 }, (_, k) => 96 + k * 5.6);
         <text x="8" y="112" class="werte">
           {{ l.dauer === 0 ? "Magnet liegt still" : `Durchgang in ${String(l.dauer).replace(".", ",")} s` }}
         </text>
+        <text x="8" y="127" class="werte">{{ l.dauer === 0 ? "kein Pol bewegt sich" : `${l.voran} fährt voran` }}</text>
         <text v-if="aufgedeckt" x="142" y="18" text-anchor="end" class="werte">
           Ausschlag {{ String(task.spitzen[i]).replace(".", ",") }} V
         </text>

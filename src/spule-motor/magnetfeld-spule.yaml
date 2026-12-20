@@ -56,9 +56,9 @@ blocks:
           frage: Bei welchen Spulen liegt der Nordpol rechts?
         examples:
           accepted:
-            - { answer: "0,2", seed: 1 }
+            - { answer: "2", seed: 1 }
           rejected:
-            - { answer: "1,3", seed: 1 }
+            - { answer: "0,1", seed: 1 }
       - type: single-choice
         id: feldlinien-innen
         text: Die Feldlinien einer Spule laufen außen vom Nordpol zum Südpol. Wohin laufen sie innen, in der Spule?
@@ -84,9 +84,9 @@ blocks:
           frage: Unter der Abdeckung liegt ein Magnet oder eine Spule. Auf welcher Seite liegt der Nordpol?
         examples:
           accepted:
-            - { answer: rechts, seed: 3 }
+            - { answer: oben, seed: 3 }
           rejected:
-            - { answer: links, seed: 3 }
+            - { answer: unten, seed: 3 }
       - type: true-false
         id: feldlinien-enden
         text: Die Feldlinien eines Magneten beginnen am Nordpol und enden am Südpol.

@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du erklären, wie ein Generator aus Drehung Wechselspannung macht. Du kennst die Induktion: Ändert sich das Feld in einer Spule, entsteht eine Spannung. Und du kennst den Aufbau des Motors: eine Leiterschleife zwischen Nordpol und Südpol.
       - type: text
         text: |
-          Das Bild zeigt denselben Aufbau, aber ohne Batterie. Stattdessen dreht jemand die Schleife, und ein Voltmeter zeigt die Spannung. Der Regler stellt die Drehzahl ein, der Knopf „Kurbel drehen“ lässt die Schleife in Echtzeit kreisen. Mit dem Regler „Stellung“ stellst du die Schleife selbst. Die Kreise zeigen, wie die Spannung in den Seiten der Schleife fließt. Wie bewegt sich der Zeiger? Was ändert sich mit der Drehzahl? Was geschieht, wenn du auf Schleifringe oder Kommutator umschaltest?
+          Das Bild zeigt denselben Aufbau, aber ohne Batterie. Stattdessen dreht jemand die Schleife, und ein Voltmeter zeigt die Spannung. Der Regler stellt die Drehzahl ein, der Knopf „Kurbel drehen“ lässt die Schleife in Echtzeit kreisen. Mit dem Regler „Stellung“ stellst du die Schleife selbst. Die Kreise zeigen, in welche Richtung der Strom in den Seiten der Schleife fließen würde, wenn der Kreis geschlossen ist. Wie bewegt sich der Zeiger? Was ändert sich mit der Drehzahl? Was geschieht, wenn du auf Schleifringe oder Kommutator umschaltest?
       - type: vue-component
         id: generator-ausprobieren
         component: MotorGenerator
@@ -32,7 +32,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Ein **Generator** hat denselben Aufbau wie der Motor. Man dreht die Schleife von außen, zum Beispiel mit einer Turbine. Dabei ändert sich das Feld, das durch die Schleife geht, und es entsteht eine Spannung. Sie ist am größten, wenn die Schleife waagerecht liegt. Dann ändert sich das Feld am schnellsten. Steht die Schleife senkrecht zum Feld, ist die Spannung null.
+          Ein **Generator** hat denselben Aufbau wie der Motor. Man dreht die Schleife von außen, zum Beispiel mit einer Turbine. Dabei ändert sich das Feld, das durch die Schleife geht, und es entsteht eine Spannung. Liegt die Schleife waagerecht, geht gerade kein Feld durch sie hindurch, aber das Feld in ihr ändert sich am schnellsten: Dort ist die Spannung am größten. Steht die Schleife senkrecht zum Feld, geht das meiste Feld hindurch, aber es ändert sich gerade nicht: Dort ist die Spannung null.
       - type: text
         text: |
           Nach jeder halben Umdrehung läuft die Schleife durch die senkrechte Stellung, und die Richtung der Spannung kehrt sich um. Mit **Schleifringen** gibt das **Wechselspannung**: Der Zeiger pendelt hin und her, und eine Umdrehung ist eine ganze Schwingung. Die Anzahl der Schwingungen je Sekunde heißt Frequenz, in Hertz (Hz). Mit einem **Kommutator** wird jede zweite Halbschwingung umgepolt: Die Spannung hat immer dieselbe Richtung, schwankt aber noch.
@@ -63,21 +63,19 @@ blocks:
       - type: generated
         id: drehzahl-fuer-frequenz
         given:
-          f: { oneOf: [10, 20, 25, 40, 50] }
+          e: { pick: 1, from: { data: generatoren } }
         task:
-          text: "Ein Generator mit Schleifringen soll eine Wechselspannung mit {{f}} Hz erzeugen. Wie viele Umdrehungen je Sekunde muss seine Spule machen?"
+          text: "Ein Generator {{e.bauart}} erzeugt eine {{e.art}} {{e.f}} {{e.einheit}}. Wie viele Umdrehungen je Sekunde macht seine Spule?"
         answer:
-          value: "f"
+          value: "e.antwort"
           compare: { number: { format: integer, unit: "Umdrehungen je Sekunde" } }
         mistakes:
-          - value: "f / 2"
-            message: Du hast angenommen, dass eine halbe Umdrehung schon eine Schwingung ergibt. Nach einer halben Umdrehung ist erst die halbe Schwingung vorbei.
-          - value: "f * 2"
-            message: Du hast die Richtungswechsel gezählt. Eine Schwingung hat zwei Richtungswechsel, und sie entsteht bei einer Umdrehung.
-        hint: Bei Schleifringen ist eine Umdrehung eine ganze Schwingung. Wie viele Schwingungen je Sekunde sind es bei der gefragten Frequenz?
+          - value: "e.falsch"
+            message: Du hast die Zahl der Schwingungen oder Buckel mit der Zahl der Umdrehungen gleichgesetzt. Prüfe, wie viele Schwingungen oder Buckel zu einer Umdrehung gehören. Das hängt davon ab, ob die Spannung umgepolt wird.
+        hint: "Bei Schleifringen ist eine Umdrehung eine ganze Schwingung. Beim Kommutator wird nach jeder halben Umdrehung umgepolt: Wie viele Buckel hat dann eine Umdrehung?"
         steps:
-          - "Eine Umdrehung ist eine ganze Schwingung. {{f}} Hz sind {{f}} Schwingungen je Sekunde."
-          - "Also macht die Spule {{answer}} Umdrehungen je Sekunde."
+          - "Schleifringe: Eine Umdrehung ist eine ganze Schwingung. Kommutator: Eine Umdrehung hat zwei Buckel, denn nach jeder halben Umdrehung wird umgepolt."
+          - "Bei {{e.f}} {{e.einheit}} macht die Spule also {{answer}} Umdrehungen je Sekunde."
       - type: single-choice
         id: doppelt-so-schnell
         text: Du drehst die Schleife eines Generators mit Schleifringen doppelt so schnell. Was ändert sich am Ausschlag des Zeigers?

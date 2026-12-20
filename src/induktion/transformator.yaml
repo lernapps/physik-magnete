@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du erklären, wie ein Transformator (kurz Trafo) die Spannung ändert, und die Spannung an der Sekundärspule berechnen. Du kennst die Induktion und weißt, was Wechselspannung ist.
       - type: text
         text: |
-          Das Bild zeigt zwei Spulen auf einem Eisenring. Links liegt die **Primärspule** an der Quelle, rechts liegt die **Sekundärspule** am Voltmeter. Mit den Knöpfen wählst du die Windungen beider Spulen, die Spannung an der Primärspule und die Art der Spannung. Beide Zeigergeräte haben nur eine Skala. Den Messbereich des unteren Voltmeters stellst du selbst ein: Ist er zu klein, steht der Zeiger am Anschlag. Sage vorher, was U₂ ist, und stelle dann den Messbereich ein. Was zeigt das Gerät bei Gleichspannung?
+          Das Bild zeigt zwei Spulen auf einem Eisenring. Links liegt die **Primärspule** an der Quelle, rechts liegt die **Sekundärspule** am Voltmeter. Mit den Knöpfen wählst du die Windungen beider Spulen, die Spannung an der Primärspule und die Art der Spannung. Beide Voltmeter sind Zeigergeräte: Die Zahl für den Wert steht nicht da, du liest ihn an der Skala ab. Den Messbereich des unteren Voltmeters stellst du selbst ein: Ist er zu klein, steht der Zeiger am Anschlag. Wie hängt U₂ von den Windungen ab? Was zeigt das Gerät bei Gleichspannung?
       - type: vue-component
         id: trafo-ausprobieren
         component: Trafo
@@ -37,7 +37,7 @@ blocks:
         formula: 'U_2 = U_1 \cdot \frac{n_2}{n_1}'
       - type: text
         text: |
-          Die Spannung verhält sich wie die Windungen. Doppelt so viele Windungen auf der Sekundärseite geben doppelt so viel Spannung. Mit weniger Windungen sekundär wird die Spannung kleiner. Ohne Verluste bleibt die Leistung gleich: $U_1 \cdot I_1 = U_2 \cdot I_2$. Hoch transformierte Spannung bedeutet also kleineren Strom.
+          Dabei sind $n_1$ und $n_2$ die Windungen der Primär- und der Sekundärspule. Die Spannung verhält sich wie die Windungen. Doppelt so viele Windungen auf der Sekundärseite geben doppelt so viel Spannung. Mit weniger Windungen sekundär wird die Spannung kleiner. Ohne Verluste bleibt die Leistung gleich: $U_1 \cdot I_1 = U_2 \cdot I_2$. Hoch transformierte Spannung bedeutet also kleineren Strom.
       - type: note
         title: Merke
         blocks:
@@ -66,42 +66,40 @@ blocks:
         steps:
           - '$U_2 = U_1 \cdot \frac{n_2}{n_1} = {{e.u1}}\ \text{V} \cdot \frac{{{e.n2}}}{{{e.n1}}} = {{answer}}\ \text{V}$'
       - type: generated
-        id: trafo-windungen
+        id: trafo-art
         given:
-          e: { pick: 1, from: { data: trafos } }
+          e: { pick: 1, from: { data: trafos-art } }
         task:
-          text: "Ein Trafo hat {{e.n1}} Windungen auf der Primärspule. Aus {{e.u1}} V Wechselspannung sollen {{e.u2}} V werden. Wie viele Windungen braucht die Sekundärspule?"
+          text: "Ein Trafo hat {{e.n1}} Windungen primär und {{e.n2}} Windungen sekundär. Er liegt an {{e.u1}} V {{e.art}} und ist schon eine Weile eingeschaltet. Wie viel Volt zeigt ein Voltmeter an der Sekundärspule?"
         answer:
-          value: "e.n2"
-          compare: { number: { format: integer } }
+          value: "e.u2"
+          compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "V" } }
         mistakes:
-          - value: "e.n1 * e.u1 / e.u2"
-            message: Du hast das Verhältnis der Spannungen verkehrt herum genommen. Mehr Spannung braucht mehr Windungen auf der Sekundärseite.
-          - value: "e.n1"
-            message: Mit gleich vielen Windungen bleibt die Spannung gleich. Hier soll sie sich ändern.
-        hint: "Wie oft passt {{e.u1}} V in {{e.u2}} V? So viel mal so viele Windungen wie primär braucht die Sekundärspule."
+          - value: "e.falsch"
+            message: Prüfe zwei Dinge. Ein Trafo arbeitet nur mit Wechselspannung. Bei Gleichspannung ändert sich das Feld nach dem Einschalten nicht mehr. Bei Wechselspannung steht die Windungszahl der Sekundärspule im Zähler.
+        hint: Ein Trafo braucht ein Feld, das sich ändert. Ändert sich das Feld bei dieser Spannung?
         steps:
-          - '$n_2 = n_1 \cdot \frac{U_2}{U_1} = {{e.n1}} \cdot \frac{{{e.u2}}}{{{e.u1}}} = {{answer}}$'
+          - "Die Art der Spannung entscheidet: Nur eine Wechselspannung ändert das Feld ständig."
+          - "Hier steht {{e.art}}. Ein Voltmeter an der Sekundärspule zeigt {{answer}} V."
       - type: generated
-        id: trafo-strom
+        id: trafo-strom-windungen
         given:
-          e: { pick: 1, from: { data: trafos } }
-          i: { oneOf: [0.5, 1, 2, 4] }
-        where: ["decimals(i * e.u1 / e.u2) <= 2"]
+          i: { oneOf: [1, 2, 4] }
+          n1: { oneOf: [100, 200, 400] }
+          n2: { oneOf: [50, 100, 800] }
+        where: ["n1 != n2", "decimals(i * n1 / n2) <= 2"]
         task:
-          text: "Ein Trafo ohne Verluste liegt an {{e.u1}} V. Primär fließen {{i}} A. An der Sekundärspule liegen {{e.u2}} V. Welcher Strom fließt sekundär?"
+          text: "Ein Trafo ohne Verluste hat {{n1}} Windungen primär und {{n2}} Windungen sekundär. Primär fließen {{i}} A. Welcher Strom fließt sekundär?"
         answer:
-          value: "i * e.u1 / e.u2"
+          value: "i * n1 / n2"
           compare: { number: { format: decimal, decimals: 2, tolerance: 0.01, unit: "A" } }
         mistakes:
-          - value: "i * e.u2 / e.u1"
-            message: Du hast gedacht, mehr Spannung gibt auch mehr Strom. Die Leistung bleibt gleich, also gibt mehr Spannung weniger Strom.
-          - value: "i"
-            message: Der Strom bleibt nur gleich, wenn die Spannung gleich bleibt. Hier ändert sie sich, die Leistung bleibt gleich.
-        hint: "Die Leistung bleibt gleich: {{e.u1}} V mal {{i}} A. Welcher Strom gibt bei {{e.u2}} V dieselbe Leistung?"
+          - value: "i * n2 / n1"
+            message: Du hast gedacht, mehr Windungen geben auch mehr Strom. Mehr Windungen geben mehr Spannung, und bei gleicher Leistung dafür weniger Strom.
+        hint: "Mehr Windungen sekundär geben mehr Spannung. Die Leistung bleibt gleich, also wird der Strom kleiner. Um denselben Faktor."
         steps:
-          - "Primär ist die Leistung {{e.u1}} V mal {{i}} A. Sekundär muss sie genauso groß sein."
-          - "Also {{e.u2}} V mal I₂ gleich {{e.u1}} V mal {{i}} A. Daraus folgt I₂ = {{answer}} A."
+          - "Die Spannung wächst wie die Windungen: sekundär {{n2}} zu {{n1}}. Die Leistung bleibt gleich."
+          - "Also ist der Strom um denselben Faktor kleiner: {{i}} A mal {{n1}} geteilt durch {{n2}} ergibt {{answer}} A."
       - type: generated
         id: trafo-messbereich
         given:

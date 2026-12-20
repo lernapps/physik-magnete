@@ -54,9 +54,9 @@ blocks:
           frage: Ein Magnet liegt unter der Abdeckung. Auf welcher Seite liegt sein Nordpol?
         examples:
           accepted:
-            - { answer: rechts, seed: 3 }
+            - { answer: oben, seed: 3 }
           rejected:
-            - { answer: links, seed: 3 }
+            - { answer: unten, seed: 3 }
       - type: single-choice
         id: spitze-zum-nordpol
         text: "Eine Mitschülerin sagt: „Die Spitze der Nadel zeigt auf den Nordpol des Magneten. Darum liegt der Nordpol dort, wohin die Spitzen zeigen.“ Was stimmt?"
@@ -82,9 +82,9 @@ blocks:
           frage: Im Punkt P steht eine Kompassnadel, die nur vom gezeichneten Magneten beeinflusst wird. In welche Richtung zeigt ihre Spitze?
         examples:
           accepted:
-            - { answer: rechts unten, seed: 5 }
+            - { answer: rechts, seed: 5 }
           rejected:
-            - { answer: rechts oben, seed: 5 }
+            - { answer: links, seed: 5 }
       - type: true-false
         id: linien-kreuzen
         text: Zwei Feldlinien eines Magneten können sich an einer Stelle kreuzen.

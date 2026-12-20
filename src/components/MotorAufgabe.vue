@@ -79,11 +79,11 @@ const geraet = computed(() =>
   <div class="motor-aufgabe">
     <svg
       v-if="task.art === 'kraft'"
-      viewBox="0 0 330 190"
+      viewBox="0 0 330 210"
       role="img"
       :aria-label="`Ein Leiter mit Strom ${task.strom > 0 ? 'aus dem Bild' : 'in das Bild'} zwischen einem Nordpol (${task.nordSeite}) und einem Südpol.`"
     >
-      <rect x="0" y="0" width="330" height="190" class="grund" />
+      <rect x="0" y="0" width="330" height="210" class="grund" />
       <rect :x="polen.n.x" :y="polen.n.y" :width="polen.n.w" :height="polen.n.h" class="n-koerper" />
       <text :x="polen.n.x + polen.n.w / 2" :y="polen.n.y + polen.n.h / 2 + 6" text-anchor="middle" class="buchstabe-n">
         N
@@ -103,7 +103,7 @@ const geraet = computed(() =>
         <path :d="pfeil.linie" class="kraft" />
         <path :d="pfeil.kopf" class="kraft" />
       </g>
-      <text x="12" y="184" class="beschr">Punkt: Strom auf dich zu. Kreuz: Strom von dir weg.</text>
+      <text x="12" y="202" class="beschr">Punkt: Strom auf dich zu. Kreuz: Strom von dir weg.</text>
     </svg>
 
     <svg v-else viewBox="0 0 330 210" role="img" :aria-label="`${geraet}: Kurve der Spannung über der Zeit.`">

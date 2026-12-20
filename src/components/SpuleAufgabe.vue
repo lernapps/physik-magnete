@@ -22,20 +22,12 @@ const emit = defineEmits<{ answer: [string | undefined] }>();
 const BUCHSTABEN = ["A", "B", "C", "D"];
 const task = computed(() => generate(props.seed, props));
 const gewaehlt = ref<string | undefined>(undefined);
-const haken = ref<number[]>([]);
 const name = useId();
 const aufgedeckt = computed(() => props.checked && gewaehlt.value !== undefined && check(task.value, gewaehlt.value));
 function waehle(id: string): void {
   gewaehlt.value = id;
   emit("answer", id);
 }
-function umschalten(i: number): void {
-  haken.value = haken.value.includes(i) ? haken.value.filter((k) => k !== i) : [...haken.value, i].sort();
-  const antwort = haken.value.length === 0 ? undefined : haken.value.join(",");
-  gewaehlt.value = antwort;
-  emit("answer", antwort);
-}
-
 // kleine Spule: Windungen als Ellipsen, vorn dick mit Pfeil
 const BREITE = 150;
 const mini = (windungen: number): number[] =>
@@ -107,17 +99,9 @@ const chevron = (x: number, y: number, runter: boolean) =>
       ohne-klammern
       :ohne-pole="!aufgedeckt"
       :ohne-vorzeichen="!aufgedeckt"
-      zeige-werte
     />
 
-    <fieldset v-if="task.art === 'pol'">
-      <legend>{{ frage }}</legend>
-      <label v-for="(_, i) in task.minis" :key="i" class="option">
-        <input type="checkbox" :checked="haken.includes(i)" @change="umschalten(i)" />
-        <span>Spule {{ BUCHSTABEN[i] }}</span>
-      </label>
-    </fieldset>
-    <fieldset v-else>
+    <fieldset>
       <legend>{{ frage }}</legend>
       <label v-for="o in task.optionen" :key="o.id" class="option">
         <input type="radio" :name="name" :value="o.id" :checked="gewaehlt === o.id" @change="waehle(o.id)" />

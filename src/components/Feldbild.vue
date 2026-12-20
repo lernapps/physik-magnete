@@ -432,6 +432,9 @@ const darstellungen: { d: Zeige; t: string }[] = [
       </g>
     </svg>
 
+    <p v-if="a.quelle === 'leiter' && !an" class="zeile" role="status">
+      Ohne Strom gibt es kein Feld um den Draht. Die Nadeln zeigen alle nach Norden, nach oben.
+    </p>
     <p v-if="st('kompass')" class="zeile" aria-live="polite">
       Kompass: {{ kompassText }} Zieh ihn mit der Maus oder dem Finger, oder nutze die Pfeiltasten.
     </p>

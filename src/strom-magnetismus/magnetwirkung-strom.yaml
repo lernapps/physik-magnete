@@ -32,13 +32,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Fließt Strom durch einen Draht, ist der Draht von einem **Magnetfeld** umgeben. Die Feldlinien sind Kreise um den Draht. Die Nadeln zeigen es an: Nahe dem Draht folgen sie dem Kreis, weiter weg gewinnt wieder die Erde. Ohne Strom gibt es das Feld nicht. Kehrt man den Strom um, kehrt sich der Umlaufsinn um.
+          Fließt Strom durch einen Draht, ist der Draht von einem **Magnetfeld** umgeben. Die Feldlinien sind Kreise um den Draht. Die Nadeln zeigen es an: Nahe dem Draht folgen sie dem Kreis, weiter weg gewinnt wieder die Erde. Ohne Strom gibt es das Feld nicht. Kehrt man den Strom um, kehrt sich der Umlaufsinn um. Der Umlaufsinn sagt, in welcher Richtung die Nadelspitzen im Kreis laufen.
       - type: text
         text: |
-          Die **Rechte-Hand-Regel** verbindet Strom und Feld: Der Daumen zeigt in die technische Stromrichtung (von Plus nach Minus). Die gekrümmten Finger zeigen den Umlaufsinn der Feldlinien, in den die Nadelspitzen zeigen.
+          Die **Rechte-Hand-Regel** verbindet Strom und Feld: Der Daumen zeigt in die technische Stromrichtung (von Plus nach Minus). Die gekrümmten Finger zeigen den Umlaufsinn der Feldlinien, in den die Nadelspitzen zeigen. Kommt der Strom auf dich zu (Punkt), laufen die Nadelspitzen gegen den Uhrzeigersinn.
       - type: text
         text: |
-          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete, und das Feld wird viel stärker. Hier gilt: Der Kern macht den Magneten dreimal so stark. Je mehr Windungen, je mehr Strom und mit Eisenkern, desto mehr Büroklammern hält der Magnet. Schaltet man den Strom aus, ist das Feld weg.
+          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. Hier gilt: Der Kern macht den Magneten dreimal so stark. Je mehr Windungen, je mehr Strom und mit Eisenkern, desto mehr Büroklammern hält der Magnet. Schaltet man den Strom aus, ist das Feld weg.
       - type: note
         title: Merke
         blocks:
@@ -75,9 +75,9 @@ blocks:
           frage: In welche Richtung fließt der Strom in jedem der beiden Drähte?
         examples:
           accepted:
-            - { answer: "-+", seed: 2 }
-          rejected:
             - { answer: "+-", seed: 2 }
+          rejected:
+            - { answer: "-+", seed: 2 }
       - type: vue-component
         id: staerkster-magnet
         component: SpuleAufgabe

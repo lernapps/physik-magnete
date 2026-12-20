@@ -67,7 +67,9 @@ const pfeile = computed(() => stromAn.value && props.ohneVorzeichen !== true);
 const beschreibung = computed(
   () =>
     `${props.name} ${n.value} Windungen, ${strom.value} A, ${kern.value ? "mit" : "ohne"} Eisenkern. ${
-      props.ohneKlammern === true ? "" : `Der Magnet hält ${anzahl.value} Büroklammern.`
+      props.ohneKlammern === true
+        ? ""
+        : `Der Magnet hält ${anzahl.value} ${anzahl.value === 1 ? "Büroklammer" : "Büroklammern"}.`
     }`,
 );
 const chevron = (x: number, y: number, runter: boolean) =>
@@ -158,7 +160,9 @@ const NADEL_S = "M0 -5L-21 0L0 5Z";
       </text>
     </svg>
 
-    <p v-if="ohneKlammern !== true" class="zeile" aria-live="polite">Der Magnet hält {{ anzahl }} Büroklammern.</p>
+    <p v-if="ohneKlammern !== true" class="zeile" aria-live="polite">
+      Der Magnet hält {{ anzahl }} {{ anzahl === 1 ? "Büroklammer" : "Büroklammern" }}.
+    </p>
 
     <div v-if="stellbar && stellbar.length" class="regler">
       <div v-if="st('strom')" class="gruppe" role="group" aria-label="Stromstärke">

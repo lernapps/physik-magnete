@@ -21,7 +21,7 @@ Deutsch, nur ein Sprachbaum. Erste Version: 11 Bausteine der Karte in vier Kapit
 Eine Seite je Baustein, Ordner = Kapitel, Seiten-ID = Baustein-ID. Reihenfolge in `src/app.yaml`: magnete,
 strom-magnetismus, spule-motor, induktion.
 
-1. `magnete` (5-6): permanentmagnete, elementarmagnete-modell, magnetfeld-feldlinien, erdmagnetfeld-kompass
+1. `magnete` (5-6): permanentmagnete, elementarmagnete-modell, magnetfeld-feldlinien, erdmagnetfeld-kompass (Feldbild-Muster: `magnetfeld-feldlinien`)
 2. `strom-magnetismus` (7-8): `das-brauchst-du` (Recap einfacher-stromkreis), magnetwirkung-strom
 3. `spule-motor` (9-10): magnetfeld-spule, elektromotor
 4. `induktion` (9-10): `das-brauchst-du` (Recap spannung, gleich-wechselstrom, elektrische-leistung),
@@ -64,24 +64,41 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
 
 | Muster | Form | Fest | Variabel |
 |---|---|---|---|
-| Pole aus Nadeln | `FeldAufgabe` | Magnet unter Abdeckung, Nadelgitter | Lage, Richtung, Magnetform |
-| Strom aus Nadeln | `FeldAufgabe` | Draht oder Spule, Nadeln | Stromrichtung |
-| Spulenpol, Elektromagnet | `SpuleAufgabe` | Windungen mit Pfeilen | Wickelsinn, Strom, Kern |
-| Zeigerausschlag vorhersagen | `InduktionAufgabe` | Aufbau mit Spule und Magnet | Tempo, Richtung, Windungen |
-| Kurve zuordnen | `MotorAufgabe` | Schleife, Kommutator oder Ringe | Form der Spannung |
-| Rechnen mit Windungen und Leistung | `generated` | Aufbau, Formel, Einheit | Werte, `mistakes` je Fehlvorstellung |
-| Fehlvorstellung | `single-choice`, `true-false` | Frage aus der Stufe | Optionen mit `info` |
+| Pole aus Nadeln | `FeldAufgabe` (art `pol`) | Magnet oder Spule unter einer Abdeckung, Nadeln neben den Achsen | Lage, Richtung, Magnetform, Verschiebung |
+| Nadel an einem Punkt | `FeldAufgabe` (`nadel`, `erde`) | beschrifteter Magnet oder die Erde, Punkt P mit acht Richtungsstrichen | Form, Drehung, Ort von P |
+| Strom aus Nadeln | `FeldAufgabe` (`strom`) | zwei Drähte, Erdfeld nach oben | Richtung des Stroms je Draht |
+| Spulenpole, Elektromagnet, Pol aus Nadelausschlag | `SpuleAufgabe` (`pol`, `elektromagnet`, `ablesen`) | Spulen mit Pfeilen, vier Aufbauten, Nadel unter der Spule | Wickelrichtung, Windungen, Strom, Kern |
+| Kraft auf einen Leiter, Dauer einer Umdrehung | `MotorAufgabe` (`kraft`, `kurve`) | Leiter zwischen Polen; Spannungskurve | Pole, Stromrichtung; Kommutator oder Ringe, Periode |
+| Ausschlag vorhersagen | `InduktionAufgabe` | vier Aufbauten aus Spule und Magnet | Windungen, Magnetstärke, Dauer, Pol voran |
+| Rechnen mit Windungen, Leistung, Messbereich | `generated` | Aufbau, Formel, Einheit | Werte aus `src/data/trafos.yaml`, `mistakes` je Fehlvorstellung |
+| Pole und Regeln anwenden | `generated` mit Datendatei | Kette aus drei Magneten, Streichen eines Nagels | `src/data/ketten.yaml`, `src/data/streichen.yaml` |
+| Fehlvorstellung | `single-choice`, `multiple-choice`, `true-false`, `matching` | Frage aus der Stufe | Optionen mit `info`, alle ähnlich lang |
 
 ## Figures
 
 - Alle Figuren sind Komponenten aus `src/components/` (SVG mit den Farbvariablen des Explainers, keine eigenen Farben;
-  Bedeutung durch Form, Strich und Beschriftung). Ohne JavaScript stehen `nojs` und `describe`.
-- Pole: ausgefüllt = Nordpol („N“), nur umrandet = Südpol („S“), am Magneten und an der Nadel gleich.
-- Rechenkern `src/components/Magnet.ts`: Felder aus Kreisströmen (Biot-Savart, numerisch), Fluss, Induktionsspannung,
-  Trafo. Ohne Zufall; Anzeige und Prüfung rechnen mit demselben Code.
-- Echtzeit: Animationen laufen mit der Uhr (`performance.now()`), nie schneller als die Wirklichkeit. Nach „Prüfen“
-  führen Aufgaben den Vorgang vor, die Lösung bleibt stehen. Bei `prefers-reduced-motion` steht das Standbild.
-- Jede Komponente bleibt unter 20 kB gzip, Schrift mindestens 11 px bei 360 px.
+  Bedeutung durch Form, Strich und Beschriftung) oder `src/images/stromnetz.svg` (eigene Zeichnung, CC0). Ohne
+  JavaScript stehen `nojs` und `describe`.
+- Pole: ausgefüllt = Nordpol („N“), nur umrandet = Südpol („S“), am Magneten und an der Nadel gleich. Ein Bild nennt
+  das in seiner Legende.
+- Rechenkerne ohne Zufall und ohne Uhr, Anzeige und Prüfung rechnen mit demselben Code: `Magnet.ts` (Felder aus
+  Kreisströmen nach Biot und Savart, Feldlinien, Fluss, Induktion), `Spule.ts` (Elektromagnet), `Elementar.ts`,
+  `MotorSim.ts` (Schleife im Feld), `Induktion.ts`, `Trafo.ts`.
+- Anzeigekomponenten, zum Ausprobieren, mit `nojs` (Props im Kopfkommentar jeder `.vue`): `Feldbild` (Stab, Hufeisen,
+  Spule, Drähte, Erde; Nadeln, Eisenfeilspäne, Feldlinien; Kompass zum Führen), `Spule` (Elektromagnet mit
+  Büroklammern und Kompass), `Elementarmagnete`, `MotorGenerator` (Motor mit Kommutator oder Schleifringen, Generator
+  mit Zeigergerät), `Induktion` (Magnet ziehen, Zeiger in Echtzeit), `Trafo` (Windungen, Messbereich),
+  `Zeigerinstrument` (Skala mit Zeiger, nie eine Zahl für den Wert).
+- Aufgabenkomponenten (senden `answer`; jede `art` hat einen naiven Löser `naiv`, der im Test auf mindestens 70 % der
+  Seeds 1 bis 67 falsch liegt): `FeldAufgabe`, `SpuleAufgabe`, `MotorAufgabe`, `InduktionAufgabe`.
+- Echtzeit: Animationen laufen mit der Uhr (`performance.now()`), nie schneller als die Wirklichkeit: Streichen 4 s
+  (`Elementar.ts`), Durchgang des Magneten 1,5 oder 4 s (`Induktion.ts`), Motor und Generator mit festem Schritt
+  (`MotorSim.ts`), Stoß bei Gleichspannung (`Trafo.ts`). Tests: `Elementar.test.ts`, `Induktion.test.ts`,
+  `MotorSim.test.ts`, `Trafo.test.ts`. Bei `prefers-reduced-motion` steht ein Standbild; der Regler „Stellung“ stellt
+  Motor und Generator von Hand.
+- Die Zahlen einer Aufgabe mit Zeichnung stehen in der Zeichnung (Windungen, Ampere, Dauer), nicht im Aufgabentext.
+- Schrift: mindestens 12,6 Einheiten in den 330 Einheiten breiten Bildern (bei 360 px sind das etwa 11 Pixel).
+- Jede Komponente bleibt unter 20 kB gzip.
 
 ## Sources
 
@@ -92,7 +109,7 @@ Karte `map/physik.yaml` (Quellen KMK, HE, BY, NW stehen dort je Baustein). Keine
 1. Baustein-ID und „Ich kann“-Satz aus `https://lernapps.net/apps/map/physik.json` nehmen; ein fehlender Baustein geht
    als Vorschlag an `lernapps/apps`.
 2. Ordner `src/<kapitel>/` mit `chapter.yaml` anlegen, in `src/app.yaml` eintragen.
-3. Seite nach dem Muster der Seite `src/magnete/magnetfeld-feldlinien.yaml`, `competencies: [<id>]`.
+3. Seite nach dem Muster der Seite `src/magnete/magnetfeld-feldlinien.yaml` (Figur, Erklärung, Übung mit Komponente), `competencies: [<id>]`; Wiederholungsseiten wie `src/induktion/das-brauchst-du.yaml` (`recap`).
 4. Fehlt eine Szene oder Aufgabenart, die Komponente und ihren Test erweitern.
 5. Test mit naivem Löser für jeden neuen `generated`-Block, dann `npx --no -- lernapps check`, Laientest, Commit.
 
@@ -104,4 +121,9 @@ Aus lernapps/physik-bewegung-kraft (Laientest, Issue #2 dort):
   Fehlvorstellungen; reine Divisionen sind kein Beleg.
 - Ein Boolean-Prop ohne Wert ist in Vue `false`: Schalter, die standardmäßig an sein sollen, heißen negativ (`ohneKnopf`).
 - Ein Aufgabentext nennt die Zahlen nicht, wenn sie in der Zeichnung stehen.
-- Überlappende Beschriftungen bei 360 px prüfen, für jede Komponente mit mindestens fünf Seeds.
+- Überlappende Beschriftungen bei 360 px prüfen, für jede Komponente mit mindestens fünf Seeds, mit einem Skript, das die Rechtecke der `text`-Elemente schneidet.
+- Optionen einer Frage sind alle ähnlich lang und gleich gebaut; die richtige ist weder die längste noch die einzige genaue.
+- Ein Wort für eine Sache: „Nordpol der Nadel“, nie „Nordspitze“ oder „Nordseite“.
+- Zeigerinstrumente haben höchstens fünf Zahlen auf der Skala, sonst überlappen sie.
+- Ein Boolean-Prop, der standardmäßig an sein soll, heißt negativ (`ohneKraefte`, `ohneKlammern`): ein fehlender Boolean ist in Vue `false`.
+- Der Fluss in `Magnet.ts` wird durch eine Windung berechnet, die innerhalb der Ringe des Magneten liegt, und geglättet: Ein Ring genau in der Ebene der Windung machte das Feld dort singulär.

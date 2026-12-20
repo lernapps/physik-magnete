@@ -117,7 +117,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   if (answer === task.naiv)
     return "Bei diesem Aufbau fährt der Südpol voran. Dann schlägt der Zeiger beim Hineinfahren nach links aus, so stark er auch ausschlägt. Gefragt ist der Ausschlag nach rechts.";
   if (lauf !== undefined && lauf.dauer === 0)
-    return "Bei diesem Aufbau liegt der Magnet still. Ein ruhender Magnet erzeugt keine Spannung, denn der Fluss ändert sich nicht.";
+    return "Bei diesem Aufbau liegt der Magnet still. Ein ruhender Magnet erzeugt keine Spannung, denn das Feld in der Spule ändert sich nicht.";
   if (lauf?.voran === "Südpol")
     return "Bei diesem Aufbau fährt der Südpol voran, der Zeiger schlägt beim Hineinfahren nach links aus. Suche unter den Aufbauten mit Nordpol voran.";
   return "Die Spannung hängt davon ab, wie schnell sich der Fluss ändert. Vergleiche Windungen, Magnetstärke und die Dauer des Durchgangs zusammen. Eine kürzere Dauer heißt: schneller.";

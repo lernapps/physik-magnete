@@ -134,7 +134,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   const treffer = FEHLER.some((f) => f.art === task.art && f.antwort(task) === answer);
   if (task.art === "kraft")
     return treffer
-      ? "Du hast genau die Gegenrichtung gewählt. Lege die rechte Hand: Der Daumen zeigt in die Stromrichtung, der Zeigefinger in die Richtung des Feldes (vom Nordpol zum Südpol), und der Mittelfinger zeigt die Kraft. Bei einem Punkt kommt der Strom auf dich zu, bei einem Kreuz geht er von dir weg."
+      ? "Das stimmt nicht. Prüfe die Hand und die Reihenfolge der Finger. Lege die rechte Hand: Der Daumen zeigt in die Stromrichtung, der Zeigefinger in die Richtung des Feldes (vom Nordpol zum Südpol), und der Mittelfinger zeigt die Kraft. Bei einem Punkt kommt der Strom auf dich zu, bei einem Kreuz geht er von dir weg."
       : "Wende die Drei-Finger-Regel an: Daumen für den Strom (Punkt: auf dich zu, Kreuz: von dir weg), Zeigefinger für das Feld (vom Nordpol zum Südpol), Mittelfinger für die Kraft.";
   return treffer
     ? "Du hast die Dauer einer Schwingung der Kurve gewählt. Beim Kommutator wird nach jeder halben Umdrehung umgepolt, darum besteht die Kurve aus gleichen Buckeln. Wie viele Buckel sind es bei einer Umdrehung?"

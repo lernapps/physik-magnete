@@ -55,31 +55,37 @@ const BUCHSTABEN = ["A", "B", "C", "D"] as const;
 /** Bei Strom vorn nach unten liegt der Nordpol rechts (Rechte-Hand-Regel, Spule waagerecht). */
 export const nordRechts = (m: MiniSpule): boolean => m.vorn === 1;
 
+/** Alle Teilmengen aus {0, 1, 2} außer der leeren und der vollen, als Schlüssel „0,2“. */
+const TEILMENGEN = ["0", "1", "2", "0,1", "0,2", "1,2"] as const;
+const mengeText = (schluessel: string): string =>
+  `Nordpol rechts bei ${schluessel
+    .split(",")
+    .map((i) => BUCHSTABEN[Number(i)])
+    .join(" und ")}`;
+
 function pol(seed: number): Task {
   const next = zufall(seed);
   const minis: MiniSpule[] = [];
-  let k = 0;
-  while (k < 40) {
-    k++;
-    const kandidat = Array.from({ length: 4 }, (): MiniSpule => ({
+  for (let k = 0; k < 40 && minis.length === 0; k++) {
+    const kandidat = Array.from({ length: 3 }, (): MiniSpule => ({
       windungen: 4 + Math.floor(next() * 4),
       vorn: next() < 0.5 ? 1 : -1,
     }));
     const rechts = kandidat.filter(nordRechts).length;
-    if (rechts >= 1 && rechts <= 3) {
-      minis.push(...kandidat);
-      break;
-    }
+    if (rechts >= 1 && rechts <= 2) minis.push(...kandidat);
   }
-  if (minis.length === 0) minis.push(...[1, -1, 1, -1].map((v): MiniSpule => ({ windungen: 5, vorn: v as 1 | -1 })));
+  if (minis.length === 0) minis.push(...[1, -1, 1].map((v): MiniSpule => ({ windungen: 5, vorn: v as 1 | -1 })));
   const richtig = minis.flatMap((m, i) => (nordRechts(m) ? [i] : [])).join(",");
   // naiv: die Regel mit der falschen Hand, also genau die anderen Spulen
   const naiv = minis.flatMap((m, i) => (nordRechts(m) ? [] : [i])).join(",");
+  const uebrig = TEILMENGEN.filter((t) => t !== richtig && t !== naiv);
+  const vier = new Set<string>([richtig, naiv]);
+  while (vier.size < 4) vier.add(wahl(next, uebrig));
   return {
     art: "pol",
     ...leer(),
     minis,
-    optionen: [],
+    optionen: mischen(next, [...vier]).map((t) => ({ id: t, text: mengeText(t) })),
     richtig,
     naiv,
     daten: {},
@@ -108,16 +114,26 @@ function elektromagnet(seed: number): Task {
     const naiv = meisteWindungen[0] as number;
     const richtig = st.indexOf(hoechst);
     if (naiv === richtig) continue;
+    // auch „der Aufbau, der bei den meisten der drei Größen vorn liegt“ führt in die Irre, und der Stärkste ist nirgends überall vorn
+    const maxW = Math.max(...vier.map((a) => a.windungen));
+    const maxS = Math.max(...vier.map((a) => a.strom));
+    const punkte = vier.map((a) => (a.windungen === maxW ? 1 : 0) + (a.strom === maxS ? 1 : 0) + (a.kern ? 1 : 0));
+    const meiste = punkte.indexOf(Math.max(...punkte));
+    if (meiste === richtig) continue;
     // die Klammern der Spitze und der zweiten unterscheiden sich, damit „genauer hinsehen“ lohnt
     const sortiert = [...st].sort((a, b) => b - a);
     if (klammern(vier[richtig] as Aufbau) === klammern(vier[st.indexOf(sortiert[1] as number)] as Aufbau)) continue;
+    // die Lösung gleichmäßig auf die vier Plätze verteilen: die Aufbauten werden im Kreis verschoben
+    const ziel = Math.floor(next() * 4);
+    const schub = (ziel - richtig + 4) % 4;
+    const verschoben = vier.map((_, i) => vier[(i - schub + 4) % 4] as Aufbau);
     return {
       art: "elektromagnet",
       ...leer(),
-      aufbauten: vier,
-      optionen: vier.map((_, i) => ({ id: String(i), text: `Elektromagnet ${BUCHSTABEN[i]}` })),
-      richtig: String(richtig),
-      naiv: String(naiv),
+      aufbauten: verschoben,
+      optionen: verschoben.map((_, i) => ({ id: String(i), text: `Elektromagnet ${BUCHSTABEN[i]}` })),
+      richtig: String(ziel),
+      naiv: String((naiv + schub) % 4),
       daten: {},
     };
   }

@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du erklären, wie ein Elektromotor aus Strom Drehung macht und wozu er einen Kommutator braucht. Du weißt schon: Ein Draht mit Strom hat ein Magnetfeld, und Magnetfelder wirken aufeinander mit Kräften.
       - type: text
         text: |
-          Das Bild zeigt von oben auf die Drehachse eines Motors. Links steht ein Nordpol, rechts ein Südpol, dazwischen eine drehbare Leiterschleife. Ihre beiden Seiten A und B sind die Kreise. Der Punkt heißt: Strom auf dich zu. Das Kreuz heißt: Strom von dir weg. Die dicken Pfeile sind die Kräfte auf die Seiten. „Motor starten“ lässt ihn in Echtzeit laufen. Mit dem Regler „Stellung“ stellst du die Schleife selbst. Dreht sich der Motor immer weiter? Was ändert sich, wenn du die Batterie umpolst oder die Schleifringe nimmst?
+          Das Bild zeigt von oben auf die Drehachse eines Motors. Links steht ein Nordpol, rechts ein Südpol, dazwischen eine drehbare Leiterschleife. Ihre beiden Seiten A und B sind die Kreise. Der Punkt heißt: Strom auf dich zu. Das Kreuz heißt: Strom von dir weg. Die dicken Pfeile sind die Kräfte auf die Seiten. „Motor starten“ lässt ihn in Echtzeit laufen. In der Mitte der Schleife sitzt der Umpoler: zwei Halbringe (Kommutator) oder zwei Ringe (Schleifringe), und links und rechts je eine Bürste (Kästchen). Mit dem Regler „Stellung“ stellst du die Schleife selbst. Dreht sich der Motor immer weiter? Was ändert sich, wenn du die Batterie umpolst oder die Schleifringe nimmst?
       - type: vue-component
         id: motor-ausprobieren
         component: MotorGenerator
@@ -34,7 +34,7 @@ blocks:
           Ein Draht mit Strom im Magnetfeld erfährt eine **Kraft**. Ihre Richtung gibt die **Drei-Finger-Regel** der rechten Hand an: Daumen = Strom (technische Richtung), Zeigefinger = Feld (vom Nordpol zum Südpol), Mittelfinger = Kraft. Kehrt man Strom oder Feld um, kehrt sich die Kraft um.
       - type: text
         text: |
-          In der Schleife fließt der Strom auf den beiden Seiten in entgegengesetzter Richtung. Darum zeigen die Kräfte entgegengesetzt und drehen die Schleife. Steht sie senkrecht zum Feld, liegt kein Hebelarm mehr vor: Das Drehmoment ist null. Mit Schwung dreht sie sich weiter, aber dann würden die Kräfte sie zurückdrehen.
+          In der Schleife fließt der Strom auf den beiden Seiten in entgegengesetzter Richtung. Darum zeigen die Kräfte entgegengesetzt und drehen die Schleife. Die Kraft dreht die Schleife umso stärker, je weiter ihre Angriffspunkte von der Achse quer zur Kraft entfernt sind (der Hebelarm). Das Maß für die Drehwirkung heißt **Drehmoment**. Steht die Schleife senkrecht zum Feld, liegen die Angriffspunkte genau über und unter der Achse, der Hebelarm ist null, und das Drehmoment ist null. Mit Schwung dreht sie sich weiter, aber dann würden die Kräfte sie zurückdrehen.
       - type: text
         text: |
           Der **Kommutator** ist der Umpoler im Motor. Er besteht aus zwei Halbringen, die Bürsten berühren. Jedes Mal, wenn die Schleife senkrecht steht, wechseln die Halbringe die Bürste, und der Strom fließt in der Schleife in die andere Richtung. So treiben die Kräfte immer in dieselbe Drehrichtung. Mit Schleifringen wechselt der Strom nicht, und die Schleife pendelt sich senkrecht ein.
@@ -56,9 +56,9 @@ blocks:
           frage: In welche Richtung zeigt die Kraft auf den Leiter?
         examples:
           accepted:
-            - { answer: links, seed: 1 }
+            - { answer: oben, seed: 1 }
           rejected:
-            - { answer: rechts, seed: 1 }
+            - { answer: unten, seed: 1 }
       - type: single-choice
         id: kommutator-aufgabe
         text: Wozu hat ein Elektromotor einen Kommutator?

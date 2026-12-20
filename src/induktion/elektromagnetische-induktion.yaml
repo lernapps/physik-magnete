@@ -51,7 +51,7 @@ blocks:
           frage: Bei welchem Aufbau schlägt der Zeiger beim Hineinfahren am weitesten nach rechts aus?
         examples:
           accepted:
-            - { answer: "3", seed: 1 }
+            - { answer: "2", seed: 1 }
           rejected:
             - { answer: "0", seed: 1 }
       - type: single-choice
@@ -76,23 +76,22 @@ blocks:
         given:
           u: { oneOf: [0.4, 0.5] }
           a: { oneOf: [2, 3] }
-          b: { oneOf: [2, 3] }
+          t: { oneOf: [1, 2, 8] }
+        where: ["decimals(u * a * 4 / t) <= 1"]
         task:
-          text: "Mit einer Spule von 300 Windungen und einem Durchgang des Magneten in 4 s schlägt der Zeiger bis {{u}} V aus. Du nimmst eine Spule mit {{a}} mal so vielen Windungen und lässt den Magneten {{b}} mal so schnell hindurchfahren. Bis wie viel V schlägt der Zeiger jetzt aus?"
+          text: "Mit einer Spule von 300 Windungen und einem Durchgang des Magneten in 4 s schlägt der Zeiger bis {{u}} V aus. Du nimmst eine Spule mit {{a}} mal so vielen Windungen und lässt den Magneten in {{t}} s hindurchfahren. Bis wie viel V schlägt der Zeiger jetzt aus?"
         answer:
-          value: "u * a * b"
+          value: "u * a * 4 / t"
           compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "V" } }
         mistakes:
           - value: "u * a"
-            message: Du hast nur die Windungen berücksichtigt. Auch das Tempo des Magneten geht in die Spannung ein.
-          - value: "u * b"
-            message: Du hast nur das Tempo berücksichtigt. Auch die Windungen gehen in die Spannung ein.
-          - value: "u + a + b"
-            message: Die Faktoren werden nicht addiert, sondern multipliziert. Doppelte Windungen und doppeltes Tempo machen viermal so viel Spannung.
-        hint: Die Spannung wächst im gleichen Maß wie die Windungen und wie das Tempo. Rechne beide Faktoren hintereinander.
+            message: Du hast nur die Windungen berücksichtigt. Auch das Tempo des Magneten geht in die Spannung ein, und es hängt von der Zeit für den Durchgang ab.
+          - value: "u * a * t / 4"
+            message: Du hast die Zeit statt des Tempos genommen. Eine kürzere Zeit heißt schneller, und schneller gibt mehr Spannung.
+        hint: Die Spannung wächst mit den Windungen und mit dem Tempo. Das Tempo ist größer, wenn der Durchgang weniger Zeit braucht. Wie viel mal so schnell ist der Durchgang in {{t}} s gegenüber 4 s?
         steps:
-          - "Die Spannung ist so groß wie die Windungen: {{a}} mal so viele Windungen ergeben {{a}} mal so viel Spannung."
-          - "Sie ist so groß wie das Tempo: {{b}} mal so schnell ergibt {{b}} mal so viel Spannung. Zusammen: {{u}} V mal {{a}} mal {{b}} ergibt {{answer}} V."
+          - "{{a}} mal so viele Windungen ergeben {{a}} mal so viel Spannung."
+          - "4 s geteilt durch {{t}} s sagt, wie viel mal so schnell der Magnet ist. So viel mal so viel Spannung. Zusammen: {{answer}} V."
       - type: single-choice
         id: heraus-ziehen
         text: Du schiebst den Nordpol eines Magneten in eine Spule, der Zeiger schlägt nach rechts aus. Du ziehst den Magneten am selben Pol wieder heraus. Was macht der Zeiger?
