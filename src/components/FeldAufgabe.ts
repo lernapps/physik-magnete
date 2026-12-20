@@ -30,7 +30,7 @@ export type Answer = string;
 /** Die Zeichnung der Aufgabe: die Props von Feldbild.vue. */
 export interface Bild {
   name: string;
-  quelle: "stab" | "hufeisen" | "leiter" | "erde";
+  quelle: "stab" | "hufeisen" | "leiter" | "erde" | "spule";
   winkel: number;
   umgekehrt: boolean;
   mitteX?: number;
@@ -57,6 +57,8 @@ export interface Task {
 
 const aufbauVon = (b: Bild): Aufbau => {
   if (b.quelle === "erde") return aufbau("erde");
+  if (b.quelle === "spule")
+    return aufbau("spule", { winkel: b.winkel, windungen: 8, strom: b.strom ?? 1, x: b.mitteX ?? 0, y: b.mitteY ?? 0 });
   if (b.quelle === "leiter")
     return { ...draehte(b.stromLinks ?? 0, b.strom ?? 0), hintergrund: b.hintergrund ? { x: 0, y: 0.2 } : undefined };
   return aufbau(b.quelle, { winkel: b.winkel, umgekehrt: b.umgekehrt, x: b.mitteX ?? 0, y: b.mitteY ?? 0 });
@@ -90,11 +92,14 @@ function pol(seed: number): Task {
   const winkel = 90 * Math.floor(next() * 4);
   const umgekehrt = next() < 0.5;
   const verschiebung = [-0.4, 0, 0.4];
+  // gut jede dritte Aufgabe versteckt eine Spule mit Strom statt eines Stabmagneten
+  const spule = next() < 0.35;
   const bild: Bild = {
-    name: "Ein Stabmagnet liegt unter einer grauen Abdeckung. Rundherum stehen Kompassnadeln.",
-    quelle: "stab",
+    name: "Unter einer grauen Abdeckung liegt ein Stabmagnet oder eine Spule mit Strom. Rundherum stehen Kompassnadeln.",
+    quelle: spule ? "spule" : "stab",
     winkel,
-    umgekehrt,
+    umgekehrt: spule ? false : umgekehrt,
+    ...(spule ? { strom: umgekehrt ? -1 : 1 } : {}),
     mitteX: wahl(next, verschiebung),
     mitteY: wahl(next, verschiebung),
     darstellung: "nadeln",
@@ -326,7 +331,7 @@ export const angaben = (task: Task): string => {
   const d = task.daten;
   switch (task.art) {
     case "pol":
-      return `Ein Stabmagnet liegt unter einer Abdeckung. Die Spitze der Nadel zeigt in der Nähe der oberen Seite nach ${String(d["oben"])}, in der Nähe der rechten Seite nach ${String(d["rechts"])}, in der Nähe der unteren Seite nach ${String(d["unten"])} und in der Nähe der linken Seite nach ${String(d["links"])}.`;
+      return `Unter einer Abdeckung liegt ein Stabmagnet oder eine Spule mit Strom. Die Spitze der Nadel zeigt in der Nähe der oberen Seite nach ${String(d["oben"])}, in der Nähe der rechten Seite nach ${String(d["rechts"])}, in der Nähe der unteren Seite nach ${String(d["unten"])} und in der Nähe der linken Seite nach ${String(d["links"])}.`;
     case "erde": {
       const g = (v: unknown) => String(Math.round(Number(v) * 10) / 10).replace(".", ",");
       return `Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 | 0), oben ist Norden. Der Punkt P liegt bei (${g(d["px"])} | ${g(d["py"])}).`;

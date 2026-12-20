@@ -210,7 +210,7 @@ export function spule(o: Optionen = {}): Aufbau {
       ringe: stapel(-l / 2, 0, l / 2, 0, n, 0.7, i === 0 ? 0 : Math.sign(i)),
       draehte: [],
       koerper: [],
-      saat: [0.15, 1.2, 2, 3, -0.15, -1.2, -2, -3].map((y) => ({ x: 0, y })),
+      saat: [0.15, 0.4, 2, 3, -0.15, -0.4, -2, -3].map((y) => ({ x: 0, y })),
       nord: i === 0 ? undefined : { x: (rechts ? 1 : -1) * (l / 2), y: 0 },
       sued: i === 0 ? undefined : { x: (rechts ? -1 : 1) * (l / 2), y: 0 },
     },

@@ -107,7 +107,7 @@ const W = 330;
 const H = 246;
 const CX = 165;
 const CY = 100;
-const A = 62;
+const A = 54;
 const rad = computed(() => (winkel.value * Math.PI) / 180);
 const seiteA = computed(() => ({ x: CX + A * Math.cos(rad.value), y: CY - A * Math.sin(rad.value) }));
 const seiteB = computed(() => ({ x: CX - A * Math.cos(rad.value), y: CY + A * Math.sin(rad.value) }));
@@ -161,13 +161,16 @@ const umdrehung = computed(() => umdrehungen(zustand.value));
       <text x="33" y="108" text-anchor="middle" class="buchstabe-n">N</text>
       <rect x="272" y="50" width="50" height="100" class="s-koerper" />
       <text x="297" y="108" text-anchor="middle" class="buchstabe-s">S</text>
-      <path d="M72 38H252M72 162H252" class="feld" />
-      <path d="M246 33L254 38L246 43M246 157L254 162L246 167" class="feld" />
-      <text :x="CX" y="28" text-anchor="middle" class="beschr">Magnetfeld, vom Nordpol zum Südpol</text>
+      <path d="M62 75H92M62 100H92M62 125H92M238 75H268M238 100H268M238 125H268" class="feld" />
+      <path
+        d="M86 70L94 75L86 80M86 95L94 100L86 105M86 120L94 125L86 130M262 70L270 75L262 80M262 95L270 100L262 105M262 120L270 125L262 130"
+        class="feld"
+      />
+      <text :x="CX" y="13" text-anchor="middle" class="beschr">Magnetfeld: vom Nordpol zum Südpol</text>
 
       <!-- Drähte zum Verbraucher -->
       <path
-        :d="`M${CX - 21} ${CY}H${CX - 70}V212H${CX - 36}M${CX + 21} ${CY}H${CX + 70}V212H${CX + 36}`"
+        :d="`M${CX - 21} ${CY}H${CX - 82}V212H${CX - 36}M${CX + 21} ${CY}H${CX + 82}V212H${CX + 36}`"
         class="draht"
       />
       <template v-if="art === 'motor'">
@@ -208,25 +211,25 @@ const umdrehung = computed(() => umdrehungen(zustand.value));
           <path v-else :d="kreuz(s.x, s.y)" class="kreuz" />
         </template>
       </g>
-      <text :x="seiteA.x + (cosw >= 0 ? 14 : -14)" :y="seiteA.y - 14" text-anchor="middle" class="beschr">A</text>
-      <text :x="seiteB.x + (cosw >= 0 ? -14 : 14)" :y="seiteB.y + 20" text-anchor="middle" class="beschr">B</text>
+      <text :x="seiteA.x - 19" :y="seiteA.y + 4" text-anchor="middle" class="beschr">A</text>
+      <text :x="seiteB.x - 19" :y="seiteB.y + 4" text-anchor="middle" class="beschr">B</text>
 
       <!-- Kräfte -->
       <g v-if="art === 'motor' && ohneKraefte !== true">
         <template v-for="(s, k) in [seiteA, seiteB]" :key="k">
           <g v-if="kraftA !== 0">
-            <path :d="`M${s.x + 17} ${s.y}V${s.y + ((k === 0 ? kraftA : -kraftA) > 0 ? -38 : 38)}`" class="kraft" />
+            <path :d="`M${s.x + 17} ${s.y}V${s.y + ((k === 0 ? kraftA : -kraftA) > 0 ? -30 : 30)}`" class="kraft" />
             <path
               :d="
                 pfeilKopf(
                   s.x + 17,
-                  s.y + ((k === 0 ? kraftA : -kraftA) > 0 ? -38 : 38),
+                  s.y + ((k === 0 ? kraftA : -kraftA) > 0 ? -30 : 30),
                   (k === 0 ? kraftA : -kraftA) > 0,
                 )
               "
               class="kraft"
             />
-            <text :x="s.x + 27" :y="s.y + ((k === 0 ? kraftA : -kraftA) > 0 ? -22 : 28)" class="beschr">F</text>
+            <text :x="s.x + 27" :y="s.y + ((k === 0 ? kraftA : -kraftA) > 0 ? -14 : 22)" class="beschr">F</text>
           </g>
         </template>
       </g>

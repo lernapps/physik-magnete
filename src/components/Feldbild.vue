@@ -256,6 +256,22 @@ const strahl = (x: number, y: number, grad: number): string => {
   return `M${px(x) + c * 0.55 * E} ${py(y) - s * 0.55 * E}L${px(x) + c * 0.95 * E} ${py(y) - s * 0.95 * E}`;
 };
 
+// Pfeil auf der vorderen Hälfte einer Windung: in der Achse der Windung nach unten (Strom positiv) oder oben
+const spulenPfeil = (runter: boolean): string => `M-1 ${runter ? -3 : 3}L3 ${runter ? 3 : -3}L7 ${runter ? -3 : 3}`;
+// N und S an den Enden der Spule, außerhalb, auf der Achse
+const spulenPole = computed(() => {
+  const n = a.value.nord;
+  const s = a.value.sued;
+  if (a.value.quelle !== "spule" || n === undefined || s === undefined || props.ohnePole === true) return [];
+  const l = Math.hypot(n.x - s.x, n.y - s.y) || 1;
+  const ux = (n.x - s.x) / l;
+  const uy = (n.y - s.y) / l;
+  return [
+    { t: "N", x: n.x + 0.55 * ux, y: n.y + 0.55 * uy },
+    { t: "S", x: s.x - 0.55 * ux, y: s.y - 0.55 * uy },
+  ];
+});
+
 const mounted = ref(false);
 onMounted(() => (mounted.value = true));
 const beschreibung = computed(() => {
@@ -326,28 +342,19 @@ const darstellungen: { d: Zeige; t: string }[] = [
         <text :x="px(0)" :y="py(-a.kugel) + 15" text-anchor="middle" class="beschr">geografischer Südpol</text>
       </g>
 
-      <!-- Spule: Windungen -->
-      <g v-if="a.quelle === 'spule'" class="spule">
-        <g v-for="(r, k) in a.ringe" :key="k">
-          <ellipse :cx="px(r.x)" :cy="py(0)" :rx="0.12 * E" :ry="0.7 * E" class="windung" />
+      <!-- Spule: Windungen, vorn dick mit Pfeil in Stromrichtung -->
+      <g v-if="a.quelle === 'spule' && abdecken !== true" class="spule">
+        <g
+          v-for="(r, k) in a.ringe"
+          :key="k"
+          :transform="`translate(${px(r.x)} ${py(r.y)}) rotate(${-(Math.atan2(r.ny, r.nx) * 180) / Math.PI})`"
+        >
+          <path :d="`M0 ${-0.7 * E}A${0.1 * E} ${0.7 * E} 0 0 0 0 ${0.7 * E}`" class="rueck" />
+          <path :d="`M0 ${-0.7 * E}A${0.1 * E} ${0.7 * E} 0 0 1 0 ${0.7 * E}`" class="windung" />
+          <path :d="spulenPfeil(r.i > 0)" class="spulenpfeil" />
         </g>
-        <text
-          :x="px(a.nord?.x ?? 2)"
-          :y="py(0) + 4"
-          :text-anchor="(a.nord?.x ?? 1) > 0 ? 'start' : 'end'"
-          :dx="(a.nord?.x ?? 1) > 0 ? 10 : -10"
-          class="pol-text"
-        >
-          N
-        </text>
-        <text
-          :x="px(a.sued?.x ?? -2)"
-          :y="py(0) + 4"
-          :text-anchor="(a.sued?.x ?? -1) > 0 ? 'start' : 'end'"
-          :dx="(a.sued?.x ?? -1) > 0 ? 10 : -10"
-          class="pol-text"
-        >
-          S
+        <text v-for="(b, j) in spulenPole" :key="j" :x="px(b.x)" :y="py(b.y) + 5" text-anchor="middle" class="pol-text">
+          {{ b.t }}
         </text>
       </g>
 
@@ -499,6 +506,9 @@ svg {
     sans-serif;
 }
 .pol-text {
+  paint-order: stroke;
+  stroke: var(--page-background);
+  stroke-width: 4px;
   fill: var(--page-text);
   font:
     700 14px system-ui,
@@ -544,7 +554,17 @@ svg {
 .windung {
   fill: none;
   stroke: var(--page-text);
-  stroke-width: 1.6;
+  stroke-width: 2.2;
+}
+.rueck {
+  fill: none;
+  stroke: var(--page-muted);
+  stroke-width: 1;
+}
+.spulenpfeil {
+  fill: none;
+  stroke: var(--page-text);
+  stroke-width: 1.8;
 }
 .draht {
   fill: var(--page-surface);

@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Strom erzeugt Bewegung
+summary: Du zeichnest das Feld einer Spule und erklärst, wie ein Elektromotor daraus Bewegung macht.
+pages: [magnetfeld-spule, elektromotor]
