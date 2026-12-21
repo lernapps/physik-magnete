@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: code
+phase: commit
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -171,19 +171,20 @@ Karte `map/physik.yaml` (wie Runde 1), Laientest-Rohberichte `/tmp/laie-r2-a/ber
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 - [x] Grundlage (allein, kein Sub-Agent: gemeinsame Komponenten): Fachfehler trafo-strom-windungen und trafo-messbereich; Anzeigefehler Feldlinien (Hufeisen, Erde, Spule, Draht), Nadeln auf Schrift, Generator im Stand, Spule mit Schalter, Kompass im Bild, Screenreader-Texte; gemeinsamer Test test/naiv-mehrfach.test.ts (mehrere naive Löser je Art und Block, feste Antwort und größte Zahl höchstens 30 %); naiv(task) aus dem Sichtbaren in allen Aufgabenkomponenten
 - [x] permanentmagnete (allein): Geschichte für Feldbild und Kompass, Knopf Magnet umdrehen genutzt, kette-aus-drei-magneten mit größerem Vorrat und gefragtem Ende, Auswahlfragen schwerer; danach fremder Laientest und Fachprüfung dieser Seite (erste überarbeitete Seite Kapitel 1)
-- [ ] elementarmagnete-modell, magnetfeld-feldlinien, erdmagnetfeld-kompass (allein): Geschichten für Elementarmagnete und FeldAufgabe, pol-beim-streichen mehrteilig mit 4 Antworten, true-false zu Auswahl, Optionen gleich lang, Rückmeldungen ohne Lösung
-- [ ] magnetwirkung-strom und Recap (allein): Geschichte Ørsted für Draht und Spule mit Bedienung, staerkster-magnet gegen 'Kern zuerst', pol-aus-nadel mit 4 Antworten, strom-aus-nadeln mit mehr Fällen; danach Laientest der Seite
-- [ ] magnetfeld-spule und elektromotor (allein): Geschichte für MotorGenerator und MotorAufgabe, kraft-auf-leiter mit gefragter Größe, Optionen und Rückmeldungen; danach Laientest von magnetfeld-spule
-- [ ] elektromagnetische-induktion, generator, transformator, stromversorgung und Recap (allein): Geschichten für Induktion, Trafo, Zeigerinstrument; induktion-faktor, umdrehung-aus-kurve, drehzahl-fuer-frequenz, trafo-*, verlust-prozent mit Vorrat >= 67 und gegen Dreisatz; Kurve und Netzbegriffe auf der Seite; danach Laientest von elektromagnetische-induktion
-- [ ] Fremder Laientest und Fachprüfung der ganzen App auf dem neuen Stand; Funde in .vibe/laientest.md Runde 2; beheben
+- [x] elementarmagnete-modell, magnetfeld-feldlinien, erdmagnetfeld-kompass (allein): Geschichten für Elementarmagnete und FeldAufgabe, pol-beim-streichen mehrteilig mit 4 Antworten, true-false zu Auswahl, Optionen gleich lang, Rückmeldungen ohne Lösung
+- [x] magnetwirkung-strom und Recap (allein): Geschichte Ørsted für Draht und Spule mit Bedienung, staerkster-magnet gegen 'Kern zuerst', pol-aus-nadel mit 4 Antworten, strom-aus-nadeln mit mehr Fällen; danach Laientest der Seite
+- [x] magnetfeld-spule und elektromotor (allein): Geschichte für MotorGenerator und MotorAufgabe, kraft-auf-leiter mit gefragter Größe, Optionen und Rückmeldungen; danach Laientest von magnetfeld-spule
+- [x] elektromagnetische-induktion, generator, transformator, stromversorgung und Recap (allein): Geschichten für Induktion, Trafo, Zeigerinstrument; induktion-faktor, umdrehung-aus-kurve, drehzahl-fuer-frequenz, trafo-*, verlust-prozent mit Vorrat >= 67 und gegen Dreisatz; Kurve und Netzbegriffe auf der Seite; danach Laientest von elektromagnetische-induktion
+- [x] Fremder Laientest und Fachprüfung der ganzen App auf dem neuen Stand; Funde in .vibe/laientest.md Runde 2; beheben
 <!-- tasks: slices (7 added): one per competency, as written in Plan -->
-- [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
-- [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
-- [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
+- [x] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
+- [x] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
+- [x] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
       the others may follow it, and wait.
-- [ ] Update the content guide so that it describes the app as it is now (`app-content-matches`).
-- [ ] Run `npx --no -- lernapps check` until it passes.
-- [ ] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
+      Creator: Musterseite: Ja, die übrigen Seiten folgen diesem Muster; zuerst Fachfehler der Löffel-Aufgabe beheben (Orchestrator)
+- [x] Update the content guide so that it describes the app as it is now (`app-content-matches`).
+- [x] Run `npx --no -- lernapps check` until it passes.
+- [x] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
 
 ## Commit
 

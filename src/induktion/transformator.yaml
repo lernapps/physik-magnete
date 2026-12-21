@@ -59,7 +59,7 @@ blocks:
           text: "{{e.text}}"
         answer:
           value: "e.antwort"
-          compare: { number: { format: decimal, decimals: 2, tolerance: 0.01, unit: "{{e.einheit}}" } }
+          compare: { number: { format: decimal, decimals: 2, tolerance: 0.01 } }
         mistakes:
           - value: "e.falsch"
             message: Prüfe zuerst, was gefragt ist und welche Spannung anliegt. Die Spannung ändert sich wie die Windungen, aber nur bei Wechselspannung. Der Strom ändert sich umgekehrt, und die Leistung bleibt ohne Verluste gleich.

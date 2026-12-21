@@ -71,7 +71,7 @@ blocks:
           text: "Ein Generator {{e.bauart}} liefert {{e.gegeben}}. {{e.frage}}"
         answer:
           value: "e.antwort"
-          compare: { number: { format: integer, unit: "{{e.einheit}}" } }
+          compare: { number: { format: integer } }
         mistakes:
           - value: "e.falsch"
             message: Prüfe, wie viele Schwingungen oder Buckel zu einer Umdrehung gehören. Das hängt davon ab, ob die Spannung nach jeder halben Umdrehung umgepolt wird.
