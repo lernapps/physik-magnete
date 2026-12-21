@@ -197,3 +197,49 @@ Bewusst belassen, mit Begründung:
 |---|---|
 | `kette-aus-drei-magneten` (mit „Gegensätze ziehen sich an“ lösbar) | Die Regel ist der Baustein selbst; die Kette über drei bis vier Magnete mit gegebenem Ende in der Mitte prüft, ob man sie Schritt für Schritt anwenden kann. Der naive Löser „gleiche Pole ziehen sich an“ liegt bei über 70 % falsch. |
 | `beide-pole-angezogen` (mit Spielerfahrung lösbar) | Die Aufgabe deutet drei Versuchsergebnisse; „X und Y“ ist die Fehlvorstellung „angezogen heißt Magnet“, die die Seite im Merke-Kasten widerlegt. |
+
+## Erste überarbeitete Seite der Kapitel 2 bis 4 (Laientest) und Fachprüfung aller übrigen Seiten
+
+Rohberichte (nicht im Repo): `/tmp/laie-r2-d/bericht.md` (magnetwirkung-strom, magnetfeld-spule,
+elektromagnetische-induktion), `/tmp/fach-r2-e/bericht.md` (alle Seiten außer der Musterseite).
+
+Fachprüfung: Alle Zeilen von `streichen`, `trafo-faelle`, `trafos` und `generatoren` per Skript nachgerechnet, fehlerfrei;
+110 Nummern der vier Aufgabenkomponenten gegen ein eigenes Modell, alle Schlüssel richtig. Funde und was daraus wurde:
+
+1. **Falscher Schlüssel `generator-gleich`:** Beim Fahrraddynamo dreht sich der Magnet, nicht die Spule. Antwort und Infos korrigiert.
+2. **Erdpole zu absolut:** „Am geografischen Nordpol liegt ein magnetischer Südpol“ heißt jetzt „nahe dem“, mit einem Satz zur
+   Lage (einige hundert Kilometer daneben, wandert) und zur Abweichung des Kompasses; dazu die Neigung des Erdfelds in Deutschland
+   (mehr als 60 Grad). Auch der Inhaltsleitfaden ist angepasst.
+3. **Kleinere:** Mittelspannung „10 bis 20 kV“ (Text, Bild, Zuordnung); Entmagnetisieren durch Hitze erst beim Glühen (über 768 °C);
+   Mikroskope zeigen Bereiche, keine Pfeile; `trafo-fehler` erklärt den Faktor richtig; „doppelt so viele Windungen“ gilt bei
+   gleichem Strom; Rückmeldung zu `strom-aus-nadeln` beim Draht ohne Strom.
+4. **Zu leicht:** `kompass-am-magnet` (jetzt Nordpol eines Magneten östlich neben dem Kompass), `kommutator-aufgabe` (Motor läuft
+   erst nach einem Anstoß), `batterie-umpolen` (12 Windungen bei 2 A gegen 24 Windungen bei 1 A, umgekehrte Batterie).
+
+Laientest (Klasse 8 und 10). Funde und was daraus wurde:
+
+- **Büroklammern widersprachen „doppelt so stark“** (6 Windungen bei 1 A, 12 bei 1 A und 6 bei 2 A hielten je eine): Eine Klammer je
+  6 Windungen mal Ampere; mehr als sieben je Seite zeigt eine Zahl. Die Seite nennt die Regel „Windungen mal Stromstärke“ und sagt,
+  dass die Übung Zwischenwerte nutzt.
+- **Feldlinien der Spule einseitig** (außen kam keine Linie zum Südpol zurück): Jede Linie, die am Nordpol das Bild verlässt, hat
+  ihr Gegenstück, das von außen zum Südpol läuft.
+- **Rückmeldung verriet das Vorzeichen** (`induktion-faktor`: „Der Betrag stimmt“): jetzt nur „Prüfe die Richtung“.
+- **Bildschirmleser:** Die Angaben der Zeichnungen (Nadeln, Schalter und Ausschlag der Spulen, Kurve) stehen jetzt als vorgelesener
+  Text bei der Aufgabe (Nachtrag des Orchestrators zur Regel `accessible`).
+- **Kleine Schrift** in den Aufgabenbildern (Werte der Elektromagnete und Aufbauten): größer gesetzt. Die Beschriftung
+  „Eisenkerngestrichelt“ lief ineinander: Die Werte unten links nennen den Kern nicht mehr, die Legende unten rechts schon.
+- Die Geschichte der Induktionsseite nennt, dass statt der Lampe ein Voltmeter misst.
+- Zahlenfelder lesen „−4,8“ (typografisches Minus), „-4.8“, „+2,4“ und „2,4 V“.
+
+Bewusst belassen, mit Begründung:
+
+| Übung | Grund |
+|---|---|
+| `spulen-pole` (nach Gruppieren gleicher Pfeile bleibt 50 % Raten) | Die Rechte-Hand-Regel ist für eine Spule binär: Die Stromrichtung vorn legt den Pol fest. Ohne die Regel bleibt Raten, der naive Löser (linke Hand) liegt immer falsch, und keine feste Antwort trifft über 30 %. |
+| `pol-aus-nadel` („Gegensätze ziehen sich an“) | Die Aufgabe wendet die Regel von Kapitel 1 auf den Elektromagneten an (der Baustein setzt `permanentmagnete` voraus); neu ist der offene Schalter, der naive Löser „Spitze zeigt zum Nordpol“ liegt immer falsch. |
+| `groesster-ausschlag` (die Frage nennt „Nordpol voran: rechts“) | Die Festlegung des Anschlusses gehört in die Frage, sonst ist die Aufgabe ohne Messgerät nicht lösbar. Die Faustregeln „meiste Windungen“, „stärkster Magnet“, „am schnellsten“ treffen nie; man muss alle Faktoren verbinden. |
+| `induktion-faktor` (Faktoren einzeln anwenden) | Die Seite lehrt genau diese Faktoren; neu gegenüber dem Dreisatz sind Pol (Vorzeichen) und Stärke des Magneten. Der naive Dreisatz liegt bei über 70 % falsch. |
+| `trafo-messbereich` (mit Dreisatz lösbar) | Der Dreisatz ist die Formel der Seite; geprüft wird die Geräteregel des Messbereichs (Lösung nie genau am Ende der Skala). Der naive Löser „Messbereich nach der Quellspannung“ liegt bei über 70 % falsch. |
+| `heraus-ziehen`, `magnet-ruht`, `spule-umpolen` (Wortlaut deutet die Richtung an) | Die Optionen sind gleich lang und gleich gebaut; die Wahl braucht den Gedanken der Seite (Änderung statt Bewegung des Magneten, Umkehr der Pole). Ein Rest Raten bleibt bei Auswahlfragen. |
+| `kraft-auf-leiter` (8 verschiedene Aufgaben), `umdrehung-aus-kurve` (35) | Mehr Fälle gibt der Aufbau nicht her: Lage des Nordpols mal Stromrichtung; Umpoler, gefragte Größe, Wert und Zeitachse. Jeder Fall kommt gleich oft vor. |
+| Spitze der Kurve in `umdrehung-aus-kurve` immer 4 V | Gefragt ist nur die Zeit; die Höhe der Kurve ändert die Lösung nicht. |

@@ -159,7 +159,7 @@ svg {
 .werte {
   fill: var(--page-text);
   font:
-    12px system-ui,
+    14px system-ui,
     sans-serif;
 }
 .pol {

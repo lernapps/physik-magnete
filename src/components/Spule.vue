@@ -60,8 +60,10 @@ const ende = computed(() => (kern.value ? kernEnde : halb.value));
 // Büroklammern: links und rechts eine Kette, gleich viele, rechts eine mehr bei ungerader Zahl
 const links = computed(() => Math.floor(anzahl.value / 2));
 const rechts = computed(() => anzahl.value - links.value);
+// höchstens sieben Klammern je Seite passen ins Bild; mehr zeigt die Zahl unter der Kette
+const PRO_SEITE = 7;
 const kette = (k: number) =>
-  Array.from({ length: k }, (_, i) => ({ y: CY - 0.45 - i * 0.5, kipp: i % 2 === 0 ? -8 : 8 }));
+  Array.from({ length: Math.min(k, PRO_SEITE) }, (_, i) => ({ y: CY - 0.45 - i * 0.5, kipp: i % 2 === 0 ? -8 : 8 }));
 
 const pfeilRunter = computed(() => richtung.value > 0);
 const stromAn = computed(() => strom.value > 0);
@@ -151,6 +153,24 @@ const NADEL_S = "M0 -5L-21 0L0 5Z";
         >
           <rect x="-5" y="-9" width="10" height="18" rx="5" class="klammer" />
         </g>
+        <text
+          v-if="links > PRO_SEITE"
+          :x="px(-ende)"
+          :y="py(CY - 0.45 - PRO_SEITE * 0.5) + 6"
+          text-anchor="middle"
+          class="beschr"
+        >
+          +{{ links - PRO_SEITE }}
+        </text>
+        <text
+          v-if="rechts > PRO_SEITE"
+          :x="px(ende)"
+          :y="py(CY - 0.45 - PRO_SEITE * 0.5) + 6"
+          text-anchor="middle"
+          class="beschr"
+        >
+          +{{ rechts - PRO_SEITE }}
+        </text>
         <g
           v-for="(c, k) in kette(rechts)"
           :key="`r${k}`"
@@ -171,9 +191,7 @@ const NADEL_S = "M0 -5L-21 0L0 5Z";
         </g>
       </g>
 
-      <text v-if="zeigeWerte === true" x="12" :y="H - 8" class="beschr">
-        {{ n }} Windungen, {{ strom }} A{{ kern ? ", Eisenkern" : "" }}
-      </text>
+      <text v-if="zeigeWerte === true" x="12" :y="H - 8" class="beschr">{{ n }} Windungen, {{ strom }} A</text>
     </svg>
 
     <p v-if="ohneKlammern !== true" class="zeile" aria-live="polite">

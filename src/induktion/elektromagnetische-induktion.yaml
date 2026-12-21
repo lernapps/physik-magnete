@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du erklären, wie ein bewegter Magnet in einer Spule eine Spannung erzeugt. Beim Motor machte Strom im Feld Bewegung. Hier ist es umgekehrt: Bewegung im Feld macht Spannung. Du kennst die Spannung in Volt.
       - type: text
         text: |
-          Stell dir eine Taschenlampe vor, die ohne Batterie leuchtet: Du schüttelst sie, und darin gleitet ein Magnet durch eine Spule hin und her. Je kräftiger du schüttelst, desto heller leuchtet sie. Hier untersuchst du, was dabei in der Spule geschieht.
+          Stell dir eine Taschenlampe vor, die ohne Batterie leuchtet: Du schüttelst sie, und darin gleitet ein Magnet durch eine Spule hin und her. Je kräftiger du schüttelst, desto heller leuchtet sie. Hier untersuchst du, was dabei in der Spule geschieht; statt der Lampe zeigt ein Voltmeter die Spannung.
       - type: text
         text: |
           Das Bild zeigt eine Spule an einem Zeigermessgerät (Voltmeter). Die Null liegt in der Mitte der Skala. Bei diesem Aufbau schlägt der Zeiger nach rechts aus, wenn der Nordpol voran in die Spule fährt. Das ist hier festgelegt: Welche Seite es ist, hängt vom Anschluss des Geräts ab. Der dünne gestrichelte Zeiger hält den größten Ausschlag fest. Du kannst den Magneten mit Maus oder Finger ziehen (oder mit den Pfeiltasten schieben) oder ihn mit den Knöpfen in 4 oder 1,5 Sekunden hindurchführen. Unter dem Bild wählst du die Windungen der Spule und einen schwachen oder starken Magneten (der starke ist doppelt so stark), und „Magnet umdrehen“ lässt den Südpol vorausfahren. Probiere: Was zeigt der Zeiger, wenn der Magnet still liegt, in der Spule und draußen? Was, wenn du schneller bist? Was, wenn du ihn wieder herausziehst?
@@ -90,7 +90,7 @@ blocks:
           compare: { number: { format: decimal, decimals: 1, tolerance: 0.05, unit: "V" } }
         mistakes:
           - value: "-(u * n / 300 * m.s * 4 / t * p.v)"
-            message: Der Betrag stimmt, die Richtung nicht. Welcher Pol fährt voran, und wohin schlägt der Zeiger dann aus?
+            message: Prüfe die Richtung. Welcher Pol fährt voran, und wohin schlägt der Zeiger dann aus?
           - value: "u * n / 300 * m.s * t / 4 * p.v"
             message: Du hast die Zeit statt des Tempos genommen. Eine kürzere Zeit heißt schneller, und schneller gibt mehr Spannung.
         hint: Geh die Änderungen einzeln durch. Windungen, Stärke des Magneten und Tempo vervielfachen die Spannung. Das Tempo ist größer, wenn der Durchgang weniger Zeit braucht. Der Pol, der voranfährt, legt die Richtung fest.

@@ -5,8 +5,8 @@ import type { Vek } from "./Magnet.ts";
 
 /** Wie viel stärker der Eisenkern den Elektromagneten macht (im Modell dieser Seite). */
 export const KERN_FAKTOR = 3;
-/** Büroklammern je Windung mal Ampere (ohne Kern): 12 Windungen bei 1 A halten eine. */
-export const HALTE_TEILER = 12;
+/** Büroklammern je Windung mal Ampere (ohne Kern): 6 Windungen bei 1 A halten eine; doppelt so viel, doppelt so viele. */
+export const HALTE_TEILER = 6;
 /** Die wählbaren Windungen und Stromstärken. */
 export const WINDUNGEN = [6, 12, 24] as const;
 export const STROEME = [0, 1, 2] as const;

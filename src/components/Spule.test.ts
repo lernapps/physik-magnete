@@ -18,11 +18,12 @@ const aufbau = (windungen: number, strom: number, kern = false, richtung: 1 | -1
 
 test("Büroklammern: mehr Windungen, mehr Strom und der Eisenkern halten mehr; ohne Strom hält nichts", () => {
   expect(klammern(aufbau(12, 0))).toBe(0);
-  expect(klammern(aufbau(12, 1))).toBe(1);
-  expect(klammern(aufbau(24, 1))).toBe(2);
-  expect(klammern(aufbau(12, 2))).toBe(2);
-  expect(klammern(aufbau(12, 1, true))).toBe(KERN_FAKTOR);
-  expect(klammern(aufbau(24, 2, true))).toBe(12);
+  expect(klammern(aufbau(12, 1))).toBe(2);
+  expect(klammern(aufbau(24, 1))).toBe(4);
+  expect(klammern(aufbau(12, 2))).toBe(4);
+  expect(klammern(aufbau(6, 1))).toBe(1);
+  expect(klammern(aufbau(12, 1, true))).toBe(2 * KERN_FAKTOR);
+  expect(klammern(aufbau(24, 2, true))).toBe(24);
   for (const n of WINDUNGEN)
     for (const i of STROEME) expect(klammern(aufbau(n, i, true))).toBeGreaterThanOrEqual(klammern(aufbau(n, i)));
   expect(staerke(aufbau(24, 2, true))).toBe(24 * 2 * KERN_FAKTOR);
@@ -44,7 +45,7 @@ test("die Nadel unter der Spule: ohne Strom nach Norden, mit Strom zur Seite, an
 test("die Spule rendert Batterie, Windungen, Klammern und nur die gewählten Knöpfe", async () => {
   const html = await render({ name: "Eine Spule.", windungen: 12, strom: 2, stellbar: ["strom", "kern"] });
   expect(html).toContain("Batterie");
-  expect(html).toContain("Der Magnet hält 2 Büroklammern.");
+  expect(html).toContain("Der Magnet hält 4 Büroklammern.");
   expect(html).toContain("Eisenkern einsetzen");
   expect(html).not.toContain("umpolen");
 });

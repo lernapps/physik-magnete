@@ -66,10 +66,10 @@ blocks:
           stellbar: [strom, windungen, kern, umpolen]
           zeigeWerte: true
         nojs: |
-          Eine Spule mit 12 Windungen an einer Batterie, Strom 1 A, ohne Eisenkern. Sie hält eine Büroklammer. Mehr Windungen, mehr Strom und ein Eisenkern (dreifache Wirkung) lassen sie mehr Klammern halten, bis zu 12. Die Kompassnadel schlägt mit Strom zur Seite aus, ohne Strom zeigt sie nach Norden. Umpolen der Batterie lässt die Nadel zur anderen Seite ausschlagen.
+          Eine Spule mit 12 Windungen an einer Batterie, Strom 1 A, ohne Eisenkern. Sie hält zwei Büroklammern. Doppelt so viele Windungen oder doppelt so viel Strom verdoppeln die Zahl, ein Eisenkern verdreifacht sie, bis zu 24. Die Kompassnadel schlägt mit Strom zur Seite aus, ohne Strom zeigt sie nach Norden. Umpolen der Batterie lässt die Nadel zur anderen Seite ausschlagen.
       - type: text
         text: |
-          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Doppelt so viele Windungen bei gleichem Strom oder doppelt so viel Strom bei gleichen Windungen machen ihn doppelt so stark. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. In dieser App gilt: Der Kern macht den Magneten dreimal so stark. Im Versuch wirkt ein Eisenkern oft noch viel stärker. Schaltet man den Strom aus, ist das Feld weg.
+          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Die Stärke ist Windungen mal Stromstärke: Doppelt so viele Windungen bei gleichem Strom oder doppelt so viel Strom bei gleichen Windungen machen ihn doppelt so stark. Die Übungen nutzen auch Zwischenwerte wie 18 Windungen oder 1,5 A; es gilt dieselbe Regel. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. In dieser App gilt: Der Kern macht den Magneten dreimal so stark. Im Versuch wirkt ein Eisenkern oft noch viel stärker. Schaltet man den Strom aus, ist das Feld weg.
       - type: text
         text: |
           Die Nadel unter der Spule zeigt die Pole: Ihre Spitze, der Nordpol der Nadel, wird vom Südpol der Spule angezogen und schlägt zu ihm hin aus. Ohne Strom bleibt sie in Ruhelage und zeigt nach Norden.

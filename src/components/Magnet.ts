@@ -431,8 +431,13 @@ export function feldlinienBild(a: Aufbau, grenze: Vek): Vek[][] {
       const aussen = vorwaerts(ohneErde, a1, grenze, (p, k) => k > 3 && imRohr(p));
       const ende = aussen[aussen.length - 1] as Vek;
       // endet die Linie am Südpol-Ende der Spule, schließt sie sich dort
-      const zurueck = Math.hypot(ende.x - a0.x, ende.y - a0.y) < 0.7 ? [a0] : [];
-      liste.push([a0, ...aussen, ...zurueck]);
+      const schliesst = Math.hypot(ende.x - a0.x, ende.y - a0.y) < 0.7;
+      liste.push([a0, ...aussen, ...(schliesst ? [a0] : [])]);
+      // verlässt die Linie das Bild, kommt ihr Gegenstück von außen zum Südpol-Ende zurück (Feld umgekehrt verfolgt)
+      if (!schliesst) {
+        const umgekehrt: Aufbau = { ...ohneErde, ringe: ohneErde.ringe.map((g) => ({ ...g, i: -g.i })) };
+        liste.push(vorwaerts(umgekehrt, a0, grenze, (p, k) => k > 3 && imRohr(p)).reverse());
+      }
     }
     return liste;
   }
