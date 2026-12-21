@@ -3,7 +3,7 @@
 // Optionen und sendet die gewählte Option mit `answer`; „Prüfen“ und die Rückmeldung kommen vom Explainer. Nach einer
 // richtigen Antwort zeigt die Zeichnung, was verdeckt war (die Kraft, die Dauer einer Umdrehung).
 import { computed, ref, useId } from "vue";
-import { check, generate, kurvenWert } from "./MotorAufgabe.ts";
+import { angaben, check, generate, kurvenWert } from "./MotorAufgabe.ts";
 
 const props = defineProps<{
   /** kraft: Kraft auf einen Leiter im Feld; kurve: Dauer einer Umdrehung aus der Spannungskurve. */
@@ -137,6 +137,8 @@ const geraet = computed(() =>
       </g>
     </svg>
 
+    <!-- dieselben Angaben wie die Zeichnung, für Bildschirmleser -->
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset>
       <legend>{{ task.frage ?? frage }}</legend>
       <label v-for="o in task.optionen" :key="o.id" class="option">
@@ -148,6 +150,14 @@ const geraet = computed(() =>
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .motor-aufgabe {
   display: grid;
   gap: 0.75rem;

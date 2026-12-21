@@ -4,7 +4,7 @@
 // richtigen Antwort zeigt die Zeichnung, was verdeckt war.
 import { computed, ref, useId } from "vue";
 import Feldbild from "./Feldbild.vue";
-import { check, generate } from "./FeldAufgabe.ts";
+import { angaben, check, generate } from "./FeldAufgabe.ts";
 
 const props = defineProps<{
   /** Welche Aufgabe: pol (Nordpol unter einer Abdeckung), nadel (Nadel an einem Punkt), strom (Strom in zwei Drähten). */
@@ -65,6 +65,8 @@ const bildProps = computed(() => {
 <template>
   <div class="feld-aufgabe">
     <Feldbild :key="`${seed}-${aufgedeckt}`" v-bind="bildProps" />
+    <!-- dieselben Angaben wie die Zeichnung, für Bildschirmleser -->
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset>
       <legend>{{ frage }}</legend>
       <label v-for="o in task.optionen" :key="o.id" class="option">
@@ -76,6 +78,14 @@ const bildProps = computed(() => {
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .feld-aufgabe {
   display: grid;
   gap: 0.75rem;

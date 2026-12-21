@@ -4,7 +4,7 @@
 // Antwort zeigt die Zeichnung, was verdeckt war.
 import { computed, ref, useId } from "vue";
 import Spule from "./Spule.vue";
-import { check, generate } from "./SpuleAufgabe.ts";
+import { angaben, check, generate } from "./SpuleAufgabe.ts";
 import { klammern } from "./Spule.ts";
 
 const props = defineProps<{
@@ -104,6 +104,8 @@ const chevron = (x: number, y: number, runter: boolean) =>
       />
     </div>
 
+    <!-- dieselben Angaben wie die Zeichnung, für Bildschirmleser -->
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset>
       <legend>{{ frage }}</legend>
       <label v-for="o in task.optionen" :key="o.id" class="option">
@@ -115,6 +117,14 @@ const chevron = (x: number, y: number, runter: boolean) =>
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .spule-aufgabe {
   display: grid;
   gap: 0.75rem;
