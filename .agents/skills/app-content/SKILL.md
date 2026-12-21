@@ -6,7 +6,7 @@ description: Use for any content work in this app - researching, writing, extend
 # Content guide of this app
 
 Explainer „Magnete, Motor, Generator“ (Physik, Strang `physik/elektrizitaetslehre`), Issue lernapps/apps#353, Epic #376.
-Deutsch, nur ein Sprachbaum. Erste Version: 11 Bausteine der Karte in vier Kapiteln, dazu zwei Wiederholungsseiten.
+Deutsch, nur ein Sprachbaum. Erste Version: 11 Bausteine der Karte in vier Kapiteln, dazu zwei Wiederholungsseiten. Runde 2 (Branch `runde-2`): schwerere Übungen nach naiven Lösern und fremdem Laientest, Geschichten vor den Komponenten, Liste der Komponenten unten.
 
 ## Curriculum
 
@@ -57,22 +57,33 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
   `mistakes` sind echte Fehlvorstellungen; alle Optionen sind ähnlich lang; Werte liegen nah beieinander.
 - Zu jedem `generated`-Block gehört ein naiver Löser in `test/naiv/<kapitel>.ts` (Standardexport: Block-ID → Löser,
   Alltagsregel als Kommentar); `test/naiv.test.ts` verlangt mindestens 70 % falsche Antworten auf den Seeds 1 bis 67
-  und schlägt fehl, wenn ein Block keinen Löser hat. Aufgabenkomponenten testen ihre `naiv`-Funktion selbst.
+  und schlägt fehl, wenn ein Block keinen Löser hat. Derselbe Test verlangt: keine feste Antwort über 30 % der Seeds 1
+  bis 67 und mindestens 67 verschiedene Aufgaben (über 400 Seeds). Darum kommen größere Vorräte aus Datendateien, die
+  ein Skript erzeugt (je Antwort gleich viele Zeilen; das Skript steht nicht im Repo, die Kopfzeilen der Datei sagen,
+  wie sie gebaut ist).
+- Aufgabenkomponenten exportieren `naiv(task)`, gerechnet nur aus dem, was die Zeichnung zeigt (nie aus der Lösung).
+  `test/naiv-mehrfach.test.ts` prüft je Art mehrere naive Löser (jeder mindestens 70 % falsch) und dass kein fester
+  Platz, keine feste Antwort und nicht „die größte Zahl“ über 30 % trifft. Die Lösung steht darum nach der Nummer
+  reihum auf jedem Platz.
+- Eine Auswahl mit nur 2 oder 3 möglichen Antworten wird mehrteilig (z. B. „A: Nordpol links, B: kein Pol“ oder der Pol
+  nach jedem von drei Schritten). `true-false` wird nicht verwendet; dafür vier gleich gebaute Aussagen.
+- Jede Falle lehrt die Seite vorher: Fehlt der Gedanke auf der Seite, kommt ein Satz dazu.
 - Gibt es eine Zeichnung, stehen die Werte nicht im Aufgabentext. Messgeräte zeigen Zeiger und Skala, nie den gesuchten
   Wert als Zahl. Die Rückmeldung nach falscher Antwort nennt den Fehler und den Weg, nie das Ergebnis.
 - Laientest: frischer Prüfer, kennt nur die Karten-Voraussetzungen und den Alltag, Bericht `.vibe/laientest.md`.
 
 | Muster | Form | Fest | Variabel |
 |---|---|---|---|
-| Pole aus Nadeln | `FeldAufgabe` (art `pol`) | Magnet oder Spule unter einer Abdeckung, Nadeln neben den Achsen | Lage, Richtung, Magnetform, Verschiebung |
-| Nadel an einem Punkt | `FeldAufgabe` (`nadel`, `erde`) | beschrifteter Magnet oder die Erde, Punkt P mit acht Richtungsstrichen | Form, Drehung, Ort von P |
-| Strom aus Nadeln | `FeldAufgabe` (`strom`) | zwei Drähte, Erdfeld nach oben | Richtung des Stroms je Draht |
-| Spulenpole, Elektromagnet, Pol aus Nadelausschlag | `SpuleAufgabe` (`pol`, `elektromagnet`, `ablesen`) | Spulen mit Pfeilen, vier Aufbauten, Nadel unter der Spule | Wickelrichtung, Windungen, Strom, Kern |
-| Kraft auf einen Leiter, Dauer einer Umdrehung | `MotorAufgabe` (`kraft`, `kurve`) | Leiter zwischen Polen; Spannungskurve | Pole, Stromrichtung; Kommutator oder Ringe, Periode |
-| Ausschlag vorhersagen | `InduktionAufgabe` | vier Aufbauten aus Spule und Magnet | Windungen, Magnetstärke, Dauer, Pol voran |
-| Rechnen mit Windungen, Leistung, Messbereich | `generated` | Aufbau, Formel, Einheit | Werte aus `src/data/trafos.yaml`, `mistakes` je Fehlvorstellung |
-| Pole und Regeln anwenden | `generated` mit Datendatei | Kette aus drei Magneten, Streichen eines Nagels | `src/data/ketten.yaml`, `src/data/streichen.yaml` |
-| Fehlvorstellung | `single-choice`, `multiple-choice`, `true-false`, `matching` | Frage aus der Stufe | Optionen mit `info`, alle ähnlich lang |
+| Pole aus Nadeln | `FeldAufgabe` (art `pol`) | Magnet oder Spule unter einer Abdeckung, Nadeln neben den Achsen | Seite des Nordpols (reihum), Magnetform, Verschiebung |
+| Nadel an einem Punkt | `FeldAufgabe` (`nadel`, `erde`) | beschrifteter Magnet oder die Erde, Punkt P mit acht Richtungsstrichen | Form, Drehung, Ort von P (Erde: festes Raster außerhalb der Beschriftungen, Richtung reihum) |
+| Strom aus Nadeln | `FeldAufgabe` (`strom`) | zwei Drähte, Erdfeld nach oben | je Draht aus dem Bild, in das Bild oder ohne Strom (acht Fälle) |
+| Spulenpole, Elektromagnet, Pol aus Nadelausschlag | `SpuleAufgabe` (`pol`, `elektromagnet`, `ablesen`) | Spulen mit Pfeilen; vier Aufbauten (6 bis 24 Windungen, 0,5 bis 2 A); zwei Spulen A und B mit Schalter und Nadel | Wickelrichtung; Werte, bei denen keine Faustregel trifft; Polung, Schalter |
+| Kraft auf einen Leiter, Umdrehung aus der Kurve | `MotorAufgabe` (`kraft`, `kurve`) | Leiter zwischen Polen; Spannungskurve mit Zeitachse 1, 2 oder 4 s | Pole und Stromrichtung (acht Fälle reihum); Kommutator oder Ringe, gefragt Dauer oder Drehzahl |
+| Ausschlag vorhersagen | `InduktionAufgabe` | vier Aufbauten aus Spule und Magnet, die Regel „Nordpol voran: rechts“ steht in der Frage | Windungen, Magnetstärke, Dauer, Pol voran |
+| Rechnen mit Faktoren | `generated` | Text, Einheit | `induktion-faktor` (Windungen, Stärke, Dauer, Pol: `induktion-pole`, `induktion-magnete`), `verlust-prozent` (`spannung-faktor`) |
+| Trafo und Generator | `generated` mit Datendatei | Text, Einheit aus der Zeile | `trafo-faelle` (Wechsel-, Gleichspannung, Strom, Leistung), `trafos` (Messbereich), `generatoren` (Umdrehungen, Buckel, Hz) |
+| Pole und Regeln anwenden | `generated` mit Datendatei | Kette aus 3 oder 4 Magneten; drei Schritte mit einem Nagel | `ketten`, `streichen` (Optionen je Zeile) |
+| Fehlvorstellung | `single-choice`, `multiple-choice`, `matching` | ein neuer Fall, den nur die Seite trägt | vier gleich lange, gleich gebaute Optionen mit `info`; rechte Seiten der Zuordnung kurz (360 px) |
 
 ## Figures
 
@@ -85,9 +96,10 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
   Kreisströmen nach Biot und Savart, Feldlinien, Fluss, Induktion), `Spule.ts` (Elektromagnet), `Elementar.ts`,
   `MotorSim.ts` (Schleife im Feld), `Induktion.ts`, `Trafo.ts`.
 - Anzeigekomponenten, zum Ausprobieren, mit `nojs` (Props im Kopfkommentar jeder `.vue`): `Feldbild` (Stab, Hufeisen,
-  Spule, Drähte, Erde; Nadeln, Eisenfeilspäne, Feldlinien; Kompass zum Führen), `Spule` (Elektromagnet mit
+  Spule, Drähte, Erde; Nadeln, Eisenfeilspäne, Feldlinien, je Seite mit `darstellungen` auf die genutzten beschränkt;
+  Kompass zum Führen), `Spule` (Elektromagnet mit
   Büroklammern und Kompass), `Elementarmagnete`, `MotorGenerator` (Motor mit Kommutator oder Schleifringen, Generator
-  mit Zeigergerät), `Induktion` (Magnet ziehen, Zeiger in Echtzeit), `Trafo` (Windungen, Messbereich),
+  mit Zeigergerät und Spannungskurve der letzten 2 s; im Stand 0 V), `Induktion` (Magnet ziehen, Zeiger in Echtzeit), `Trafo` (Windungen, Messbereich),
   `Zeigerinstrument` (Skala mit Zeiger, nie eine Zahl für den Wert).
 - Aufgabenkomponenten (senden `answer`; jede `art` hat einen naiven Löser `naiv`, der im Test auf mindestens 70 % der
   Seeds 1 bis 67 falsch liegt): `FeldAufgabe`, `SpuleAufgabe`, `MotorAufgabe`, `InduktionAufgabe`.
@@ -146,4 +158,16 @@ Aus lernapps/physik-bewegung-kraft (Laientest, Issue #2 dort):
 - Ein Wort für eine Sache: „Nordpol der Nadel“, nie „Nordspitze“ oder „Nordseite“.
 - Zeigerinstrumente haben höchstens fünf Zahlen auf der Skala, sonst überlappen sie.
 - Ein Boolean-Prop, der standardmäßig an sein soll, heißt negativ (`ohneKraefte`, `ohneKlammern`): ein fehlender Boolean ist in Vue `false`.
+
+Aus Runde 2 (Laientest und naive Löser, `.vibe/laientest.md`):
+
+- Ein naiver Löser, der aus der Lösung abgeleitet ist („die Gegenrichtung“), beweist nichts. Er rechnet aus der Zeichnung.
+- Rückmeldungen nennen nie das Gegenteil der gewählten Antwort („genau die Spulen, bei denen es umgekehrt ist“): Bei vier
+  Optionen bleibt dann nur eine. Sie nennen den Fehler und den Weg.
+- Optionen, die zu absolut sind („B enthält kein Eisen“), sind falsch, wenn die Seite selbst eine Ausnahme nennt (Edelstahl).
+- Feldlinien beginnen am Nordpol und enden am Körper (`feldlinienBild`); vom Mittelpunkt aus gestartete Linien liefen
+  beim Hufeisen und bei der Erde durcheinander. Um einen Draht zeigt das Bild Kreise ohne Erdfeld und sagt es.
+- Ein einzelner Draht mit Erdfeld steht in der Bildmitte, mit schwächerem Erdfeld: sonst liegt die Stelle, an der sich die
+  Felder aufheben, im Bild und sieht aus wie ein zweiter Draht.
+- Was eine Übung nutzt (Kurve, Buckel, kV, MW, Umspannwerk), zeigt oder erklärt die Seite vorher.
 - Der Fluss in `Magnet.ts` wird durch eine Windung berechnet, die innerhalb der Ringe des Magneten liegt, und geglättet: Ein Ring genau in der Ebene der Windung machte das Feld dort singulär.
