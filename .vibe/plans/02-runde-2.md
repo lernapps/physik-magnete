@@ -4,7 +4,7 @@
 # Archetype, as in the app's first plan. Allowed values: explainer, interactive, quiz.
 archetype: explainer
 # Current phase. Allowed values: explore, plan, code, commit.
-phase: explore
+phase: plan
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
@@ -103,8 +103,9 @@ Karte `map/physik.yaml` (wie Runde 1), Laientest-Rohberichte `/tmp/laie-r2-a/ber
 - [x] (skipped: keine neue Art von Inhalt: vorhandene Komponenten und Übungsarten werden erweitert) Write under "Notes" the didactic approach per competency and the scope (in, out, data range).
 - [x] (skipped: keine neue Art von Inhalt; Hinweis: die vorige Aufgabe (Didaktik und Umfang) ist erledigt und steht unter Notes, der Skip davor traf sie versehentlich) The increment needs a kind of content the guide does not cover (a new page structure, screen, component or kind
       of exercise): load skills `lernapps-explainer-design` and `lernapps-exercise-patterns`. Else skip this task.
-- [ ] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
+- [x] **Checkpoint:** research. Show in plain words: the new competencies by chapter, the didactic approach, the
       scope, every "(guess)", the sources and what is unchecked. Stop and wait. Changes: change them, then ask again.
+      Creator: Ja, das Vorgehen passt. Fach- und Anzeigefehler zuerst beheben, mit Test; Begriffe der Übungen auf der Seite einführen oder ersetzen; Geschichte erklärt die Bedienung, nicht nur die Historie. (Orchestrator)
 
 ### Answers
 
@@ -121,24 +122,25 @@ Karte `map/physik.yaml` (wie Runde 1), Laientest-Rohberichte `/tmp/laie-r2-a/ber
 
 ### Tasks
 
-- [ ] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
+- [x] Load skill `lernapps-content-growth`. Add the tasks of Code as slices, one per competency, in the guide's
       order, one call each: `npx --no -- lernapps plan add --at slices "<task>"`. Say in each which sub-agent may
       write it in parallel, if any.
-- [ ] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
+- [x] Write "Content method": the guide's patterns, figures and components per slice. Anything new: map it as skill
       `lernapps-explainer-design` says, and say why the guide's patterns do not fit.
-- [ ] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
-- [ ] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
+- [x] Draw a sketch of each new component or interactive exercise, in `.vibe/sketches/`.
+- [x] Show the creator, short: goal, new competencies by chapter, slices; in plain words what learners see and do and
       what is new. At most 2 questions.
 - [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
 
 ### Content method
 
-<!-- One line each: the guide's patterns, figures and components used, and where; anything new, what it does and
-cannot. Something new goes into the guide in the slice that adds it. -->
-<!-- An explainer: per figure, model and component its learning action in two to four sentences
-(`explainer-representation-explained`); per page its prerequisites the app does not practise, and which get a recap
-page, which a link. -->
+- Muster und Komponenten des Leitfadens bleiben (`Feldbild`, `Elementarmagnete`, `Spule`, `MotorGenerator`, `Induktion`, `Trafo`, `Zeigerinstrument`; Aufgaben `FeldAufgabe`, `SpuleAufgabe`, `MotorAufgabe`, `InduktionAufgabe`; `generated` mit Datendateien). Nichts Neues an Komponenten, nur Erweiterungen.
+- Geschichte je Komponente beim ersten Einsatz, im Block vor der Komponente: erst die Lage aus dem Alltag (wer, wo, was passiert), dann was man sieht, dann was man bedient, und die Geschichte nennt die Bedienung („du hältst den Kompass …: zieh ihn …“). Erste Einsätze: `Feldbild` permanentmagnete; `Elementarmagnete` elementarmagnete-modell; `FeldAufgabe` magnetfeld-feldlinien; `Spule`, `SpuleAufgabe` magnetwirkung-strom; `MotorGenerator`, `MotorAufgabe` elektromotor; `Induktion`, `Zeigerinstrument`, `InduktionAufgabe` elektromagnetische-induktion; `Trafo` transformator.
+- Liste je Komponente im Leitfaden: Name, Bedienung, Begriffe, Beschriftung, Seite der Einführung. Gleiche Knopf- und Legendentexte überall (z. B. immer „Spitze = Nordpol der Nadel“, „Eisenkern“).
+- Nichts Ungenutztes: je Seite nur die `stellbar`-Knöpfe und Legenden, die Text oder Übung nutzt.
+- Übungen: mehrteilige Auswahl statt 2 oder 3 Antworten (Optionen kombinieren zwei Teile, z. B. „linkes Ende: Nordpol, rechtes Ende: Südpol“); true-false wird `single-choice` mit vier gleich gebauten Aussagen (Übungs-ID bleibt).
+- Lernhandlung je Figur unverändert aus Runde 1 (siehe Plan 01); Voraussetzungen und Recap-Seiten unverändert.
 
 ## Code
 
@@ -159,7 +161,14 @@ page, which a link. -->
       skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-<!-- tasks: slices: one per competency, as written in Plan -->
+- [ ] Grundlage (allein, kein Sub-Agent: gemeinsame Komponenten): Fachfehler trafo-strom-windungen und trafo-messbereich; Anzeigefehler Feldlinien (Hufeisen, Erde, Spule, Draht), Nadeln auf Schrift, Generator im Stand, Spule mit Schalter, Kompass im Bild, Screenreader-Texte; gemeinsamer Test test/naiv-mehrfach.test.ts (mehrere naive Löser je Art und Block, feste Antwort und größte Zahl höchstens 30 %); naiv(task) aus dem Sichtbaren in allen Aufgabenkomponenten
+- [ ] permanentmagnete (allein): Geschichte für Feldbild und Kompass, Knopf Magnet umdrehen genutzt, kette-aus-drei-magneten mit größerem Vorrat und gefragtem Ende, Auswahlfragen schwerer; danach fremder Laientest und Fachprüfung dieser Seite (erste überarbeitete Seite Kapitel 1)
+- [ ] elementarmagnete-modell, magnetfeld-feldlinien, erdmagnetfeld-kompass (allein): Geschichten für Elementarmagnete und FeldAufgabe, pol-beim-streichen mehrteilig mit 4 Antworten, true-false zu Auswahl, Optionen gleich lang, Rückmeldungen ohne Lösung
+- [ ] magnetwirkung-strom und Recap (allein): Geschichte Ørsted für Draht und Spule mit Bedienung, staerkster-magnet gegen 'Kern zuerst', pol-aus-nadel mit 4 Antworten, strom-aus-nadeln mit mehr Fällen; danach Laientest der Seite
+- [ ] magnetfeld-spule und elektromotor (allein): Geschichte für MotorGenerator und MotorAufgabe, kraft-auf-leiter mit gefragter Größe, Optionen und Rückmeldungen; danach Laientest von magnetfeld-spule
+- [ ] elektromagnetische-induktion, generator, transformator, stromversorgung und Recap (allein): Geschichten für Induktion, Trafo, Zeigerinstrument; induktion-faktor, umdrehung-aus-kurve, drehzahl-fuer-frequenz, trafo-*, verlust-prozent mit Vorrat >= 67 und gegen Dreisatz; Kurve und Netzbegriffe auf der Seite; danach Laientest von elektromagnetische-induktion
+- [ ] Fremder Laientest und Fachprüfung der ganzen App auf dem neuen Stand; Funde in .vibe/laientest.md Runde 2; beheben
+<!-- tasks: slices (7 added): one per competency, as written in Plan -->
 - [ ] A new pattern: load skill `lernapps-learner-check`, do its learner check on the page. Fix what it finds.
 - [ ] A new pattern: do the subject check of skill `lernapps-learner-check` on the page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page, after the first slice. Show it to the creator. A new pattern: ask whether
