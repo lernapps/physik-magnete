@@ -12,7 +12,10 @@ blocks:
           Nach dieser Seite kannst du erklären, wie ein Elektromotor aus Strom Drehung macht und wozu er einen Kommutator braucht. Du weißt schon: Ein Draht mit Strom hat ein Magnetfeld, und Magnetfelder wirken aufeinander mit Kräften.
       - type: text
         text: |
-          Das Bild zeigt von oben auf die Drehachse eines Motors. Links steht ein Nordpol, rechts ein Südpol, dazwischen eine drehbare Leiterschleife. Ihre beiden Seiten A und B sind die Kreise. Der Punkt heißt: Strom auf dich zu. Das Kreuz heißt: Strom von dir weg. Die dicken Pfeile sind die Kräfte auf die Seiten. „Motor starten“ lässt ihn in Echtzeit laufen. In der Mitte der Schleife sitzt der Umpoler: zwei Halbringe (Kommutator) oder zwei Ringe (Schleifringe), und links und rechts je eine Bürste (Kästchen). Mit dem Regler „Stellung“ stellst du die Schleife selbst. Dreht sich der Motor immer weiter? Was ändert sich mit umgepolter Batterie oder mit Schleifringen?
+          Stell dir einen Ventilator vor: Du schaltest ihn ein, und der Motor darin dreht die Flügel, solange Strom fließt. Im Motor dreht sich eine Leiterschleife zwischen zwei Magneten. Wie kommt die Drehung zustande, und warum hört sie nicht nach einer halben Umdrehung auf?
+      - type: text
+        text: |
+          Das Bild zeigt von oben auf die Drehachse eines Motors. Links steht ein Nordpol, rechts ein Südpol, dazwischen eine drehbare Leiterschleife. Ihre beiden Seiten A und B sind die Kreise. Der Punkt heißt: Strom auf dich zu. Das Kreuz heißt: Strom von dir weg. Die dicken Pfeile (F) sind die Kräfte auf die Seiten. „Motor starten“ lässt ihn in Echtzeit laufen, „Anhalten“ hält ihn an, „Batterie umpolen“ kehrt den Strom um, und die Knöpfe „Kommutator“ und „Schleifringe“ wechseln den Umpoler. In der Mitte der Schleife sitzt der Umpoler: zwei Halbringe (Kommutator) oder zwei Ringe (Schleifringe), und links und rechts je eine Bürste (Kästchen). Mit dem Regler „Stellung“ stellst du die Schleife selbst. Dreht sich der Motor immer weiter? Was ändert sich mit umgepolter Batterie oder mit Schleifringen?
       - type: vue-component
         id: motor-ausprobieren
         component: MotorGenerator
@@ -63,55 +66,67 @@ blocks:
         id: kommutator-aufgabe
         text: Wozu hat ein Elektromotor einen Kommutator?
         options:
-          - text: Er kehrt den Strom in der Schleife um, wenn sie senkrecht steht, damit die Kräfte weiter in dieselbe Richtung drehen.
+          - text: Er kehrt den Strom in der Schleife um, wenn sie senkrecht steht.
             correct: true
             info: Ohne Umpolen würden die Kräfte die Schleife nach dem senkrechten Stand zurückdrehen.
-          - text: Er schaltet den Strom in der Schleife kurz ab, damit sie sich ausruhen kann.
+          - text: Er schaltet den Strom aus, wenn die Schleife senkrecht steht.
             correct: false
-            info: Der Strom wird nicht abgeschaltet, sondern umgekehrt. Ein Abschalten gäbe keine Drehung.
-          - text: Er verstärkt das Magnetfeld des Motors, damit er sich schneller dreht.
+            info: Der Strom wird nicht abgeschaltet, sondern umgekehrt. Ohne Strom gäbe es danach keine Kraft mehr.
+          - text: Er kehrt das Feld der Magnete um, wenn die Schleife waagerecht liegt.
             correct: false
-            info: Das Feld kommt von den Magneten. Der Kommutator verändert es nicht.
-          - text: Er macht aus der Spannung der Batterie eine größere Spannung für die Schleife.
+            info: Das Feld kommt von den Magneten und bleibt gleich. Der Kommutator polt nur die Schleife um.
+          - text: Er erhöht die Spannung, wenn die Schleife senkrecht steht.
             correct: false
             info: Der Kommutator verändert die Spannung nicht. Er polt nur die Schleife um.
-        explanation: Der Kommutator kehrt den Strom immer dann um, wenn die Schleife senkrecht zum Feld steht.
+        explanation: Der Kommutator kehrt den Strom immer dann um, wenn die Schleife senkrecht zum Feld steht. So treiben die Kräfte weiter in dieselbe Richtung.
       - type: single-choice
         id: batterie-und-feld
         text: Du polst die Batterie eines Motors um und drehst zugleich die Magnete um, sodass Nordpol und Südpol die Seiten tauschen. Wie dreht sich der Motor?
         options:
-          - text: Wie vorher, denn Strom und Feld sind beide umgekehrt, die Kraft bleibt gleich.
+          - text: "Wie vorher: Zwei Umkehrungen heben sich auf."
             correct: true
             info: Die Kraft hängt von Strom und Feld ab. Kehren sich beide um, kehrt sich die Kraft zweimal um, also gar nicht.
-          - text: Andersherum, denn der Strom ist umgekehrt.
+          - text: "Andersherum: Der Strom ist umgekehrt."
             correct: false
             info: Das gälte nur, wenn allein der Strom umgekehrt würde. Hier kehrt sich auch das Feld um.
-          - text: Er dreht sich nicht, denn die beiden Änderungen heben sich auf und der Motor blockiert.
+          - text: "Andersherum: Das Feld ist umgekehrt."
+            correct: false
+            info: Das gälte nur, wenn allein das Feld umgekehrt würde. Hier kehrt sich auch der Strom um.
+          - text: "Gar nicht: Die Kräfte heben sich auf."
             correct: false
             info: Die Kräfte bleiben so groß wie vorher. Der Motor läuft wie zuvor.
-          - text: Schneller, denn beide Änderungen verstärken sich.
-            correct: false
-            info: Die Stärke ändert sich nicht, nur die Richtung. Zweimal umkehren ergibt die alte Richtung.
-        explanation: Kraft, Strom und Feld hängen so zusammen, dass zwei Umkehrungen die Kraft gleich lassen.
+        explanation: Kehren sich Strom und Feld beide um, bleibt die Richtung der Kraft gleich.
       - type: single-choice
         id: schleifringe-motor
         text: Ein Motor bekommt statt des Kommutators zwei Schleifringe. Er wird eingeschaltet. Was geschieht?
         options:
-          - text: Die Schleife pendelt hin und her und bleibt in der Stellung senkrecht zum Feld stehen.
+          - text: Die Schleife pendelt und bleibt senkrecht zum Feld stehen.
             correct: true
             info: Dort ist das Drehmoment null. Bei jeder Abweichung dreht es sie zurück, bis sie ruht.
-          - text: Die Schleife dreht sich schneller als mit Kommutator, weil der Strom nie umgepolt wird.
+          - text: Die Schleife dreht sich schneller als mit dem Kommutator.
             correct: false
             info: Ohne Umpolen wirkt das Drehmoment in der zweiten Halbdrehung gegen die Drehung. Der Motor bremst sich selbst.
-          - text: Die Schleife dreht sich gleichmäßig weiter wie mit Kommutator.
+          - text: Die Schleife dreht sich gleichmäßig weiter wie vorher.
             correct: false
-            info: Der Kommutator macht die Drehrichtung des Drehmoments immer gleich. Ohne ihn wechselt sie.
-          - text: Die Schleife bewegt sich gar nicht, weil Schleifringe den Strom hemmen.
+            info: Der Kommutator macht die Richtung des Drehmoments immer gleich. Ohne ihn wechselt sie.
+          - text: Die Schleife bleibt waagerecht stehen und bewegt sich nicht.
             correct: false
-            info: Der Strom fließt, und die Kräfte wirken. Die Schleife dreht sich zuerst auch, pendelt dann aber.
+            info: Waagerecht wirkt das größte Drehmoment. Die Schleife dreht sich zuerst, pendelt dann aber.
         explanation: Mit Schleifringen kehrt sich das Drehmoment bei jeder halben Drehung um. Die Schleife pendelt sich ein.
-      - type: true-false
+      - type: single-choice
         id: motor-ohne-feld
-        text: Ein Elektromotor könnte auch ohne Magnetfeld laufen, wenn der Strom nur groß genug wäre.
-        answer: false
-        explanation: Die Kraft entsteht aus Strom und Feld zusammen. Ohne Feld gibt es keine Kraft, so groß der Strom auch ist.
+        text: Ein Bastler baut einen Motor ohne Magnete, nur mit Schleife, Kommutator und einer starken Batterie. Was geschieht beim Einschalten?
+        options:
+          - text: "Nichts dreht sich: Ohne Feld gibt es keine Kraft."
+            correct: true
+            info: Die Kraft entsteht aus Strom und Feld zusammen. Ohne Feld gibt es keine Kraft, so groß der Strom auch ist.
+          - text: "Er dreht sich langsam: Der Strom reicht schwach."
+            correct: false
+            info: Ohne Feld wirkt auf die Schleife gar keine Kraft, auch keine schwache.
+          - text: "Er dreht sich schnell: Viel Strom ersetzt das Feld."
+            correct: false
+            info: Strom allein gibt keine Kraft auf die Schleife. Dafür braucht es ein Magnetfeld.
+          - text: "Er pendelt nur: Der Kommutator hält ihn auf."
+            correct: false
+            info: Ohne Feld gibt es keine Kraft, die die Schleife pendeln lassen könnte.
+        explanation: Die Kraft auf einen Draht entsteht nur, wenn Strom in einem Magnetfeld fließt.

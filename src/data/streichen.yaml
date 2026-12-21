@@ -1,65 +1,809 @@
-# Streichen eines Eisennagels: Pol, Richtung, gefragtes Ende und der Pol dort
+# Drei Schritte mit einem Eisennagel (zwei Striche mit einem Magneten und ein Erhitzen oder Schlagen, in wechselnder Folge).
+# Gefragt: der Pol am linken Ende nach jedem Schritt. Erzeugt mit einem Skript; die Lösung steht reihum auf jedem Platz.
+# falsch: „am Abhebeende bleibt der Pol des Magneten“; falsch2: „Hitze und Schläge ändern nichts“.
+# schritte: je Schritt „<Pol> lr|rl“ (Strich von links nach rechts oder umgekehrt), „heiss“ oder „schuetteln“, für den naiven Löser.
 - {
-    id: s1,
-    p: "Nordpol",
-    weg: "von links nach rechts",
-    ende: "linken",
-    antwort: "Es entsteht ein Nordpol.",
-    falsch: "Es entsteht ein Südpol.",
+    "id": "s1",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Südpol, kein Pol", "Südpol, Südpol, Südpol", "Nordpol, Nordpol, Nordpol", "Nordpol, Nordpol, kein Pol"],
+    "schritte": ["Nordpol rl", "Südpol lr", "schuetteln"],
   }
 - {
-    id: s2,
-    p: "Nordpol",
-    weg: "von links nach rechts",
-    ende: "rechten",
-    antwort: "Es entsteht ein Südpol.",
-    falsch: "Es entsteht ein Nordpol.",
+    "id": "s2",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Nordpol",
+        "Südpol, kein Pol, Nordpol",
+        "Südpol, Südpol, Nordpol",
+        "Nordpol, kein Pol, Südpol",
+      ],
+    "schritte": ["Nordpol rl", "schuetteln", "Südpol rl"],
   }
 - {
-    id: s3,
-    p: "Nordpol",
-    weg: "von rechts nach links",
-    ende: "linken",
-    antwort: "Es entsteht ein Südpol.",
-    falsch: "Es entsteht ein Nordpol.",
+    "id": "s3",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Südpol, Südpol", "Nordpol, kein Pol, Südpol", "Südpol, Südpol, kein Pol", "Nordpol, Nordpol, kein Pol"],
+    "schritte": ["Nordpol rl", "Südpol lr", "heiss"],
   }
 - {
-    id: s4,
-    p: "Nordpol",
-    weg: "von rechts nach links",
-    ende: "rechten",
-    antwort: "Es entsteht ein Nordpol.",
-    falsch: "Es entsteht ein Südpol.",
+    "id": "s4",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Südpol, Südpol", "Nordpol, kein Pol, Nordpol", "Südpol, kein Pol, Nordpol", "Südpol, kein Pol, Südpol"],
+    "schritte": ["Südpol lr", "schuetteln", "Südpol lr"],
   }
 - {
-    id: s5,
-    p: "Südpol",
-    weg: "von links nach rechts",
-    ende: "linken",
-    antwort: "Es entsteht ein Südpol.",
-    falsch: "Es entsteht ein Nordpol.",
+    "id": "s5",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Nordpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, Südpol, Südpol",
+        "Südpol, kein Pol, Südpol",
+      ],
+    "schritte": ["Nordpol lr", "heiss", "Nordpol lr"],
   }
 - {
-    id: s6,
-    p: "Südpol",
-    weg: "von links nach rechts",
-    ende: "rechten",
-    antwort: "Es entsteht ein Nordpol.",
-    falsch: "Es entsteht ein Südpol.",
+    "id": "s6",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Südpol",
+        "Südpol, kein Pol, Nordpol",
+        "Nordpol, kein Pol, kein Pol",
+        "Südpol, Südpol, Nordpol",
+      ],
+    "schritte": ["Südpol lr", "schuetteln", "Südpol rl"],
   }
 - {
-    id: s7,
-    p: "Südpol",
-    weg: "von rechts nach links",
-    ende: "linken",
-    antwort: "Es entsteht ein Nordpol.",
-    falsch: "Es entsteht ein Südpol.",
+    "id": "s7",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Südpol, Südpol", "Nordpol, kein Pol, Südpol", "Südpol, kein Pol, Südpol", "Nordpol, kein Pol, Nordpol"],
+    "schritte": ["Südpol lr", "heiss", "Nordpol rl"],
   }
 - {
-    id: s8,
-    p: "Südpol",
-    weg: "von rechts nach links",
-    ende: "rechten",
-    antwort: "Es entsteht ein Südpol.",
-    falsch: "Es entsteht ein Nordpol.",
+    "id": "s8",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      [
+        "Südpol, Nordpol, kein Pol",
+        "Nordpol, Südpol, Südpol",
+        "Südpol, kein Pol, Nordpol",
+        "Nordpol, Südpol, kein Pol",
+      ],
+    "schritte": ["Südpol rl", "Südpol lr", "heiss"],
+  }
+- {
+    "id": "s9",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, kein Pol, Südpol", "Nordpol, Südpol, kein Pol", "Südpol, Südpol, Südpol", "Nordpol, kein Pol, Nordpol"],
+    "schritte": ["Nordpol rl", "heiss", "Südpol lr"],
+  }
+- {
+    "id": "s10",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Südpol",
+        "Nordpol, Südpol, kein Pol",
+        "Nordpol, Südpol, Südpol",
+        "Südpol, Nordpol, kein Pol",
+      ],
+    "schritte": ["Südpol rl", "Nordpol rl", "heiss"],
+  }
+- {
+    "id": "s11",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, Südpol",
+        "Südpol, Südpol, kein Pol",
+        "Nordpol, kein Pol, Südpol",
+        "Südpol, kein Pol, Nordpol",
+      ],
+    "schritte": ["Nordpol lr", "schuetteln", "Nordpol rl"],
+  }
+- {
+    "id": "s12",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, Nordpol, Nordpol",
+        "Nordpol, Südpol, kein Pol",
+        "Nordpol, Südpol, Nordpol",
+        "Südpol, Nordpol, kein Pol",
+      ],
+    "schritte": ["Nordpol rl", "Nordpol lr", "schuetteln"],
+  }
+- {
+    "id": "s13",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Südpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, Nordpol, Südpol",
+        "Südpol, kein Pol, Nordpol",
+      ],
+    "schritte": ["Südpol rl", "heiss", "Südpol lr"],
+  }
+- {
+    "id": "s14",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, kein Pol, Nordpol",
+        "Südpol, Nordpol, kein Pol",
+        "Nordpol, Südpol, kein Pol",
+        "Südpol, Nordpol, Nordpol",
+      ],
+    "schritte": ["Nordpol rl", "Südpol rl", "heiss"],
+  }
+- {
+    "id": "s15",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, Südpol, Südpol", "Südpol, Nordpol, kein Pol", "Nordpol, Südpol, kein Pol", "Südpol, Südpol, Südpol"],
+    "schritte": ["Südpol rl", "Südpol lr", "schuetteln"],
+  }
+- {
+    "id": "s16",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, kein Pol, Südpol",
+        "Südpol, Nordpol, Nordpol",
+        "Nordpol, kein Pol, Nordpol",
+      ],
+    "schritte": ["Nordpol lr", "schuetteln", "Südpol rl"],
+  }
+- {
+    "id": "s17",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, kein Pol, Südpol", "Südpol, Südpol, Nordpol", "Südpol, Südpol, Südpol", "Nordpol, kein Pol, Nordpol"],
+    "schritte": ["Südpol lr", "heiss", "Südpol lr"],
+  }
+- {
+    "id": "s18",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, Nordpol, kein Pol",
+        "Südpol, kein Pol, Nordpol",
+        "Nordpol, kein Pol, Südpol",
+        "Südpol, Südpol, Nordpol",
+      ],
+    "schritte": ["Nordpol rl", "heiss", "Südpol rl"],
+  }
+- {
+    "id": "s19",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Südpol",
+        "Nordpol, Südpol, kein Pol",
+        "Südpol, Nordpol, kein Pol",
+        "Südpol, Nordpol, Nordpol",
+      ],
+    "schritte": ["Nordpol rl", "Nordpol lr", "heiss"],
+  }
+- {
+    "id": "s20",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, kein Pol, Südpol",
+        "Nordpol, Nordpol, Südpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, kein Pol, Nordpol",
+      ],
+    "schritte": ["Südpol rl", "schuetteln", "Südpol rl"],
+  }
+- {
+    "id": "s21",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      [
+        "Südpol, Südpol, kein Pol",
+        "Südpol, Südpol, Südpol",
+        "Südpol, kein Pol, kein Pol",
+        "Nordpol, Nordpol, kein Pol",
+      ],
+    "schritte": ["Nordpol rl", "Nordpol rl", "heiss"],
+  }
+- {
+    "id": "s22",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, kein Pol",
+        "Südpol, Nordpol, kein Pol",
+        "Nordpol, Südpol, kein Pol",
+        "Südpol, Nordpol, Nordpol",
+      ],
+    "schritte": ["Nordpol rl", "Südpol rl", "schuetteln"],
+  }
+- {
+    "id": "s23",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, Südpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, kein Pol, Südpol",
+        "Südpol, kein Pol, Nordpol",
+      ],
+    "schritte": ["Südpol rl", "schuetteln", "Nordpol rl"],
+  }
+- {
+    "id": "s24",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      [
+        "Südpol, Nordpol, Nordpol",
+        "Südpol, kein Pol, Nordpol",
+        "Nordpol, Nordpol, Südpol",
+        "Nordpol, kein Pol, Südpol",
+      ],
+    "schritte": ["Nordpol lr", "schuetteln", "Südpol lr"],
+  }
+- {
+    "id": "s25",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      ["Südpol, kein Pol, Nordpol", "Nordpol, kein Pol, Südpol", "Südpol, Südpol, Nordpol", "Südpol, Südpol, kein Pol"],
+    "schritte": ["Nordpol rl", "heiss", "Nordpol lr"],
+  }
+- {
+    "id": "s26",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, Südpol, kein Pol",
+        "Nordpol, Nordpol, kein Pol",
+        "Südpol, kein Pol, Südpol",
+        "Nordpol, Nordpol, Nordpol",
+      ],
+    "schritte": ["Südpol rl", "Nordpol lr", "heiss"],
+  }
+- {
+    "id": "s27",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      ["Südpol, Südpol, Nordpol", "Nordpol, Nordpol, Südpol", "Südpol, kein Pol, Nordpol", "Nordpol, kein Pol, Südpol"],
+    "schritte": ["Südpol lr", "heiss", "Südpol rl"],
+  }
+- {
+    "id": "s28",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, Südpol, kein Pol",
+        "Nordpol, Südpol, kein Pol",
+        "Nordpol, Nordpol, kein Pol",
+      ],
+    "schritte": ["Nordpol lr", "Südpol rl", "schuetteln"],
+  }
+- {
+    "id": "s29",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Südpol, kein Pol", "Nordpol, Nordpol, kein Pol", "Südpol, Südpol, Südpol", "Nordpol, Nordpol, Nordpol"],
+    "schritte": ["Südpol lr", "Südpol lr", "heiss"],
+  }
+- {
+    "id": "s30",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, kein Pol, Nordpol", "Südpol, kein Pol, Südpol", "Südpol, Südpol, Südpol", "Nordpol, Südpol, kein Pol"],
+    "schritte": ["Südpol lr", "schuetteln", "Nordpol rl"],
+  }
+- {
+    "id": "s31",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, Südpol, kein Pol",
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, Nordpol, kein Pol",
+        "Nordpol, Südpol, Südpol",
+      ],
+    "schritte": ["Nordpol lr", "Nordpol lr", "schuetteln"],
+  }
+- {
+    "id": "s32",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, Südpol, Südpol", "Südpol, Nordpol, kein Pol", "Südpol, kein Pol, Südpol", "Nordpol, Südpol, kein Pol"],
+    "schritte": ["Nordpol lr", "Nordpol rl", "schuetteln"],
+  }
+- {
+    "id": "s33",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, Südpol, kein Pol", "Südpol, kein Pol, Südpol", "Südpol, Nordpol, kein Pol", "Nordpol, Südpol, Südpol"],
+    "schritte": ["Nordpol lr", "Südpol lr", "heiss"],
+  }
+- {
+    "id": "s34",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      ["Südpol, Südpol, Südpol", "Südpol, Nordpol, kein Pol", "Südpol, Nordpol, Nordpol", "Nordpol, Südpol, kein Pol"],
+    "schritte": ["Südpol lr", "Nordpol lr", "schuetteln"],
+  }
+- {
+    "id": "s35",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, kein Pol, kein Pol",
+        "Nordpol, Nordpol, kein Pol",
+        "Südpol, Südpol, kein Pol",
+      ],
+    "schritte": ["Nordpol lr", "Nordpol lr", "heiss"],
+  }
+- {
+    "id": "s36",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      ["Nordpol, Nordpol, Südpol", "Südpol, Südpol, Südpol", "Südpol, kein Pol, Nordpol", "Nordpol, kein Pol, Südpol"],
+    "schritte": ["Nordpol lr", "heiss", "Südpol lr"],
+  }
+- {
+    "id": "s37",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      ["Südpol, kein Pol, Nordpol", "Südpol, Südpol, Nordpol", "Nordpol, kein Pol, Südpol", "Südpol, Südpol, Südpol"],
+    "schritte": ["Südpol lr", "schuetteln", "Nordpol lr"],
+  }
+- {
+    "id": "s38",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, kein Pol, Nordpol", "Südpol, kein Pol, Südpol", "Südpol, Nordpol, kein Pol", "Südpol, Südpol, Südpol"],
+    "schritte": ["Nordpol rl", "heiss", "Nordpol rl"],
+  }
+- {
+    "id": "s39",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      ["Südpol, Südpol, Nordpol", "Südpol, Nordpol, Nordpol", "Südpol, Nordpol, kein Pol", "Nordpol, Südpol, kein Pol"],
+    "schritte": ["Südpol lr", "Südpol rl", "heiss"],
+  }
+- {
+    "id": "s40",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      [
+        "Nordpol, Südpol, Südpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, Nordpol, kein Pol",
+        "Nordpol, Südpol, kein Pol",
+      ],
+    "schritte": ["Nordpol lr", "Nordpol rl", "heiss"],
+  }
+- {
+    "id": "s41",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Südpol, kein Pol", "Nordpol, Nordpol, kein Pol", "Südpol, Südpol, Südpol", "Nordpol, Nordpol, Nordpol"],
+    "schritte": ["Südpol lr", "Nordpol rl", "heiss"],
+  }
+- {
+    "id": "s42",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Nordpol, kein Pol", "Nordpol, Südpol, kein Pol", "Nordpol, Südpol, Südpol", "Nordpol, Südpol, Nordpol"],
+    "schritte": ["Nordpol lr", "Südpol lr", "schuetteln"],
+  }
+- {
+    "id": "s43",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      [
+        "Südpol, kein Pol, Nordpol",
+        "Nordpol, Südpol, kein Pol",
+        "Nordpol, kein Pol, Südpol",
+        "Nordpol, Nordpol, Südpol",
+      ],
+    "schritte": ["Nordpol lr", "heiss", "Nordpol rl"],
+  }
+- {
+    "id": "s44",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Südpol, Südpol, Südpol", "Nordpol, Nordpol, kein Pol", "Nordpol, Südpol, kein Pol", "Südpol, Südpol, kein Pol"],
+    "schritte": ["Nordpol rl", "Nordpol rl", "schuetteln"],
+  }
+- {
+    "id": "s45",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Nordpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, kein Pol, Südpol",
+        "Südpol, kein Pol, kein Pol",
+      ],
+    "schritte": ["Südpol rl", "heiss", "Nordpol lr"],
+  }
+- {
+    "id": "s46",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, Südpol, Südpol",
+        "Nordpol, Nordpol, kein Pol",
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, Südpol, kein Pol",
+      ],
+    "schritte": ["Nordpol lr", "Südpol rl", "heiss"],
+  }
+- {
+    "id": "s47",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Südpol, kein Pol",
+    "falsch": "Südpol, Nordpol, kein Pol",
+    "falsch2": "Nordpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, Südpol, Südpol", "Südpol, Nordpol, kein Pol", "Nordpol, Südpol, kein Pol", "Südpol, Nordpol, Südpol"],
+    "schritte": ["Südpol rl", "Nordpol rl", "schuetteln"],
+  }
+- {
+    "id": "s48",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      ["Südpol, Nordpol, Nordpol", "Nordpol, Südpol, Südpol", "Nordpol, Südpol, kein Pol", "Südpol, Nordpol, kein Pol"],
+    "schritte": ["Südpol lr", "Südpol rl", "schuetteln"],
+  }
+- {
+    "id": "s49",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      ["Südpol, kein Pol, Nordpol", "Südpol, Südpol, Nordpol", "Südpol, Südpol, Südpol", "Nordpol, kein Pol, Südpol"],
+    "schritte": ["Südpol lr", "heiss", "Nordpol lr"],
+  }
+- {
+    "id": "s50",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, kein Pol, Nordpol", "Südpol, kein Pol, Südpol", "Nordpol, Südpol, Südpol", "Südpol, Südpol, Südpol"],
+    "schritte": ["Nordpol rl", "schuetteln", "Südpol lr"],
+  }
+- {
+    "id": "s51",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      ["Nordpol, Nordpol, Südpol", "Nordpol, Südpol, Südpol", "Nordpol, kein Pol, Südpol", "Südpol, kein Pol, Nordpol"],
+    "schritte": ["Südpol rl", "schuetteln", "Südpol lr"],
+  }
+- {
+    "id": "s52",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, kein Pol, Südpol",
+        "Nordpol, Südpol, Nordpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, kein Pol, Nordpol",
+      ],
+    "schritte": ["Nordpol lr", "heiss", "Südpol rl"],
+  }
+- {
+    "id": "s53",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Nordpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, kein Pol, Südpol",
+        "Südpol, Nordpol, Südpol",
+      ],
+    "schritte": ["Nordpol lr", "schuetteln", "Nordpol lr"],
+  }
+- {
+    "id": "s54",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, Nordpol, Südpol", "Südpol, Südpol, kein Pol", "Nordpol, Nordpol, kein Pol", "Südpol, Südpol, Südpol"],
+    "schritte": ["Südpol lr", "Südpol lr", "schuetteln"],
+  }
+- {
+    "id": "s55",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, kein Pol, Südpol",
+        "Südpol, kein Pol, kein Pol",
+        "Nordpol, kein Pol, Nordpol",
+        "Nordpol, Nordpol, Nordpol",
+      ],
+    "schritte": ["Südpol rl", "schuetteln", "Nordpol lr"],
+  }
+- {
+    "id": "s56",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Südpol, Nordpol, kein Pol",
+    "falsch": "Nordpol, Südpol, kein Pol",
+    "falsch2": "Südpol, Nordpol, Nordpol",
+    "optionen":
+      ["Südpol, Nordpol, Nordpol", "Nordpol, Südpol, kein Pol", "Südpol, Südpol, Südpol", "Südpol, Nordpol, kein Pol"],
+    "schritte": ["Südpol lr", "Nordpol lr", "heiss"],
+  }
+- {
+    "id": "s57",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "antwort": "Südpol, kein Pol, Nordpol",
+    "falsch": "Nordpol, kein Pol, Südpol",
+    "falsch2": "Südpol, Südpol, Nordpol",
+    "optionen":
+      ["Südpol, kein Pol, Nordpol", "Südpol, Südpol, Nordpol", "Südpol, Nordpol, Südpol", "Nordpol, kein Pol, Südpol"],
+    "schritte": ["Nordpol rl", "schuetteln", "Nordpol lr"],
+  }
+- {
+    "id": "s58",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach schlägst du ihn mehrmals kräftig auf den Tisch. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Südpol, kein Pol, Südpol",
+    "falsch": "Nordpol, kein Pol, Nordpol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      [
+        "Nordpol, kein Pol, Nordpol",
+        "Südpol, kein Pol, Südpol",
+        "Nordpol, kein Pol, kein Pol",
+        "Südpol, Südpol, Südpol",
+      ],
+    "schritte": ["Nordpol rl", "schuetteln", "Nordpol rl"],
+  }
+- {
+    "id": "s59",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, Nordpol, Südpol",
+        "Nordpol, Nordpol, kein Pol",
+        "Südpol, Südpol, kein Pol",
+      ],
+    "schritte": ["Südpol rl", "Nordpol lr", "schuetteln"],
+  }
+- {
+    "id": "s60",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Nordpol",
+    "falsch": "Südpol, kein Pol, Südpol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Südpol, Nordpol, Nordpol",
+        "Nordpol, Nordpol, Nordpol",
+        "Südpol, kein Pol, Südpol",
+        "Nordpol, kein Pol, Nordpol",
+      ],
+    "schritte": ["Südpol rl", "heiss", "Südpol rl"],
+  }
+- {
+    "id": "s61",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      [
+        "Nordpol, Nordpol, kein Pol",
+        "Nordpol, Nordpol, Nordpol",
+        "Nordpol, kein Pol, Südpol",
+        "Südpol, Südpol, kein Pol",
+      ],
+    "schritte": ["Südpol rl", "Südpol rl", "heiss"],
+  }
+- {
+    "id": "s62",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Südpol, Südpol, kein Pol",
+    "falsch": "Nordpol, Nordpol, kein Pol",
+    "falsch2": "Südpol, Südpol, Südpol",
+    "optionen":
+      ["Nordpol, Nordpol, kein Pol", "Südpol, Südpol, kein Pol", "Nordpol, Nordpol, Südpol", "Südpol, Südpol, Südpol"],
+    "schritte": ["Südpol lr", "Nordpol rl", "schuetteln"],
+  }
+- {
+    "id": "s63",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt schlägst du ihn mehrmals kräftig auf den Tisch.",
+    "antwort": "Nordpol, Nordpol, kein Pol",
+    "falsch": "Südpol, Südpol, kein Pol",
+    "falsch2": "Nordpol, Nordpol, Nordpol",
+    "optionen":
+      ["Nordpol, Nordpol, Nordpol", "Südpol, Südpol, Südpol", "Nordpol, Nordpol, kein Pol", "Südpol, Südpol, kein Pol"],
+    "schritte": ["Südpol rl", "Südpol rl", "schuetteln"],
+  }
+- {
+    "id": "s64",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "antwort": "Nordpol, kein Pol, Südpol",
+    "falsch": "Südpol, kein Pol, Nordpol",
+    "falsch2": "Nordpol, Nordpol, Südpol",
+    "optionen":
+      [
+        "Südpol, kein Pol, Nordpol",
+        "Südpol, Südpol, kein Pol",
+        "Nordpol, Nordpol, Südpol",
+        "Nordpol, kein Pol, Südpol",
+      ],
+    "schritte": ["Südpol rl", "heiss", "Nordpol rl"],
   }

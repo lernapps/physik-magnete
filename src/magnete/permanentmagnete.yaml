@@ -9,10 +9,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dieser Seite kannst du Eigenschaften von Magneten beschreiben: ihre Pole, wann sie sich anziehen oder abstoßen und welche Stoffe ein Magnet anzieht. Einen Magneten kennst du vom Kühlschrank. Ein **Permanentmagnet** bleibt dauerhaft magnetisch.
+          Nach dieser Seite kannst du Eigenschaften von Magneten beschreiben: ihre Pole, wann sie sich anziehen oder abstoßen und welche Stoffe ein Magnet anzieht. Einen Magneten kennst du vom Kühlschrank. Er ist ein **Permanentmagnet**: Er bleibt dauerhaft magnetisch, auch ohne Strom.
       - type: text
         text: |
-          Das Bild zeigt einen Stabmagneten. Seine zwei Enden heißen **Pole**: der Nordpol (N, ausgefüllt) und der Südpol (S, nur umrandet). Der Kreis mit der großen Nadel ist ein Kompass, den du mit Maus, Finger oder Pfeiltasten führst. Die Nadel ist selbst ein kleiner Magnet, ihre ausgefüllte Spitze ihr Nordpol. Führe sie dicht an den Nordpol des Magneten und dann dicht an den Südpol. Wohin dreht sich die Spitze jedes Mal?
+          Stell dir vor: Auf dem Tisch liegt ein Stabmagnet. Du hast einen kleinen Wanderkompass in der Hand und gehst damit langsam um den Magneten herum. Die Nadel im Kompass ist selbst ein kleiner Magnet und dreht sich, je nachdem, wo du stehst.
+      - type: text
+        text: |
+          Im Bild siehst du den Stabmagneten von oben. Seine zwei Enden heißen **Pole**: der Nordpol (N, ausgefüllt) und der Südpol (S, nur umrandet). Auch die Kompassnadel hat zwei Pole: Ihre ausgefüllte Spitze ist ihr Nordpol. Den Kompass ziehst du mit Maus oder Finger, oder du schiebst ihn mit den Pfeiltasten. Der Knopf „Magnet umdrehen“ dreht den Magneten auf dem Tisch um, sodass Nordpol und Südpol die Seiten tauschen. Führe den Kompass dicht an den Nordpol und dann dicht an den Südpol. Wohin dreht sich die Spitze? Was ändert sich, wenn du den Magneten umdrehst und den Kompass stehen lässt?
       - type: vue-component
         id: pole-ausprobieren
         component: Feldbild
@@ -31,13 +34,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Zwei Magnete wirken aufeinander, auch ohne sich zu berühren. **Ungleiche Pole ziehen sich an** (Nordpol und Südpol). **Gleiche Pole stoßen sich ab** (Nordpol und Nordpol, Südpol und Südpol). Darum dreht sich die Spitze der Nadel zum Südpol des Magneten hin.
+          Zwei Magnete wirken aufeinander, auch ohne sich zu berühren. **Ungleiche Pole ziehen sich an** (Nordpol und Südpol). **Gleiche Pole stoßen sich ab** (Nordpol und Nordpol, Südpol und Südpol). Die Spitze der Nadel ist ein Nordpol. Darum zeigt sie zum Südpol des Magneten hin und vom Nordpol des Magneten weg: Rechts neben dem Nordpol zeigt sie nach rechts, weg vom Magneten, und links neben dem Südpol ebenfalls nach rechts, zum Magneten hin. Drehst du den Magneten um, tauschen seine Pole die Seiten, und die Nadel dreht sich mit.
       - type: text
         text: |
-          Ein Magnet zieht nicht alles an. **Magnetisierbar** sind Eisen, Nickel und Kobalt und Stoffe, die daraus bestehen, zum Beispiel Stahl. Eisen wird von beiden Polen angezogen. Kupfer, Aluminium, Holz, Glas und Kunststoff zieht ein Magnet nicht an. Auch Münzen unterscheiden sich: Eine 1-Cent-Münze hat einen Kern aus Stahl unter der Kupferschicht, und ein Magnet zieht sie an. Eine 50-Cent-Münze besteht aus einer Kupferlegierung ohne Eisen, und ein Magnet zieht sie nicht an.
+          Ein Magnet zieht nicht alles an. **Magnetisierbar** heißt: Ein Magnet zieht den Stoff an, und der Stoff kann selbst zum Magneten werden. Magnetisierbar sind die Metalle Eisen, Nickel und Kobalt und Stoffe, die daraus bestehen, zum Beispiel die meisten Stahlsorten. Manche Edelstähle, etwa bei Besteck, zieht ein Magnet aber kaum an. Eisen wird von beiden Polen angezogen. Kupfer, Aluminium, Holz, Glas und Kunststoff zieht ein Magnet nicht an.
       - type: text
         text: |
-          Jeder Magnet hat zwei Pole. Man kann sie nicht trennen: Zerbricht man einen Magneten, hat jedes Stück wieder einen Nordpol und einen Südpol.
+          Jeder Magnet hat zwei verschiedene Pole: An einem Ende liegt ein Nordpol, am anderen ein Südpol. Liegen mehrere Magnete in einer Reihe, kannst du darum Schritt für Schritt weiterschließen: Ist das rechte Ende von A ein Nordpol und ziehen sich A und B an, ist das linke Ende von B ein Südpol und sein rechtes Ende ein Nordpol. Man kann die Pole nicht trennen: Zerbricht man einen Magneten, hat jedes Stück wieder einen Nordpol und einen Südpol. Die Stücke sind dabei so ausgerichtet wie der ganze Magnet: Bei jedem Stück liegt der Nordpol auf derselben Seite wie vorher beim ganzen Magneten.
       - type: note
         title: Merke
         blocks:
@@ -53,74 +56,73 @@ blocks:
         given:
           e: { pick: 1, from: { data: ketten } }
         task:
-          text: "Drei Stabmagnete A, B und C liegen in einer Reihe. Das rechte Ende von A ist ein {{e.a}}. Es und das linke Ende von B {{e.l1}}. Das rechte Ende von B und das linke Ende von C {{e.l2}}. Welche Pole haben die rechte Seite von B und die linke Seite von C?"
+          text: "{{e.text}} Jeder Magnet hat an einem Ende einen Nordpol und am anderen einen Südpol. Welche Pole haben {{e.e1}} und {{e.e2}}? Nenne sie in dieser Reihenfolge."
         answer:
           value: "e.antwort"
           compare:
             choice:
-              - "B rechts: Nordpol, C links: Nordpol"
-              - "B rechts: Nordpol, C links: Südpol"
-              - "B rechts: Südpol, C links: Nordpol"
-              - "B rechts: Südpol, C links: Südpol"
+              - "Nordpol und Nordpol"
+              - "Nordpol und Südpol"
+              - "Südpol und Nordpol"
+              - "Südpol und Südpol"
         mistakes:
           - value: "e.falsch"
-            message: "Du hast gerechnet, als zögen sich gleiche Pole an. Es ist umgekehrt: Ungleiche Pole ziehen sich an, gleiche stoßen sich ab."
-        hint: "Jeder Magnet hat zwei verschiedene Pole. Gehe von A aus Schritt für Schritt nach rechts: Erst das linke Ende von B, dann sein rechtes Ende."
+            message: "Deine Antwort passt zu der Regel „gleiche Pole ziehen sich an“. Es ist umgekehrt: Ungleiche Pole ziehen sich an, gleiche stoßen sich ab. Geh die Kette noch einmal Schritt für Schritt durch."
+          - value: "e.falsch2"
+            message: "Prüfe die Schritte innerhalb eines Magneten: Jeder Magnet hat zwei verschiedene Pole. Am anderen Ende desselben Magneten liegt also immer der andere Pol."
+        hint: "Jeder Magnet hat zwei verschiedene Pole. Geh vom bekannten Ende aus: erst zum anderen Ende desselben Magneten, dann über die Aussage zum Nachbarn."
         steps:
-          - "A rechts ist ein {{e.a}}. Ungleiche Pole ziehen sich an, gleiche stoßen sich ab. So folgt der Pol am linken Ende von B."
-          - "Das rechte Ende von B ist der andere Pol von B. Mit der zweiten Aussage folgt daraus der Pol am linken Ende von C."
-          - "Das Ergebnis: {{e.antwort}}."
+          - "Am anderen Ende desselben Magneten liegt immer der andere Pol."
+          - "Ziehen sich zwei Enden an, sind es ungleiche Pole. Stoßen sie sich ab, sind es gleiche Pole."
+          - "So gehst du vom bekannten Ende Magnet für Magnet weiter, bis zu den gefragten Enden: {{e.antwort}}."
       - type: single-choice
         id: beide-pole-angezogen
-        text: Du hältst nacheinander den Nordpol und den Südpol eines Magneten an einen grauen Stab. Beide Pole ziehen ihn an. Was weißt du über den Stab?
+        text: "Du prüfst drei graue Stäbe X, Y und Z mit dem Nordpol und dann mit dem Südpol eines Magneten. X wird von beiden Polen angezogen. Y wird vom Nordpol angezogen und vom Südpol abgestoßen. Z wird von keinem Pol angezogen. Welcher Stab ist sicher selbst ein Magnet?"
         options:
-          - text: Der Stab ist aus Eisen oder Nickel, aber kein Magnet.
+          - text: Nur Stab Y ist sicher ein Magnet.
             correct: true
-            info: Ein Magnet würde einen der beiden Pole abstoßen. Eisen wird von beiden Polen angezogen.
-          - text: Der Stab ist aus Eisen oder Nickel und ein Magnet.
+            info: Abstoßen geht nur zwischen zwei Magneten. Y stößt einen Pol ab, also ist Y ein Magnet.
+          - text: Stab X und Stab Y sind sicher Magnete.
             correct: false
-            info: Auch Eisen ohne Magnetismus wird von beiden Polen angezogen. Ein Magnet würde einen der Pole abstoßen.
-          - text: Der Stab ist aus Kupfer oder Aluminium und ein Magnet.
+            info: X wird von beiden Polen angezogen. So verhält sich Eisen ohne Magnetismus. Anziehen allein beweist keinen Magneten.
+          - text: Nur Stab X ist sicher ein Magnet.
             correct: false
-            info: Kupfer und Aluminium sind nicht magnetisierbar. Sie werden von keinem Pol angezogen.
-          - text: Der Stab ist aus Kupfer oder Aluminium, aber kein Magnet.
+            info: X wird von beiden Polen angezogen. Das tut auch Eisen, das kein Magnet ist.
+          - text: Nur Stab Z ist sicher ein Magnet.
             correct: false
-            info: Kupfer und Aluminium zieht ein Magnet nicht an. Der Stab wurde aber von beiden Polen angezogen.
-        explanation: Anziehen beweist keinen Magneten. Abstoßen beweist ihn.
-      - type: multiple-choice
+            info: Z wird von keinem Pol angezogen. Z ist also aus einem Stoff, den ein Magnet gar nicht anzieht, etwa Kupfer oder Holz.
+        explanation: Anziehen beweist keinen Magneten, denn auch Eisen wird angezogen. Erst das Abstoßen beweist ihn.
+      - type: single-choice
         id: gegenstaende-sortieren
-        text: Welche dieser Gegenstände zieht ein Magnet an?
+        text: Du hast zwei silbern glänzende Löffel. Löffel A bleibt an einem Magneten hängen, Löffel B nicht. Was kannst du sicher sagen?
         options:
-          - text: Eine 1-Cent-Münze
+          - text: A enthält Eisen, Nickel oder Kobalt, B nicht.
             correct: true
-            info: Die 1-Cent-Münze hat einen Kern aus Stahl unter der Kupferschicht. Stahl besteht überwiegend aus Eisen und wird angezogen.
-          - text: Eine Büroklammer aus Stahl
-            correct: true
-            info: Stahl besteht überwiegend aus Eisen und wird angezogen.
-          - text: Eine 50-Cent-Münze
+            info: Ein Magnet zieht nur Stoffe mit Eisen, Nickel oder Kobalt an. Ob A selbst ein Magnet ist, zeigt erst ein Versuch mit beiden Polen.
+          - text: A ist selbst ein Magnet, B nicht.
             correct: false
-            info: Sie besteht aus einer Kupferlegierung ohne Eisen. Ein Magnet zieht sie nicht an.
-          - text: Ein Schlüssel aus Messing
+            info: Anziehen beweist keinen Magneten. Auch Eisen ohne Magnetismus wird angezogen. Erst Abstoßen würde es zeigen.
+          - text: B ist selbst ein Magnet, A nicht.
             correct: false
-            info: Messing besteht aus Kupfer und Zink. Beide sind nicht magnetisierbar.
-          - text: Eine Folie aus Aluminium
+            info: B wird gar nicht angezogen. Ein Magnet aber wirkt auf einen anderen Magneten immer.
+          - text: A und B sind aus demselben Metall.
             correct: false
-            info: Aluminium ist ein Metall, aber nicht magnetisierbar.
-        explanation: Nicht jedes Metall ist magnetisierbar. Es kommt darauf an, ob Eisen, Nickel oder Kobalt im Stoff stecken.
+            info: Dann würden sich beide gleich verhalten. Wie Löffel aussehen, sagt nichts darüber, ob Eisen in ihnen steckt.
+        explanation: Wird ein Gegenstand angezogen, steckt Eisen, Nickel oder Kobalt in ihm. Ob er selbst ein Magnet ist, zeigt erst das Abstoßen.
       - type: single-choice
         id: magnet-zerbrechen
-        text: Du brichst einen Stabmagneten in der Mitte durch. Was hast du dann?
+        text: Du brichst einen Stabmagneten in der Mitte durch und legst die Stücke wieder so aneinander wie vorher. Danach drehst du das rechte Stück um und legst es wieder an. Was geschieht jeweils an der Bruchstelle?
         options:
-          - text: Zwei kleine Magnete mit je einem Nordpol und einem Südpol.
+          - text: Erst ziehen sie sich an, dann stoßen sie sich ab.
             correct: true
-            info: Pole lassen sich nicht trennen. Jedes Stück hat wieder zwei Pole.
-          - text: Ein Stück nur mit Nordpol und ein Stück nur mit Südpol.
+            info: Jedes Stück hat zwei Pole, ausgerichtet wie vorher. An der Bruchstelle treffen ungleiche Pole aufeinander. Nach dem Umdrehen sind es gleiche.
+          - text: Erst stoßen sie sich ab, dann ziehen sie sich an.
             correct: false
-            info: Einen Nordpol allein gibt es nicht. Jedes Stück hat wieder beide Pole.
-          - text: Zwei Stücke Eisen, die nicht mehr magnetisch sind.
+            info: Überlege, welche Pole an der Bruchstelle aneinanderliegen, wenn die Stücke so liegen wie vorher.
+          - text: Beide Male ziehen sie sich an.
             correct: false
-            info: Die Stücke bleiben magnetisch, denn jedes ist ein kleiner Magnet.
-          - text: Ein Stück mit zwei Nordpolen und eins mit zwei Südpolen.
+            info: Überlege, welcher Pol des umgedrehten Stücks jetzt an der Bruchstelle liegt.
+          - text: Beide Male geschieht gar nichts.
             correct: false
-            info: Jedes Stück hat einen Nordpol und einen Südpol, so wie der ganze Magnet.
-        explanation: Jeder Magnet hat zwei Pole, auch jedes Bruchstück.
+            info: Jedes Bruchstück ist wieder ein Magnet mit zwei Polen.
+        explanation: Jedes Stück eines Magneten hat wieder einen Nordpol und einen Südpol, ausgerichtet wie der ganze Magnet. An der Bruchstelle ziehen sie sich zuerst an; umgedreht stoßen sie sich ab.

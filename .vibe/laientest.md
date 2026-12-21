@@ -41,7 +41,7 @@ Bewusst belassen, mit Begründung:
 | `pol-unter-abdeckung`, `nadel-am-punkt`, `spitze-zum-nordpol` (mit der Regel von Seite 1 lösbar) | Der Laie hatte Seite 1 gelesen. Ohne sie liegt die Alltagsregel „die Spitze zeigt zum Nordpol“ falsch, und die Aufgaben sind genau dafür gebaut (der naive Löser liegt in 100 % der Aufgaben falsch). |
 | `true-false`-Aufgaben (50 % Rateanteil) | Jede Seite hat mindestens drei weitere Aufgaben ohne Rateanteil über 33 %; die Behauptungen sind Fehlvorstellungen der Stufe. |
 
-## Runde 2: Kapitel 2 bis 4 (Strom und Magnetismus, Spule und Motor, Induktion, Generator, Trafo, Netz)
+## Runde 1, zweiter Teil: Kapitel 2 bis 4 (Strom und Magnetismus, Spule und Motor, Induktion, Generator, Trafo, Netz)
 
 Funde und was daraus wurde:
 
@@ -120,3 +120,80 @@ Bewusst belassen, mit Begründung:
 | Elektronen und technische Stromrichtung (kein Satz zur Elektronenrichtung) | Schulstufe 9 bis 10 nach Lehrplan der Karte nutzt die technische Stromrichtung; der Satz zur Elektronenbewegung gehört zu `einfacher-stromkreis` und steht in lernapps/elektrizitaet. |
 | Die Klammerzahl ist linear in Windungen mal Strom mal Kern (Wirklichkeit: etwa das Quadrat des Feldes) | Ein Modell der Seite, das sie benennt; die Aufgabe bleibt vom Kernwert unabhängig. |
 | Zwei Nummern von `nadel-an-der-erde` zeigen denselben Punkt P (nur andere Optionen) | Die Nummern unterscheiden sich in den Optionen; die Zahl der verschiedenen Aufgaben liegt über 60. |
+
+# Runde 2 (Epic lernapps/apps#376)
+
+Prüfer: frische Sub-Agenten ohne Kontext. Sie bekamen nur Adresse, Klassenstufe und die Brief-Vorlage der Skill
+`lernapps-learner-check`, keine Lösungen und keine Absicht. Sie lösen zuerst die Übungen ohne die Seite, dann lesen sie.
+Rohberichte (nicht im Repo): `/tmp/laie-r2-a/bericht.md`, `/tmp/laie-r2-b/bericht.md` (alter Stand, alle Seiten),
+`/tmp/laie-r2-c/bericht.md` (Musterseite), `/tmp/fach-r2-c/bericht.md` (Fachprüfung Musterseite).
+
+## Naiver Löser je Generator
+
+Test `test/naiv-mehrfach.test.ts` (Aufgabenkomponenten) und `test/naiv.test.ts` (`generated`): je Generator mehrere
+naive Löser aus dem, was die Aufgabe zeigt; jeder liegt bei mindestens 70 % der Nummern 1 bis 67 falsch. Keine feste
+Antwort, kein fester Platz, nicht die größte Zahl über 30 %; jeder `generated`-Block hat mindestens 67 verschiedene Aufgaben.
+
+Funde auf dem alten Stand und was daraus wurde:
+
+| Übung | Fund | Jetzt |
+|---|---|---|
+| `staerkster-magnet` | „mit Kern zuerst, dann Windungen“ 96 % richtig | feinere Werte (6 bis 24 Windungen, 0,5 bis 2 A); keine Faustregel trifft, Lösung gleich oft auf jedem Platz |
+| `umdrehung-aus-kurve` | 6 Aufgaben, „immer 2 s“ 46 % | Dauer oder Drehzahl gefragt, Zeitachse 1, 2 oder 4 s, 35 Aufgaben, Lösung auf jedem Platz gleich oft |
+| `pol-aus-nadel` | 3 Antworten, „immer links“ 43 % | zwei Spulen A und B mit Schalter, vier Optionen aus acht Paaren |
+| `strom-aus-nadeln` | 4 Fälle, naiver Löser aus der Lösung abgeleitet | je Draht auch „ohne Strom“: acht Fälle; naiver Löser liest den Umlauf der Nadeln |
+| `kraft-auf-leiter`, `spulen-pole` | naiver Löser aus der Lösung abgeleitet | Löser aus der Zeichnung („Kraft wie das Feld“, „linke Hand“); Fälle nach der Nummer gleich verteilt |
+| `nadel-an-der-erde` | Punkt P auf der Beschriftung; „immer rechts oben“ 46 % nach der ersten Korrektur | Punkte aus festem Raster außerhalb der Beschriftungen, je Richtung reihum |
+| `groesster-ausschlag` | „am schnellsten“ 34 % | auch „meiste Windungen“, „stärkster Magnet“, „am schnellsten/langsamsten“ treffen nie |
+| `kette-aus-drei-magneten` | 8 Aufgaben | 3 oder 4 Magnete, gegebenes und gefragte Enden wechseln: 96 Datensätze, je Antwort 24 |
+| `pol-beim-streichen` | 8 Aufgaben, nur 2 Antworten | drei Schritte (zwei Striche, Erhitzen oder Schlagen), Pol am linken Ende nach jedem Schritt: 64 Folgen mal 4 Gegenstände |
+| `induktion-faktor` | 12 Aufgaben, mit Dreisatz lösbar | dazu Pol voran (Vorzeichen) und Stärke des Magneten; Dreisatz liegt bei über 70 % falsch |
+| `drehzahl-fuer-frequenz` | 9 Aufgaben | 78 Datensätze, auch umgekehrt gefragt (Buckel, Hz) |
+| `trafo-sekundaerspannung`, `trafo-art`, `trafo-strom-windungen` | mit Dreisatz lösbar; falscher Tipp bei weniger Windungen sekundär | eine gemischte Aufgabe: Wechselspannung, Gleichspannung (0 V), Strom, Leistung (je 22 Datensätze); die beiden anderen entfallen |
+| `trafo-messbereich` | 57 Datensätze, Lösung genau am Ende der Skala | 90 Datensätze, je Messbereich gleich viele, nie genau am Ende |
+| `verlust-prozent` | 12 Aufgaben | Spannung hinauf oder hinunter (8 Faktoren mal 10 Leistungen) |
+
+## Fremder Laientest auf dem alten Stand (alle Seiten)
+
+Ohne die Seite gelöst: fast alle Auswahlfragen (längste oder „vernünftigste“ Option), alle `true-false`, die Kette,
+Pol- und Nadelaufgaben mit „Gegensätze ziehen sich an“, `induktion-faktor` und die Trafo-Rechnungen mit Dreisatz.
+Daraus wurde: Auswahlfragen mit gleich langen, gleich gebauten Optionen und einem neuen Fall, den nur die Seite trägt
+(etwa die Nadel innen in der Spule, die Spule über einem ruhenden Magneten, Bruchstücke wieder aneinanderlegen); jede
+`true-false` wurde eine Auswahl mit vier Aussagen (IDs bleiben). Weitere Funde und was daraus wurde:
+
+- Rückmeldungen nannten das Gegenteil der gewählten Antwort („genau die Spulen, bei denen es umgekehrt ist“): Sie nennen
+  jetzt den Fehler und den Weg.
+- Feldlinien beim Hufeisen, bei der Erde und in der Spule widersprachen dem Text: neue Rechnung `feldlinienBild` (vom
+  Nordpol zum Südpol, Spule innen und außen geschlossen, Draht als Kreise ohne Erdfeld mit Hinweis unter dem Bild).
+- Erde ohne Äquator, Nadeln auf „geografischer Nordpol“: gestrichelter Äquator, keine Nadeln auf den Beschriftungen.
+- Generator zeigte im Stand 1,5 V: im Stand keine Spannung; dazu eine Kurve der letzten 2 Sekunden unter dem Messgerät,
+  denn die Übung nutzt die Kurve.
+- „0 A“ bei geschlossenem Kreis: Die Spule hat einen Schalter („Schalter zu/offen“), der Eisenkern eine Legende.
+- Kompass ließ sich aus dem Bild und auf den Magneten schieben: Er bleibt im Bild und neben dem Magneten.
+- Begriffe der Übungen fehlten auf der Seite (Kurve, Buckel, Drehzahl, kV, MW, Umspannwerk, Mittelspannungsnetz): Sie stehen
+  jetzt auf ihren Seiten.
+- Kein „Ausprobieren“ begann mit einer Geschichte: Jede Komponente hat beim ersten Einsatz eine (Wanderkompass,
+  Nagel magnetisieren, Lehrerin mit Pappe, Ørsted 1820, Schrottplatz-Kran, Ventilator, Schüttel-Taschenlampe,
+  Kurbel-Taschenlampe, Handy-Ladegerät).
+- Ungenutzt: „Eisenfeilspäne“ auf Erd-, Draht- und Spulenseite (jetzt nur Nadeln und Feldlinien), „Magnet umdrehen“ ohne
+  Text (jetzt erklärt), „Eisenring“ gegen „Eisenkern“ (jetzt überall Eisenkern).
+
+## Musterseite `magnete/permanentmagnete` nach der Überarbeitung
+
+Laientest (Klasse 6): Kette 5 von 5 und X/Y/Z mit Alltag gelöst; Münzen und Bruchstücke nicht. Der Kompass-Text sagte
+nur „zum Südpol hin“, das Bild zeigte am Nordpol „weg“. Daraus wurde: Der Text sagt jetzt beides und was beim Umdrehen
+geschieht; die Seite erklärt die Kette mit einem Beispiel und „magnetisierbar“; Rückmeldungen, die auf die Lösung zeigten,
+fragen jetzt nach dem Weg.
+
+Fachprüfung (Klasse 6): keine falschen Fakten; „Stahl wird angezogen“ ist zu allgemein (Edelstahl, Besteck): jetzt „die
+meisten Stahlsorten“. `gegenstaende-sortieren` war reine Wiedergabe: jetzt zwei Löffel deuten (angezogen heißt nicht
+Magnet). `magnet-zerbrechen` stand fast wörtlich im Text: jetzt Bruchstücke wieder aneinanderlegen und eines umdrehen.
+Die Kette hat eine zweite Fehlermeldung (anderes Ende desselben Magneten vergessen). 27 Datensätze von Hand und alle 96
+per Skript nachgerechnet: alle richtig.
+
+Bewusst belassen, mit Begründung:
+
+| Übung | Grund |
+|---|---|
+| `kette-aus-drei-magneten` (mit „Gegensätze ziehen sich an“ lösbar) | Die Regel ist der Baustein selbst; die Kette über drei bis vier Magnete mit gegebenem Ende in der Mitte prüft, ob man sie Schritt für Schritt anwenden kann. Der naive Löser „gleiche Pole ziehen sich an“ liegt bei über 70 % falsch. |
+| `beide-pole-angezogen` (mit Spielerfahrung lösbar) | Die Aufgabe deutet drei Versuchsergebnisse; „X und Y“ ist die Fehlvorstellung „angezogen heißt Magnet“, die die Seite im Merke-Kasten widerlegt. |

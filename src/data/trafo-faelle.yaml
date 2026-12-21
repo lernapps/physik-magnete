@@ -1,0 +1,795 @@
+# Gemischte Trafo-Aufgaben (erzeugt mit einem Skript, je Typ gleich viele): wechsel, gleich (Gleichspannung,
+# eingeschaltet: 0 V), strom (umgekehrtes Verhältnis), leistung (ohne Verluste gleich). falsch: der häufigste Fehler;
+# dreisatz: das Ergebnis von „Wert mal n₂ durch n₁“ (für den naiven Löser).
+- {
+    "id": "t1",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 400 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 920,
+    "dreisatz": 920,
+  }
+- {
+    "id": "t2",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 8,
+    "falsch": 0.5,
+    "dreisatz": 0.5,
+  }
+- {
+    "id": "t3",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 12,
+    "falsch": 48,
+    "dreisatz": 12,
+  }
+- {
+    "id": "t4",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 100 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 12,
+    "dreisatz": 12,
+  }
+- {
+    "id": "t5",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 115,
+    "falsch": 230,
+    "dreisatz": 230,
+  }
+- {
+    "id": "t6",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 400 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 0.5,
+    "falsch": 8,
+    "dreisatz": 8,
+  }
+- {
+    "id": "t7",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 0.5,
+    "falsch": 2,
+    "dreisatz": 2,
+  }
+- {
+    "id": "t8",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 24,
+    "falsch": 6,
+    "dreisatz": 24,
+  }
+- {
+    "id": "t9",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 50 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 12,
+    "falsch": 48,
+    "dreisatz": 12,
+  }
+- {
+    "id": "t10",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 18,
+    "falsch": 4.5,
+    "dreisatz": 4.5,
+  }
+- {
+    "id": "t11",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 1200 Windungen primär und 300 Windungen sekundär. Primär liegen 24 V an, und es fließen 1 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 6,
+    "dreisatz": 6,
+  }
+- {
+    "id": "t12",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 4,
+    "falsch": 0.25,
+    "dreisatz": 0.25,
+  }
+- {
+    "id": "t13",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 400 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 0.75,
+    "falsch": 12,
+    "dreisatz": 12,
+  }
+- {
+    "id": "t14",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 500 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 0.6,
+    "falsch": 15,
+    "dreisatz": 15,
+  }
+- {
+    "id": "t15",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 72,
+    "falsch": 8,
+    "dreisatz": 72,
+  }
+- {
+    "id": "t16",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 600 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 72,
+    "dreisatz": 72,
+  }
+- {
+    "id": "t17",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 100 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 4,
+    "falsch": 1,
+    "dreisatz": 1,
+  }
+- {
+    "id": "t18",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an einer 12-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 36,
+    "dreisatz": 36,
+  }
+- {
+    "id": "t19",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 500 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 120,
+    "dreisatz": 120,
+  }
+- {
+    "id": "t20",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 50 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 57.5,
+    "falsch": 920,
+    "dreisatz": 57.5,
+  }
+- {
+    "id": "t21",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 36,
+    "falsch": 4,
+    "dreisatz": 36,
+  }
+- {
+    "id": "t22",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 300 Windungen primär und 100 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 6,
+    "falsch": 0.67,
+    "dreisatz": 0.67,
+  }
+- {
+    "id": "t23",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 57.5,
+    "falsch": 920,
+    "dreisatz": 57.5,
+  }
+- {
+    "id": "t24",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 50 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 8,
+    "falsch": 0.5,
+    "dreisatz": 0.5,
+  }
+- {
+    "id": "t25",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 50 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 3,
+    "falsch": 48,
+    "dreisatz": 3,
+  }
+- {
+    "id": "t26",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 300 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 115,
+    "falsch": 345,
+    "dreisatz": 345,
+  }
+- {
+    "id": "t27",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an einer 12-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 36,
+    "dreisatz": 36,
+  }
+- {
+    "id": "t28",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 400 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 96,
+    "dreisatz": 96,
+  }
+- {
+    "id": "t29",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 50 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 2,
+    "falsch": 0.12,
+    "dreisatz": 0.12,
+  }
+- {
+    "id": "t30",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an 6 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 1.5,
+    "falsch": 24,
+    "dreisatz": 1.5,
+  }
+- {
+    "id": "t31",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 50 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 115,
+    "falsch": 57.5,
+    "dreisatz": 57.5,
+  }
+- {
+    "id": "t32",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 300 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 18,
+    "falsch": 54,
+    "dreisatz": 54,
+  }
+- {
+    "id": "t33",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 500 Windungen primär und 100 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 2.5,
+    "falsch": 0.1,
+    "dreisatz": 0.1,
+  }
+- {
+    "id": "t34",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 1200 Windungen primär und 300 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 8,
+    "falsch": 0.5,
+    "dreisatz": 0.5,
+  }
+- {
+    "id": "t35",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 2,
+    "falsch": 0.12,
+    "dreisatz": 0.12,
+  }
+- {
+    "id": "t36",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 400 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 48,
+    "falsch": 3,
+    "dreisatz": 48,
+  }
+- {
+    "id": "t37",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 600 Windungen primär und 200 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 3,
+    "falsch": 0.33,
+    "dreisatz": 0.33,
+  }
+- {
+    "id": "t38",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 400 Windungen primär und 1200 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 18,
+    "falsch": 54,
+    "dreisatz": 54,
+  }
+- {
+    "id": "t39",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 400 Windungen primär und 100 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 6,
+    "dreisatz": 6,
+  }
+- {
+    "id": "t40",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 400 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 24,
+    "dreisatz": 24,
+  }
+- {
+    "id": "t41",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 36,
+    "falsch": 4,
+    "dreisatz": 36,
+  }
+- {
+    "id": "t42",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 600 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 115,
+    "falsch": 345,
+    "dreisatz": 345,
+  }
+- {
+    "id": "t43",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 48,
+    "falsch": 12,
+    "dreisatz": 48,
+  }
+- {
+    "id": "t44",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 500 Windungen primär und 100 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 10,
+    "falsch": 0.4,
+    "dreisatz": 0.4,
+  }
+- {
+    "id": "t45",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 690,
+    "falsch": 76.67,
+    "dreisatz": 690,
+  }
+- {
+    "id": "t46",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 600 Windungen primär und 200 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 1.5,
+    "falsch": 0.17,
+    "dreisatz": 0.17,
+  }
+- {
+    "id": "t47",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an einer 12-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 3,
+    "dreisatz": 3,
+  }
+- {
+    "id": "t48",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 12,
+    "falsch": 0.75,
+    "dreisatz": 0.75,
+  }
+- {
+    "id": "t49",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 300 Windungen primär und 100 Windungen sekundär. Primär liegen 24 V an, und es fließen 1 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 8,
+    "dreisatz": 8,
+  }
+- {
+    "id": "t50",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 50 Windungen sekundär. Primär liegen 230 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 460,
+    "falsch": 230,
+    "dreisatz": 230,
+  }
+- {
+    "id": "t51",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär liegen 24 V an, und es fließen 1 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 48,
+    "dreisatz": 48,
+  }
+- {
+    "id": "t52",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 1200 Windungen primär und 300 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 4,
+    "falsch": 0.25,
+    "dreisatz": 0.25,
+  }
+- {
+    "id": "t53",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 3,
+    "dreisatz": 3,
+  }
+- {
+    "id": "t54",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 50 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 6,
+    "falsch": 24,
+    "dreisatz": 6,
+  }
+- {
+    "id": "t55",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 100 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 1,
+    "falsch": 0.25,
+    "dreisatz": 0.25,
+  }
+- {
+    "id": "t56",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 1.5,
+    "dreisatz": 1.5,
+  }
+- {
+    "id": "t57",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 50 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 6,
+    "falsch": 96,
+    "dreisatz": 6,
+  }
+- {
+    "id": "t58",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 57.5,
+    "dreisatz": 57.5,
+  }
+- {
+    "id": "t59",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 72,
+    "falsch": 8,
+    "dreisatz": 72,
+  }
+- {
+    "id": "t60",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 300 Windungen primär und 100 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 2,
+    "dreisatz": 2,
+  }
+- {
+    "id": "t61",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 12,
+    "dreisatz": 12,
+  }
+- {
+    "id": "t62",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 300 Windungen primär und 100 Windungen sekundär. Er liegt an einer 12-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 4,
+    "dreisatz": 4,
+  }
+- {
+    "id": "t63",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 600 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 1,
+    "falsch": 9,
+    "dreisatz": 9,
+  }
+- {
+    "id": "t64",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 500 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 115,
+    "falsch": 575,
+    "dreisatz": 575,
+  }
+- {
+    "id": "t65",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 600 Windungen primär und 200 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 8,
+    "dreisatz": 8,
+  }
+- {
+    "id": "t66",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 460,
+    "dreisatz": 460,
+  }
+- {
+    "id": "t67",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 500 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 120,
+    "dreisatz": 120,
+  }
+- {
+    "id": "t68",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 48,
+    "dreisatz": 48,
+  }
+- {
+    "id": "t69",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 690,
+    "dreisatz": 690,
+  }
+- {
+    "id": "t70",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 1200 Windungen primär und 300 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 18,
+    "falsch": 4.5,
+    "dreisatz": 4.5,
+  }
+- {
+    "id": "t71",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 50 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 115,
+    "falsch": 460,
+    "dreisatz": 115,
+  }
+- {
+    "id": "t72",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 6,
+    "falsch": 24,
+    "dreisatz": 6,
+  }
+- {
+    "id": "t73",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 600 Windungen sekundär. Primär liegen 230 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 460,
+    "falsch": 1380,
+    "dreisatz": 1380,
+  }
+- {
+    "id": "t74",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 115,
+    "dreisatz": 115,
+  }
+- {
+    "id": "t75",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 1.5,
+    "falsch": 6,
+    "dreisatz": 6,
+  }
+- {
+    "id": "t76",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 600 Windungen primär und 200 Windungen sekundär. Primär liegen 24 V an, und es fließen 1 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 24,
+    "falsch": 8,
+    "dreisatz": 8,
+  }
+- {
+    "id": "t77",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 50 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 3,
+    "dreisatz": 3,
+  }
+- {
+    "id": "t78",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 200 Windungen primär und 50 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 6,
+    "dreisatz": 6,
+  }
+- {
+    "id": "t79",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 100 Windungen primär und 500 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 120,
+    "falsch": 4.8,
+    "dreisatz": 120,
+  }
+- {
+    "id": "t80",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 600 Windungen primär und 200 Windungen sekundär. Er liegt an 6 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 2,
+    "falsch": 18,
+    "dreisatz": 2,
+  }
+- {
+    "id": "t81",
+    "typ": "strom",
+    "text": "Ein Trafo ohne Verluste hat 300 Windungen primär und 100 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär?",
+    "einheit": "A",
+    "antwort": 3,
+    "falsch": 0.33,
+    "dreisatz": 0.33,
+  }
+- {
+    "id": "t82",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 400 Windungen primär und 1200 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 690,
+    "dreisatz": 690,
+  }
+- {
+    "id": "t83",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 300 Windungen primär und 100 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 8,
+    "dreisatz": 8,
+  }
+- {
+    "id": "t84",
+    "typ": "gleich",
+    "text": "Ein Trafo hat 100 Windungen primär und 50 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 0,
+    "falsch": 115,
+    "dreisatz": 115,
+  }
+- {
+    "id": "t85",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär liegen 230 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 460,
+    "falsch": 115,
+    "dreisatz": 115,
+  }
+- {
+    "id": "t86",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 3,
+    "falsch": 48,
+    "dreisatz": 3,
+  }
+- {
+    "id": "t87",
+    "typ": "wechsel",
+    "text": "Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an 6 V Wechselspannung. Welche Spannung liegt an der Sekundärspule?",
+    "einheit": "V",
+    "antwort": 18,
+    "falsch": 2,
+    "dreisatz": 18,
+  }
+- {
+    "id": "t88",
+    "typ": "leistung",
+    "text": "Ein Trafo ohne Verluste hat 200 Windungen primär und 100 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab?",
+    "einheit": "W",
+    "antwort": 18,
+    "falsch": 9,
+    "dreisatz": 9,
+  }

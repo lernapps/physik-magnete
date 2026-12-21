@@ -22,10 +22,10 @@ blocks:
     blocks:
       - type: text
         text: |
-          Im Kraftwerk treibt eine Turbine einen Generator an. Er liefert Wechselspannung von etwa 20 kV. Ein Trafo hebt sie für die lange Strecke auf 380 kV. Nahe der Stadt senken Trafos sie in Stufen: auf 110 kV, auf 10 kV und im Ortsnetz auf 230 V für die Steckdose.
+          Im Kraftwerk treibt eine Turbine einen Generator an. Er liefert Wechselspannung von etwa 20 kV. Ein Trafo hebt sie für die lange Strecke auf 380 kV. Nahe der Stadt senken Trafos sie in Stufen: auf 110 kV, auf 10 kV und im Ortsnetz auf 230 V für die Steckdose. Dabei ist 1 kV (Kilovolt) gleich 1000 V. Die Netze heißen nach ihrer Spannung: Die Fernleitung mit 380 kV ist das Höchstspannungsnetz, das Regionalnetz mit 110 kV das Hochspannungsnetz, das Netz in der Stadt mit 10 kV das Mittelspannungsnetz und das Ortsnetz mit 230 V das Niederspannungsnetz. Die großen Trafos dazwischen stehen in **Umspannwerken**.
       - type: text
         text: |
-          Der Grund steht in der Leistung $P = U \cdot I$. Das Kraftwerk gibt eine bestimmte Leistung ab. Bei **hoher Spannung** genügt dafür ein **kleiner Strom**: $I = P : U$. Ein Draht erwärmt sich, wenn Strom durch ihn fließt, und dabei geht Leistung als Wärme verloren. Dieser Verlust wächst mit dem **Quadrat** des Stroms. Halber Strom heißt: nur ein Viertel Verlust.
+          Der Grund steht in der Leistung $P = U \cdot I$. Das Kraftwerk gibt eine bestimmte Leistung ab, oft viele Megawatt (1 MW ist eine Million Watt). Bei **hoher Spannung** genügt dafür ein **kleiner Strom**: $I = P : U$. Ein Draht erwärmt sich, wenn Strom durch ihn fließt, und dabei geht Leistung als Wärme verloren. Dieser Verlust wächst mit dem **Quadrat** des Stroms. Halber Strom heißt: nur ein Viertel Verlust. Doppelter Strom heißt: vierfacher Verlust.
       - type: text
         text: |
           Darum überträgt man Strom mit hoher Spannung und kleinem Strom. Nur Wechselspannung lässt sich mit Trafos so einfach hinauf- und hinuntertransformieren. Im Haus genügen 230 V. Auch sie können lebensgefährlich sein.
@@ -42,22 +42,20 @@ blocks:
       - type: generated
         id: verlust-prozent
         given:
-          k: { oneOf: [4, 5, 10] }
-          p: { oneOf: [2, 4, 6, 10] }
+          e: { pick: 1, from: { data: spannung-faktor } }
+          p: { oneOf: [2, 4, 5, 6, 8, 10, 12, 20, 40, 50] }
         task:
-          text: "Eine Leitung überträgt eine feste Leistung von {{p}} MW. Man erhöht die Spannung auf das {{k}}-Fache. Auf wie viel Prozent des bisherigen Verlustes in der Leitung sinkt er?"
+          text: "Eine Leitung überträgt eine feste Leistung von {{p}} MW. Man {{e.text}}. Auf wie viel Prozent des bisherigen Verlustes in der Leitung ändert sich der Verlust?"
         answer:
-          value: "100 / (k * k)"
+          value: "100 / (e.f * e.f)"
           compare: { number: { format: decimal, decimals: 2, tolerance: 0.01, unit: "%" } }
         mistakes:
-          - value: "100 / k"
-            message: Du hast den Strom gemeint, nicht den Verlust. Der Strom sinkt auf den k-ten Teil, der Verlust wächst aber mit dem Quadrat des Stroms.
-          - value: "100 / (k + k)"
-            message: Das Quadrat von k ist k mal k, nicht k plus k.
-        hint: "Bei der {{k}}-fachen Spannung ist der Strom nur der {{k}}-te Teil. Der Verlust hängt vom Quadrat des Stroms ab."
+          - value: "100 / e.f"
+            message: So ändert sich der Strom, nicht der Verlust. Der Verlust hängt vom Quadrat des Stroms ab.
+        hint: "Wie ändert sich der Strom, wenn die Leistung gleich bleibt und sich die Spannung ändert? Und wie hängt der Verlust vom Strom ab?"
         steps:
-          - "Bei {{k}}-facher Spannung ist die Stromstärke nur noch der {{k}}-te Teil, denn $I = P : U$."
-          - "Der Verlust wächst mit dem Quadrat der Stromstärke: Er ist nur noch der {{k}} mal {{k}}-te Teil, also {{answer}} % des alten Verlustes."
+          - "Bei gleicher Leistung gilt $I = P : U$: Ändert sich die Spannung um einen Faktor, ändert sich der Strom um den umgekehrten Faktor."
+          - "Der Verlust wächst mit dem Quadrat des Stroms. Darum ändert er sich auf {{answer}} % des alten Verlustes."
       - type: matching
         id: spannungen-zuordnen
         text: Ordne jeder Station ihre Spannung zu.
@@ -72,33 +70,33 @@ blocks:
         id: warum-hohe-spannung
         text: Warum überträgt man Strom über weite Strecken mit sehr hoher Spannung?
         options:
-          - text: Bei hoher Spannung genügt ein kleiner Strom für dieselbe Leistung, und es geht weniger Wärme in der Leitung verloren.
+          - text: Der Strom wird kleiner, und es geht weniger Wärme verloren.
             correct: true
-            info: "Aus $I = P : U$ folgt, dass bei größerem U der Strom kleiner ist. Der Verlust wächst mit dem Quadrat des Stroms."
-          - text: Hohe Spannung bringt mehr Leistung ins Haus, weil die Spannung die Leistung vergrößert.
+            info: "Aus $I = P : U$ folgt: Bei größerem U ist der Strom kleiner. Der Verlust wächst mit dem Quadrat des Stroms."
+          - text: Die Leistung wird größer, und es kommt mehr im Haus an.
             correct: false
-            info: Die Leistung bleibt gleich. Hohe Spannung ändert nur, wie die Leistung aufgeteilt ist, auf Spannung und Strom.
-          - text: Hohe Spannung treibt den Strom schneller durch die Leitung, darum kommt er früher an.
+            info: Die Leistung bleibt gleich. Hohe Spannung ändert nur, wie sie auf Spannung und Strom aufgeteilt ist.
+          - text: Der Strom wird schneller und kommt früher im Haus an.
             correct: false
-            info: Die Spannung treibt den Strom an, aber sie macht ihn nicht schneller durch die Leitung.
-          - text: Hohe Spannung macht den Strom ungefährlicher, darum ist sie für Leitungen gut.
+            info: Die Spannung treibt den Strom an, aber sie macht ihn nicht schneller zum Ziel.
+          - text: Der Strom wird ungefährlicher für Menschen an der Leitung.
             correct: false
-            info: Hohe Spannung ist gefährlicher. Das ist ein Nachteil und kein Grund für die hohe Spannung in den Leitungen.
+            info: Hohe Spannung ist gefährlicher. Das ist ein Nachteil und kein Grund für die hohe Spannung.
         explanation: Hohe Spannung, kleiner Strom, kleiner Verlust.
       - type: single-choice
         id: ohne-trafo
         text: Ein Land betreibt sein Netz mit Gleichspannung statt mit Wechselspannung. Was wird dadurch schwerer?
         options:
-          - text: Die Spannung auf der Strecke hinauf- und hinunterzutransformieren, denn ein Trafo braucht Wechselspannung.
+          - text: Die Spannung mit Trafos hinauf- und hinunterzusetzen.
             correct: true
-            info: Ein Trafo arbeitet nur mit einem sich ändernden Feld. Mit Gleichspannung geht es nicht so einfach.
-          - text: Den Strom zu erzeugen, denn ein Generator liefert nur Wechselspannung.
+            info: Ein Trafo braucht ein sich änderndes Feld, also Wechselspannung. Mit Gleichspannung geht es nicht so einfach.
+          - text: Den Strom überhaupt in Kraftwerken zu erzeugen.
             correct: false
             info: Mit einem Kommutator liefert ein Generator auch Gleichspannung. Schwerer ist das Transformieren.
-          - text: Den Strom in die Steckdose zu bringen, denn eine Steckdose braucht Wechselspannung.
+          - text: Die Geräte im Haushalt mit Strom zu versorgen.
             correct: false
-            info: Eine Steckdose könnte auch Gleichspannung liefern. Das Problem liegt auf dem Weg dorthin.
-          - text: Nichts, denn Trafos arbeiten mit beiden Arten gleich gut.
+            info: Viele Geräte arbeiten intern sogar mit Gleichspannung. Das Problem liegt auf dem Weg dorthin.
+          - text: Den Strom über weite Strecken zu messen.
             correct: false
-            info: Ein Trafo braucht ein sich änderndes Feld und damit Wechselspannung.
+            info: Messen lässt sich Gleichspannung genauso. Schwer ist es, sie hinauf- und hinunterzusetzen.
         explanation: Trafos arbeiten nur mit Wechselspannung. Darum ist das Netz ein Wechselspannungsnetz.

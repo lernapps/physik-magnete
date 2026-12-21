@@ -1,0 +1,3 @@
+# Welcher Pol voranfährt: der Faktor für die Richtung des Ausschlags (Nordpol voran: nach rechts, positiv)
+- { id: n, pol: "der Nordpol", v: 1 }
+- { id: s, pol: "der Südpol", v: -1 }

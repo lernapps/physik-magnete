@@ -1,64 +1,861 @@
-# Generatoren: Bauart, Art der Spannung und wie oft sie sich wiederholt; Umdrehungen je Sekunde und der häufigste Fehler
-- id: g1
-  bauart: "mit Schleifringen"
-  art: "Wechselspannung mit"
-  f: 20
-  einheit: "Hz"
-  antwort: 20
-  falsch: 10
-- id: g2
-  bauart: "mit Schleifringen"
-  art: "Wechselspannung mit"
-  f: 50
-  einheit: "Hz"
-  antwort: 50
-  falsch: 25
-- id: g3
-  bauart: "mit Kommutator"
-  art: "pulsierende Gleichspannung mit"
-  f: 20
-  einheit: "Buckeln je Sekunde"
-  antwort: 10
-  falsch: 20
-- id: g4
-  bauart: "mit Kommutator"
-  art: "pulsierende Gleichspannung mit"
-  f: 40
-  einheit: "Buckeln je Sekunde"
-  antwort: 20
-  falsch: 40
-- id: g5
-  bauart: "mit Kommutator"
-  art: "pulsierende Gleichspannung mit"
-  f: 50
-  einheit: "Buckeln je Sekunde"
-  antwort: 25
-  falsch: 50
-- id: g6
-  bauart: "mit Kommutator"
-  art: "pulsierende Gleichspannung mit"
-  f: 60
-  einheit: "Buckeln je Sekunde"
-  antwort: 30
-  falsch: 60
-- id: g7
-  bauart: "mit Kommutator"
-  art: "pulsierende Gleichspannung mit"
-  f: 100
-  einheit: "Buckeln je Sekunde"
-  antwort: 50
-  falsch: 100
-- id: g8
-  bauart: "mit Kommutator"
-  art: "pulsierende Gleichspannung mit"
-  f: 30
-  einheit: "Buckeln je Sekunde"
-  antwort: 15
-  falsch: 30
-- id: g9
-  bauart: "mit Kommutator"
-  art: "pulsierende Gleichspannung mit"
-  f: 80
-  einheit: "Buckeln je Sekunde"
-  antwort: 40
-  falsch: 80
+# Generatoren: Bauart, was gegeben ist, die Frage und die Antwort. Erzeugt mit einem Skript.
+# Schleifringe: eine Umdrehung ist eine ganze Schwingung. Kommutator: eine Umdrehung hat zwei Buckel.
+# f: die Zahl im Aufgabentext (für den naiven Löser); falsch: der häufigste Fehler (Kommutator übersehen oder falsch angewendet).
+- {
+    "id": "g1",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 18-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 18,
+    "antwort": 18,
+    "falsch": 36,
+    "richtung": "f",
+  }
+- {
+    "id": "g2",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 8-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 8,
+    "antwort": 8,
+    "falsch": 16,
+    "richtung": "f",
+  }
+- {
+    "id": "g3",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 2-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 2,
+    "antwort": 4,
+    "falsch": 2,
+    "richtung": "b",
+  }
+- {
+    "id": "g4",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 10-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 10,
+    "antwort": 20,
+    "falsch": 10,
+    "richtung": "b",
+  }
+- {
+    "id": "g5",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 5 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 5,
+    "antwort": 5,
+    "falsch": 10,
+    "richtung": "u",
+  }
+- {
+    "id": "g6",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 6 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 6,
+    "antwort": 3,
+    "falsch": 6,
+    "richtung": "u",
+  }
+- {
+    "id": "g7",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 36 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 36,
+    "antwort": 18,
+    "falsch": 36,
+    "richtung": "u",
+  }
+- {
+    "id": "g8",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 46 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 46,
+    "antwort": 23,
+    "falsch": 46,
+    "richtung": "u",
+  }
+- {
+    "id": "g9",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 54 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 54,
+    "antwort": 27,
+    "falsch": 54,
+    "richtung": "u",
+  }
+- {
+    "id": "g10",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 34 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 34,
+    "antwort": 17,
+    "falsch": 34,
+    "richtung": "u",
+  }
+- {
+    "id": "g11",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 27-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 27,
+    "antwort": 54,
+    "falsch": 27,
+    "richtung": "b",
+  }
+- {
+    "id": "g12",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 18 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 18,
+    "antwort": 9,
+    "falsch": 18,
+    "richtung": "u",
+  }
+- {
+    "id": "g13",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 4-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 4,
+    "antwort": 4,
+    "falsch": 8,
+    "richtung": "f",
+  }
+- {
+    "id": "g14",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 50 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 50,
+    "antwort": 25,
+    "falsch": 50,
+    "richtung": "u",
+  }
+- {
+    "id": "g15",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 48 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 48,
+    "antwort": 24,
+    "falsch": 48,
+    "richtung": "u",
+  }
+- {
+    "id": "g16",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 9-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 9,
+    "antwort": 18,
+    "falsch": 9,
+    "richtung": "b",
+  }
+- {
+    "id": "g17",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 42 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 42,
+    "antwort": 21,
+    "falsch": 42,
+    "richtung": "u",
+  }
+- {
+    "id": "g18",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 15-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 15,
+    "antwort": 15,
+    "falsch": 30,
+    "richtung": "f",
+  }
+- {
+    "id": "g19",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 58 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 58,
+    "antwort": 29,
+    "falsch": 58,
+    "richtung": "u",
+  }
+- {
+    "id": "g20",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 11-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 11,
+    "antwort": 22,
+    "falsch": 11,
+    "richtung": "b",
+  }
+- {
+    "id": "g21",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 8 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 8,
+    "antwort": 4,
+    "falsch": 8,
+    "richtung": "u",
+  }
+- {
+    "id": "g22",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 17-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 17,
+    "antwort": 34,
+    "falsch": 17,
+    "richtung": "b",
+  }
+- {
+    "id": "g23",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 23-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 23,
+    "antwort": 46,
+    "falsch": 23,
+    "richtung": "b",
+  }
+- {
+    "id": "g24",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 14 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 14,
+    "antwort": 7,
+    "falsch": 14,
+    "richtung": "u",
+  }
+- {
+    "id": "g25",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 6-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 6,
+    "antwort": 12,
+    "falsch": 6,
+    "richtung": "b",
+  }
+- {
+    "id": "g26",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 50-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 50,
+    "antwort": 50,
+    "falsch": 100,
+    "richtung": "f",
+  }
+- {
+    "id": "g27",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 15-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 15,
+    "antwort": 30,
+    "falsch": 15,
+    "richtung": "b",
+  }
+- {
+    "id": "g28",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 22 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 22,
+    "antwort": 11,
+    "falsch": 22,
+    "richtung": "u",
+  }
+- {
+    "id": "g29",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 30 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 30,
+    "antwort": 30,
+    "falsch": 15,
+    "richtung": "u",
+  }
+- {
+    "id": "g30",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 20 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 20,
+    "antwort": 20,
+    "falsch": 10,
+    "richtung": "u",
+  }
+- {
+    "id": "g31",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 3-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 3,
+    "antwort": 6,
+    "falsch": 3,
+    "richtung": "b",
+  }
+- {
+    "id": "g32",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 8-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 8,
+    "antwort": 16,
+    "falsch": 8,
+    "richtung": "b",
+  }
+- {
+    "id": "g33",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 30-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 30,
+    "antwort": 60,
+    "falsch": 30,
+    "richtung": "b",
+  }
+- {
+    "id": "g34",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 13-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 13,
+    "antwort": 26,
+    "falsch": 13,
+    "richtung": "b",
+  }
+- {
+    "id": "g35",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 7-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 7,
+    "antwort": 14,
+    "falsch": 7,
+    "richtung": "b",
+  }
+- {
+    "id": "g36",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 28 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 28,
+    "antwort": 14,
+    "falsch": 28,
+    "richtung": "u",
+  }
+- {
+    "id": "g37",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 6-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 6,
+    "antwort": 6,
+    "falsch": 12,
+    "richtung": "f",
+  }
+- {
+    "id": "g38",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 40 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 40,
+    "antwort": 20,
+    "falsch": 40,
+    "richtung": "u",
+  }
+- {
+    "id": "g39",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 3-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 3,
+    "antwort": 3,
+    "falsch": 6,
+    "richtung": "f",
+  }
+- {
+    "id": "g40",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 26-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 26,
+    "antwort": 52,
+    "falsch": 26,
+    "richtung": "b",
+  }
+- {
+    "id": "g41",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 14-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 14,
+    "antwort": 28,
+    "falsch": 14,
+    "richtung": "b",
+  }
+- {
+    "id": "g42",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 24-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 24,
+    "antwort": 24,
+    "falsch": 48,
+    "richtung": "f",
+  }
+- {
+    "id": "g43",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 16-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 16,
+    "antwort": 32,
+    "falsch": 16,
+    "richtung": "b",
+  }
+- {
+    "id": "g44",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 25 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 25,
+    "antwort": 25,
+    "falsch": 50,
+    "richtung": "u",
+  }
+- {
+    "id": "g45",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 25-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 25,
+    "antwort": 25,
+    "falsch": 50,
+    "richtung": "f",
+  }
+- {
+    "id": "g46",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 29-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 29,
+    "antwort": 58,
+    "falsch": 29,
+    "richtung": "b",
+  }
+- {
+    "id": "g47",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 60 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 60,
+    "antwort": 30,
+    "falsch": 60,
+    "richtung": "u",
+  }
+- {
+    "id": "g48",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 25-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 25,
+    "antwort": 50,
+    "falsch": 25,
+    "richtung": "b",
+  }
+- {
+    "id": "g49",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 12-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 12,
+    "antwort": 24,
+    "falsch": 12,
+    "richtung": "b",
+  }
+- {
+    "id": "g50",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 20 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 20,
+    "antwort": 10,
+    "falsch": 20,
+    "richtung": "u",
+  }
+- {
+    "id": "g51",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 12 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 12,
+    "antwort": 6,
+    "falsch": 12,
+    "richtung": "u",
+  }
+- {
+    "id": "g52",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 24-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 24,
+    "antwort": 48,
+    "falsch": 24,
+    "richtung": "b",
+  }
+- {
+    "id": "g53",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 50 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 50,
+    "antwort": 50,
+    "falsch": 25,
+    "richtung": "u",
+  }
+- {
+    "id": "g54",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 24 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 24,
+    "antwort": 12,
+    "falsch": 24,
+    "richtung": "u",
+  }
+- {
+    "id": "g55",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 52 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 52,
+    "antwort": 26,
+    "falsch": 52,
+    "richtung": "u",
+  }
+- {
+    "id": "g56",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 22-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 22,
+    "antwort": 44,
+    "falsch": 22,
+    "richtung": "b",
+  }
+- {
+    "id": "g57",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 28-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 28,
+    "antwort": 56,
+    "falsch": 28,
+    "richtung": "b",
+  }
+- {
+    "id": "g58",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 26 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 26,
+    "antwort": 13,
+    "falsch": 26,
+    "richtung": "u",
+  }
+- {
+    "id": "g59",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 38 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 38,
+    "antwort": 19,
+    "falsch": 38,
+    "richtung": "u",
+  }
+- {
+    "id": "g60",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 56 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 56,
+    "antwort": 28,
+    "falsch": 56,
+    "richtung": "u",
+  }
+- {
+    "id": "g61",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 40 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 40,
+    "antwort": 40,
+    "falsch": 20,
+    "richtung": "u",
+  }
+- {
+    "id": "g62",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 19-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 19,
+    "antwort": 38,
+    "falsch": 19,
+    "richtung": "b",
+  }
+- {
+    "id": "g63",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 4 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 4,
+    "antwort": 2,
+    "falsch": 4,
+    "richtung": "u",
+  }
+- {
+    "id": "g64",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 60 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 60,
+    "antwort": 60,
+    "falsch": 30,
+    "richtung": "u",
+  }
+- {
+    "id": "g65",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 30 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 30,
+    "antwort": 15,
+    "falsch": 30,
+    "richtung": "u",
+  }
+- {
+    "id": "g66",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 21-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 21,
+    "antwort": 42,
+    "falsch": 21,
+    "richtung": "b",
+  }
+- {
+    "id": "g67",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung, und seine Spule dreht sich 12-mal je Sekunde",
+    "frage": "Mit welcher Frequenz in Hz schwingt die Spannung?",
+    "einheit": "Hz",
+    "f": 12,
+    "antwort": 12,
+    "falsch": 24,
+    "richtung": "f",
+  }
+- {
+    "id": "g68",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 15 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 15,
+    "antwort": 15,
+    "falsch": 30,
+    "richtung": "u",
+  }
+- {
+    "id": "g69",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 20-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 20,
+    "antwort": 40,
+    "falsch": 20,
+    "richtung": "b",
+  }
+- {
+    "id": "g70",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 32 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 32,
+    "antwort": 16,
+    "falsch": 32,
+    "richtung": "u",
+  }
+- {
+    "id": "g71",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 44 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 44,
+    "antwort": 22,
+    "falsch": 44,
+    "richtung": "u",
+  }
+- {
+    "id": "g72",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 16 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 16,
+    "antwort": 8,
+    "falsch": 16,
+    "richtung": "u",
+  }
+- {
+    "id": "g73",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 4-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 4,
+    "antwort": 8,
+    "falsch": 4,
+    "richtung": "b",
+  }
+- {
+    "id": "g74",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 10 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 10,
+    "antwort": 10,
+    "falsch": 5,
+    "richtung": "u",
+  }
+- {
+    "id": "g75",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung mit 10 gleichen Buckeln je Sekunde",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 10,
+    "antwort": 5,
+    "falsch": 10,
+    "richtung": "u",
+  }
+- {
+    "id": "g76",
+    "bauart": "mit Schleifringen",
+    "gegeben": "eine Wechselspannung mit 16 Hz",
+    "frage": "Wie viele Umdrehungen je Sekunde macht seine Spule?",
+    "einheit": "Umdrehungen je Sekunde",
+    "f": 16,
+    "antwort": 16,
+    "falsch": 8,
+    "richtung": "u",
+  }
+- {
+    "id": "g77",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 18-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 18,
+    "antwort": 36,
+    "falsch": 18,
+    "richtung": "b",
+  }
+- {
+    "id": "g78",
+    "bauart": "mit Kommutator",
+    "gegeben": "eine Spannung, und seine Spule dreht sich 5-mal je Sekunde",
+    "frage": "Wie viele Buckel je Sekunde hat die Spannung?",
+    "einheit": "Buckel je Sekunde",
+    "f": 5,
+    "antwort": 10,
+    "falsch": 5,
+    "richtung": "b",
+  }

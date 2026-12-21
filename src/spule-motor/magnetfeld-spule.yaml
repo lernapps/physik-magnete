@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du das Feld einer Spule mit Feldlinien zeichnen und ihre Pole bestimmen. Du weißt schon: Um einen Draht mit Strom liegt ein Magnetfeld, und das Feld eines Stabmagneten läuft außen vom Nordpol zum Südpol.
       - type: text
         text: |
-          Das Bild zeigt eine Spule von der Seite. Die dicken Bögen sind die Drähte auf der Vorderseite, die Pfeile zeigen die technische Stromrichtung. Rundherum stehen Kompassnadeln. „Strom umkehren“ dreht die Stromrichtung um, die Knöpfe oben wechseln die Darstellung. Betrachte die Feldlinien. Wo laufen sie innen, wo außen? Welche Seite wird zum Nordpol, wenn du den Strom umkehrst?
+          Das Bild zeigt eine Spule von der Seite. Die dicken Bögen sind die Drähte auf der Vorderseite, die Pfeile zeigen die technische Stromrichtung. Rundherum stehen Kompassnadeln. Den Kompass führst du wie bisher. „Strom umkehren“ dreht die Stromrichtung um, die Knöpfe „Kompassnadeln“ und „Feldlinien“ unter dem Bild wechseln die Darstellung. Betrachte die Feldlinien. Wo laufen sie innen, wo außen? Welche Seite wird zum Nordpol, wenn du den Strom umkehrst?
       - type: vue-component
         id: spule-feld
         component: Feldbild
@@ -23,6 +23,7 @@ blocks:
           windungen: 8
           strom: 1
           stellbar: [darstellung, strom, kompass]
+          darstellungen: [nadeln, linien]
         nojs: |
           Eine Spule mit acht Windungen. Der Strom fließt vorn nach unten. Rechts liegt der Nordpol, links der Südpol. Die Feldlinien laufen innen durch die Spule vom Südpol zum Nordpol und außen vom Nordpol zum Südpol zurück: Sie sind geschlossen. Außen sieht das Feld aus wie das eines Stabmagneten. Kehrt man den Strom um, tauschen die Pole die Seiten.
   - type: section
@@ -37,7 +38,7 @@ blocks:
           Die **Rechte-Hand-Regel für die Spule**: Fasse die Spule so mit der rechten Hand, dass die Finger in die technische Stromrichtung zeigen. Der ausgestreckte Daumen zeigt zum Nordpol. Kehrst du den Strom um, tauschen Nord- und Südpol die Seiten.
       - type: text
         text: |
-          Feldlinien sind **geschlossen**. Außen laufen sie vom Nordpol zum Südpol, innen in der Spule vom Südpol zurück zum Nordpol. Sie beginnen und enden nirgends. Mehr Windungen, mehr Strom und ein Eisenkern machen das Feld stärker.
+          Feldlinien sind **geschlossen**. Außen laufen sie vom Nordpol zum Südpol, innen in der Spule vom Südpol zurück zum Nordpol. Eine Nadel in der Spule zeigt darum mit der Spitze zum Nordpol der Spule. Feldlinien beginnen und enden nirgends. Mehr Windungen, mehr Strom und ein Eisenkern machen das Feld stärker.
       - type: note
         title: Merke
         blocks:
@@ -61,21 +62,21 @@ blocks:
             - { answer: "0,1", seed: 1 }
       - type: single-choice
         id: feldlinien-innen
-        text: Die Feldlinien einer Spule laufen außen vom Nordpol zum Südpol. Wohin laufen sie innen, in der Spule?
+        text: In einer langen Spule mit Strom steht innen eine kleine Kompassnadel. Der Nordpol der Spule liegt rechts. Wohin zeigt die Spitze der Nadel?
         options:
-          - text: Vom Südpol zum Nordpol, denn die Feldlinien sind geschlossen.
+          - text: Nach rechts, zum Nordpol der Spule.
             correct: true
-            info: Die Linien schließen sich. Außen laufen sie vom Nordpol zum Südpol, innen müssen sie zurück zum Nordpol.
-          - text: Vom Nordpol zum Südpol, denn Feldlinien laufen immer vom Nordpol zum Südpol.
+            info: Innen laufen die Feldlinien vom Südpol zum Nordpol, und die Spitze zeigt mit. Die Regel „Spitze zum Südpol“ gilt nur außen.
+          - text: Nach links, zum Südpol der Spule.
             correct: false
-            info: Außerhalb des Magneten stimmt das. Innen laufen sie zurück, sonst hätten die Linien ein Ende.
-          - text: Sie laufen innen nirgends, denn das Feld ist nur außerhalb.
+            info: Außen zeigt die Spitze zum Südpol. Innen laufen die Feldlinien aber zurück, vom Südpol zum Nordpol.
+          - text: Nach oben, quer zur Achse der Spule.
             correct: false
-            info: Das Feld ist innen sogar besonders gleichmäßig und stark. Dort verlaufen die Linien dicht.
-          - text: Sie laufen quer zur Achse, von der einen Windung zur nächsten.
+            info: Innen laufen die Feldlinien gerade entlang der Achse, nicht quer zu ihr.
+          - text: In keine feste Richtung, innen ist kein Feld.
             correct: false
-            info: Innen laufen sie entlang der Achse. Quer um den Draht laufen nur die Kreise einer einzelnen Windung.
-        explanation: Feldlinien sind geschlossen. Innen laufen sie vom Südpol zum Nordpol.
+            info: Innen ist das Feld sogar besonders stark und gleichmäßig.
+        explanation: Feldlinien sind geschlossen. Innen laufen sie vom Südpol zum Nordpol, und die Spitze der Nadel zeigt mit.
       - type: vue-component
         id: verdeckter-pol-spule
         component: FeldAufgabe
@@ -87,25 +88,37 @@ blocks:
             - { answer: links, seed: 3 }
           rejected:
             - { answer: rechts, seed: 3 }
-      - type: true-false
+      - type: single-choice
         id: feldlinien-enden
-        text: Die Feldlinien eines Magneten beginnen am Nordpol und enden am Südpol.
-        answer: false
+        text: Eine Feldlinie verlässt den Nordpol eines Stabmagneten. Wo endet sie?
+        options:
+          - text: "Nirgends: Sie läuft durch den Magneten zurück."
+            correct: true
+            info: Feldlinien sind geschlossen. Sie laufen außen zum Südpol und im Magneten zurück zum Nordpol.
+          - text: "Am Südpol: Dort hört das Feld des Magneten auf."
+            correct: false
+            info: Am Südpol tritt die Linie in den Magneten ein und läuft in ihm weiter.
+          - text: "Am Bildrand: Weiter reicht das Feld nicht."
+            correct: false
+            info: Die Zeichnung zeigt nur einen Ausschnitt. Das Feld reicht weiter, nur schwächer.
+          - text: "In der Mitte: Dort treffen sich alle Linien."
+            correct: false
+            info: Feldlinien treffen sich nie, und in der Mitte hören sie auch nicht auf.
         explanation: Feldlinien sind geschlossen. Sie laufen im Magneten oder in der Spule weiter und beginnen und enden nirgends.
       - type: single-choice
         id: spule-umpolen
-        text: Du kehrst den Strom durch eine Spule um und lässt alles andere gleich. Was geschieht mit dem Feld?
+        text: Zwei Spulen liegen nebeneinander. Das rechte Ende von Spule 1 und das linke Ende von Spule 2 ziehen sich an. Du kehrst nur den Strom in Spule 2 um. Was geschieht?
         options:
-          - text: Das Feld ist genauso stark, aber Nordpol und Südpol haben die Seiten getauscht.
+          - text: "Sie stoßen sich ab: Bei Spule 2 tauschen die Pole."
             correct: true
-            info: "Die Rechte-Hand-Regel zeigt: Kehrt sich der Strom um, zeigt der Daumen nach der anderen Seite."
-          - text: Das Feld wird schwächer, denn der Strom fließt jetzt gegen die Wicklung.
+            info: Mit dem Strom kehrt sich das Feld von Spule 2 um. An ihrem linken Ende liegt nun der gleiche Pol wie bei Spule 1 rechts.
+          - text: "Sie ziehen sich weiter an: Die Stärke bleibt gleich."
             correct: false
-            info: Strom in der anderen Richtung ist genauso stark. Er richtet nur das Feld anders aus.
-          - text: Das Feld bleibt genau gleich, denn die Richtung des Stroms spielt keine Rolle.
+            info: Die Stärke bleibt gleich, aber die Pole von Spule 2 tauschen die Seiten. Gleiche Pole stoßen sich ab.
+          - text: "Sie stoßen sich ab: Spule 2 wird schwächer."
             correct: false
-            info: Die Richtung des Stroms legt die Richtung des Feldes fest. Darum tauschen die Pole.
-          - text: Das Feld verschwindet, denn die Windungen heben sich gegenseitig auf.
+            info: Spule 2 bleibt gleich stark. Sie stoßen sich ab, weil die Pole von Spule 2 getauscht sind.
+          - text: "Sie ziehen sich stärker an: Die Ströme addieren sich."
             correct: false
-            info: Die Felder der Windungen zeigen im Inneren in dieselbe Richtung. Sie addieren sich und heben sich nicht auf.
-        explanation: Umkehren des Stroms vertauscht die Pole, die Stärke bleibt gleich.
+            info: Die Ströme fließen in getrennten Spulen. Umkehren tauscht nur die Pole von Spule 2.
+        explanation: Umkehren des Stroms vertauscht die Pole einer Spule, die Stärke bleibt gleich.

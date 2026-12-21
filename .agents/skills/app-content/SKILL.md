@@ -100,6 +100,26 @@ Harte Bedingung des Owners (Regel `exercise-needs-the-page` wie ein Fehler):
 - Schrift: mindestens 12,6 Einheiten in den 330 Einheiten breiten Bildern (bei 360 px sind das etwa 11 Pixel).
 - Jede Komponente bleibt unter 20 kB gzip.
 
+## Components: Bedienung, Begriffe, Beschriftung
+
+Jede interaktive Komponente wird beim ersten Einsatz mit einer kleinen Alltagsgeschichte eingeführt (wer, wo, was
+passiert), danach: was man sieht, was man bedient. Spätere Seiten nennen dieselben Knöpfe und Wörter. Eine Seite
+schaltet nur die `stellbar`-Knöpfe frei und zeigt nur die Legenden, die ihr Text oder ihre Übung nutzt.
+
+| Komponente | Bedienung | Begriffe | Beschriftung im Bild | Einführung (Geschichte) |
+|---|---|---|---|---|
+| `Feldbild` | Kompass ziehen (Maus, Finger, Pfeiltasten); Knöpfe „Kompassnadeln“, „Eisenfeilspäne“, „Feldlinien“, „Stabmagnet“, „Hufeisenmagnet“, „Magnet umdrehen“, „Strom einschalten/ausschalten“, „Strom umkehren“ | Nordpol, Südpol, Kompassnadel, Nordpol der Nadel, Feldlinie, Eisenfeilspäne, Äquator | „N“ ausgefüllt, „S“ umrandet; Legende „ausgefüllte Spitze = Nordpol der Nadel“; „geografischer Nordpol/Südpol“; gestrichelte Linie = Äquator; Draht mit Punkt (aus dem Bild) oder Kreuz (in das Bild) oder Nummer | `magnete/permanentmagnete` (Wanderkompass um einen Magneten auf dem Tisch) |
+| `FeldAufgabe` | eine Option wählen | wie `Feldbild`; „Punkt P“, „acht Richtungen“ | Legende „Die acht Striche um P sind die acht Richtungen.“; graue Abdeckung mit „?“ | `magnete/magnetfeld-feldlinien` |
+| `Elementarmagnete` | „Mit dem Nordpol streichen“, „Schütteln“, „In der Mitte durchbrechen“ | Elementarmagnet, Modell | „Ausgefüllte Hälfte = Nordpol“; „Stück: grau = Nordpol, gestrichelt = Südpol“ | `magnete/elementarmagnete-modell` |
+| `Spule` | Knöpfe „0 A“, „1 A“, „2 A“, „6/12/24 Windungen“, „Eisenkern einsetzen/entfernen“, „Batterie umpolen“ | Spule, Windung, Stromstärke in A, Eisenkern, Elektromagnet, Schalter | „Batterie“, „Schalter zu/offen“, „Norden“, „gestrichelt: Eisenkern“, „N“/„S“ an den Enden; Marke „A“/„B“ in Aufgaben | `strom-magnetismus/magnetwirkung-strom` |
+| `SpuleAufgabe` | eine Option oder Kästchen wählen | wie `Spule`; Rechte-Hand-Regel (pol) | Buchstaben A bis D; Windungen, A, „mit Eisenkern/ohne Kern“ | `strom-magnetismus/magnetwirkung-strom` |
+| `MotorGenerator` | „Motor starten“/„Kurbel drehen“/„Anhalten“, Regler „Stellung“, Regler „Drehzahl“, „Batterie umpolen“, Umpoler „Kommutator“/„Schleifringe“ | Leiterschleife, Kommutator, Schleifringe, Bürste, Drehzahl (Umdrehungen je Sekunde), Kraft | „A“, „B“, „F“, „Batterie“, „Magnetfeld: vom Nordpol zum Südpol“, „zum Messgerät“, Voltmeter | `spule-motor/elektromotor` |
+| `MotorAufgabe` | eine Option wählen | Kraft, Drei-Finger-Regel; Spannungskurve, Buckel, Umdrehung | „Punkt: Strom auf dich zu. Kreuz: Strom von dir weg.“; „Generator mit Kommutator/Schleifringen“, „Spannung in V“, „Zeit in s“ | `spule-motor/elektromotor` (kraft), `induktion/generator` (kurve) |
+| `Induktion` | Magnet ziehen (Maus, Finger, Pfeiltasten); „Langsam hindurchführen (4 s)“, „Schnell hindurchführen (1,5 s)“, „In die Spule schieben und anhalten“, „Zurück an den Anfang“, „Magnet umdrehen“, Windungen, Stärke | Induktion, Spannung, Ausschlag, Nordpol voran | „Zeiger rechts: Nordpol fährt voran hinein“, „Mitte der Spule“, Voltmeter | `induktion/elektromagnetische-induktion` |
+| `InduktionAufgabe` | eine Option wählen | wie `Induktion` | Windungen, „starker/schwacher Magnet“, „Durchgang in … s“, „Nordpol/Südpol fährt voran“ | `induktion/elektromagnetische-induktion` |
+| `Trafo` | Knöpfe Windungen primär und sekundär, Spannung U₁, „Wechselspannung“/„Gleichspannung“, Messbereich | Transformator, Primärspule, Sekundärspule, Eisenkern, Messbereich, Anschlag | „Eisenkern“, „Voltmeter“, „Der Zeiger steht am Anschlag …“ | `induktion/transformator` |
+| `Zeigerinstrument` | keine (Teil von `Induktion`, `MotorGenerator`, `Trafo`) | Zeiger, Skala, Messbereich, Null in der Mitte | höchstens fünf Zahlen, Einheit unter der Nabe, nie der Wert als Zahl | mit `Induktion` |
+
 ## Sources
 
 Karte `map/physik.yaml` (Quellen KMK, HE, BY, NW stehen dort je Baustein). Keine Fremdbilder, keine Zitate.

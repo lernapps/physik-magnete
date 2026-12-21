@@ -1,0 +1,3 @@
+# Der Magnet im zweiten Versuch: gleich stark oder doppelt so stark wie im ersten
+- { id: gleich, text: "denselben Magneten", s: 1 }
+- { id: doppelt, text: "einen doppelt so starken Magneten", s: 2 }

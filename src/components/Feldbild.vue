@@ -45,6 +45,8 @@ const props = defineProps<{
   drahtZeichen?: boolean;
   /** Zeigt den Kompass an dem Ort (kompassX, kompassY), ohne dass man ihn führen kann. */
   kompassFest?: boolean;
+  /** Welche Ansichten die Knöpfe anbieten; ohne Wert alle drei. */
+  darstellungen?: ("nadeln" | "spaene" | "linien")[];
   /** Der Kompass startet an diesem Ort (x, y). */
   kompassX?: number;
   kompassY?: number;
@@ -309,11 +311,14 @@ const quellen: { q: Quelle; t: string }[] = [
   { q: "stab", t: "Stabmagnet" },
   { q: "hufeisen", t: "Hufeisenmagnet" },
 ];
-const darstellungen: { d: Zeige; t: string }[] = [
+const ansichten: { d: Zeige; t: string }[] = [
   { d: "nadeln", t: "Kompassnadeln" },
   { d: "spaene", t: "Eisenfeilspäne" },
   { d: "linien", t: "Feldlinien" },
 ];
+const darstellungen = computed(() =>
+  ansichten.filter((x) => props.darstellungen === undefined || (props.darstellungen as Zeige[]).includes(x.d)),
+);
 </script>
 
 <template>
