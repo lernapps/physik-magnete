@@ -44,7 +44,7 @@ Nicht hier geübt: `einfacher-stromkreis`, `spannung`, `gleich-wechselstrom` (le
 - Nordpol und Südpol eines Magneten („N“, „S“); Kompassnadel; Feldlinie; Eisenfeilspäne; Elementarmagnet; Spule,
   Windung, Eisenkern; Elektromagnet; Kommutator (der Umpoler im Motor); Induktion; Wechselspannung; Transformator mit
   Primärspule und Sekundärspule.
-- Fachlich festgelegt: Der geografische Nordpol der Erde ist ein magnetischer Südpol. Feldlinien und Elementarmagnete
+- Fachlich festgelegt: Nahe dem geografischen Nordpol der Erde liegt ein magnetischer Südpol (einige hundert Kilometer daneben, er wandert; nie „am“ Nordpol). Feldlinien und Elementarmagnete
   sind Modelle (jede Seite, die sie nutzt, sagt in einem Satz, wo das Modell endet). Ein Trafo arbeitet nur mit
   Wechselspannung.
 - Gemieden: „Magnetismus verbrauchen“, „der Strom wird erzeugt“ ohne „aus Bewegung“, „Plus- und Minuspol“ eines Magneten.

@@ -394,7 +394,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     default:
       return treffer === 0
         ? "Du hast den Umlauf der Nadeln falsch herum mit der Stromrichtung verbunden. Lege den Daumen der rechten Hand in die Stromrichtung: Die gekrümmten Finger zeigen, wie die Nadelspitzen umlaufen. Prüfe so jeden Draht mit Strom."
-        : "Prüfe jeden Draht einzeln. Zeigen die Nadeln nahe am Draht alle nach Norden, fließt dort kein Strom. Sonst: Laufen die Nadelspitzen im Uhrzeigersinn oder dagegen? Die Rechte-Hand-Regel verbindet den Umlauf mit der Stromrichtung.";
+        : "Prüfe jeden Draht einzeln. Laufen die Nadeln nicht im Kreis um einen Draht, fließt dort kein Strom; sie folgen dann nur dem anderen Draht und der Erde. Sonst: Laufen die Nadelspitzen im Uhrzeigersinn oder dagegen? Die Rechte-Hand-Regel verbindet den Umlauf mit der Stromrichtung.";
   }
 }
 

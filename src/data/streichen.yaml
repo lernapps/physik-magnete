@@ -29,7 +29,7 @@
   }
 - {
     "id": "s3",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Südpol, kein Pol",
     "falsch": "Nordpol, Nordpol, kein Pol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -49,7 +49,7 @@
   }
 - {
     "id": "s5",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
     "antwort": "Nordpol, kein Pol, Nordpol",
     "falsch": "Südpol, kein Pol, Südpol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -79,7 +79,7 @@
   }
 - {
     "id": "s7",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
     "antwort": "Südpol, kein Pol, Südpol",
     "falsch": "Nordpol, kein Pol, Nordpol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -89,7 +89,7 @@
   }
 - {
     "id": "s8",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Südpol, kein Pol",
     "falsch": "Südpol, Nordpol, kein Pol",
     "falsch2": "Nordpol, Südpol, Südpol",
@@ -104,7 +104,7 @@
   }
 - {
     "id": "s9",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
     "antwort": "Südpol, kein Pol, Südpol",
     "falsch": "Nordpol, kein Pol, Nordpol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -114,7 +114,7 @@
   }
 - {
     "id": "s10",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Südpol, kein Pol",
     "falsch": "Südpol, Nordpol, kein Pol",
     "falsch2": "Nordpol, Südpol, Südpol",
@@ -159,7 +159,7 @@
   }
 - {
     "id": "s13",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
     "antwort": "Nordpol, kein Pol, Südpol",
     "falsch": "Südpol, kein Pol, Nordpol",
     "falsch2": "Nordpol, Nordpol, Südpol",
@@ -174,7 +174,7 @@
   }
 - {
     "id": "s14",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Nordpol, kein Pol",
     "falsch": "Nordpol, Südpol, kein Pol",
     "falsch2": "Südpol, Nordpol, Nordpol",
@@ -214,7 +214,7 @@
   }
 - {
     "id": "s17",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
     "antwort": "Südpol, kein Pol, Südpol",
     "falsch": "Nordpol, kein Pol, Nordpol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -224,7 +224,7 @@
   }
 - {
     "id": "s18",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
     "antwort": "Südpol, kein Pol, Nordpol",
     "falsch": "Nordpol, kein Pol, Südpol",
     "falsch2": "Südpol, Südpol, Nordpol",
@@ -239,7 +239,7 @@
   }
 - {
     "id": "s19",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Nordpol, kein Pol",
     "falsch": "Nordpol, Südpol, kein Pol",
     "falsch2": "Südpol, Nordpol, Nordpol",
@@ -269,7 +269,7 @@
   }
 - {
     "id": "s21",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Südpol, kein Pol",
     "falsch": "Nordpol, Nordpol, kein Pol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -329,7 +329,7 @@
   }
 - {
     "id": "s25",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
     "antwort": "Südpol, kein Pol, Nordpol",
     "falsch": "Nordpol, kein Pol, Südpol",
     "falsch2": "Südpol, Südpol, Nordpol",
@@ -339,7 +339,7 @@
   }
 - {
     "id": "s26",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Nordpol, kein Pol",
     "falsch": "Südpol, Südpol, kein Pol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -354,7 +354,7 @@
   }
 - {
     "id": "s27",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
     "antwort": "Südpol, kein Pol, Nordpol",
     "falsch": "Nordpol, kein Pol, Südpol",
     "falsch2": "Südpol, Südpol, Nordpol",
@@ -379,7 +379,7 @@
   }
 - {
     "id": "s29",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Südpol, kein Pol",
     "falsch": "Nordpol, Nordpol, kein Pol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -424,7 +424,7 @@
   }
 - {
     "id": "s33",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Südpol, kein Pol",
     "falsch": "Südpol, Nordpol, kein Pol",
     "falsch2": "Nordpol, Südpol, Südpol",
@@ -444,7 +444,7 @@
   }
 - {
     "id": "s35",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Nordpol, kein Pol",
     "falsch": "Südpol, Südpol, kein Pol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -459,7 +459,7 @@
   }
 - {
     "id": "s36",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von links nach rechts.",
     "antwort": "Nordpol, kein Pol, Südpol",
     "falsch": "Südpol, kein Pol, Nordpol",
     "falsch2": "Nordpol, Nordpol, Südpol",
@@ -479,7 +479,7 @@
   }
 - {
     "id": "s38",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
     "antwort": "Südpol, kein Pol, Südpol",
     "falsch": "Nordpol, kein Pol, Nordpol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -489,7 +489,7 @@
   }
 - {
     "id": "s39",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Nordpol, kein Pol",
     "falsch": "Nordpol, Südpol, kein Pol",
     "falsch2": "Südpol, Nordpol, Nordpol",
@@ -499,7 +499,7 @@
   }
 - {
     "id": "s40",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Südpol, kein Pol",
     "falsch": "Südpol, Nordpol, kein Pol",
     "falsch2": "Nordpol, Südpol, Südpol",
@@ -514,7 +514,7 @@
   }
 - {
     "id": "s41",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Südpol, kein Pol",
     "falsch": "Nordpol, Nordpol, kein Pol",
     "falsch2": "Südpol, Südpol, Südpol",
@@ -534,7 +534,7 @@
   }
 - {
     "id": "s43",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
     "antwort": "Nordpol, kein Pol, Südpol",
     "falsch": "Südpol, kein Pol, Nordpol",
     "falsch2": "Nordpol, Nordpol, Südpol",
@@ -559,7 +559,7 @@
   }
 - {
     "id": "s45",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
     "antwort": "Nordpol, kein Pol, Nordpol",
     "falsch": "Südpol, kein Pol, Südpol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -574,7 +574,7 @@
   }
 - {
     "id": "s46",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Nordpol, kein Pol",
     "falsch": "Südpol, Südpol, kein Pol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -609,7 +609,7 @@
   }
 - {
     "id": "s49",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von links nach rechts.",
     "antwort": "Südpol, kein Pol, Nordpol",
     "falsch": "Nordpol, kein Pol, Südpol",
     "falsch2": "Südpol, Südpol, Nordpol",
@@ -639,7 +639,7 @@
   }
 - {
     "id": "s52",
-    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Nordpol eines Magneten von links nach rechts. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
     "antwort": "Nordpol, kein Pol, Nordpol",
     "falsch": "Südpol, kein Pol, Südpol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -694,7 +694,7 @@
   }
 - {
     "id": "s56",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von links nach rechts. Danach streichst du ihn mit dem Nordpol eines Magneten von links nach rechts. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Südpol, Nordpol, kein Pol",
     "falsch": "Nordpol, Südpol, kein Pol",
     "falsch2": "Südpol, Nordpol, Nordpol",
@@ -744,7 +744,7 @@
   }
 - {
     "id": "s60",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Südpol eines Magneten von rechts nach links.",
     "antwort": "Nordpol, kein Pol, Nordpol",
     "falsch": "Südpol, kein Pol, Südpol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -759,7 +759,7 @@
   }
 - {
     "id": "s61",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn lange in einer Flamme.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach streichst du ihn mit dem Südpol eines Magneten von rechts nach links. Zuletzt erhitzt du ihn in einer heißen Flamme, bis er glüht.",
     "antwort": "Nordpol, Nordpol, kein Pol",
     "falsch": "Südpol, Südpol, kein Pol",
     "falsch2": "Nordpol, Nordpol, Nordpol",
@@ -794,7 +794,7 @@
   }
 - {
     "id": "s64",
-    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn lange in einer Flamme. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
+    "text": "Du streichst ihn mit dem Südpol eines Magneten von rechts nach links. Danach erhitzt du ihn in einer heißen Flamme, bis er glüht. Zuletzt streichst du ihn mit dem Nordpol eines Magneten von rechts nach links.",
     "antwort": "Nordpol, kein Pol, Südpol",
     "falsch": "Südpol, kein Pol, Nordpol",
     "falsch2": "Nordpol, Nordpol, Südpol",

@@ -114,4 +114,4 @@ blocks:
           - text: Die Messung ist richtig, aber nur bei Gleichspannung.
             correct: false
             info: Bei Gleichspannung gäbe es sekundär gar keine Spannung. Hier hat der Messwert ein falsches Verhältnis.
-        explanation: Das Verhältnis der Spannungen muss dem Verhältnis der Windungen entsprechen. Hier fehlt das Dreifache.
+        explanation: "Das Verhältnis der Spannungen muss dem Verhältnis der Windungen entsprechen. Sekundär sind dreimal so viele Windungen, also müsste U₂ dreimal so groß sein wie U₁: 18 V."

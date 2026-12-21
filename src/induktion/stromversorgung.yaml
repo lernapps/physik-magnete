@@ -14,7 +14,7 @@ blocks:
         image: images/stromnetz.svg
         source: eigene Zeichnung
         licence: CC0-1.0
-        alt: "Sechs Stationen von oben nach unten, jede mit ihrer Spannung: Generator 20 kV, Trafo hinauf auf 380 kV, Fernleitung 380 kV, Trafo hinunter auf 110 kV und 10 kV, Ortsnetz-Trafo auf 230 V, Steckdose 230 V."
+        alt: "Sechs Stationen von oben nach unten, jede mit ihrer Spannung: Generator 20 kV, Trafo hinauf auf 380 kV, Fernleitung 380 kV, Trafo hinunter auf 110 kV und 10 bis 20 kV, Ortsnetz-Trafo auf 230 V, Steckdose 230 V."
         caption: "Der Weg des Stroms: Die Spannung geht hinauf für die weite Strecke und kurz vor dem Haus wieder hinunter. Die Zahlen sind übliche Werte in Deutschland."
   - type: section
     id: erklaerung
@@ -22,7 +22,7 @@ blocks:
     blocks:
       - type: text
         text: |
-          Im Kraftwerk treibt eine Turbine einen Generator an. Er liefert Wechselspannung von etwa 20 kV. Ein Trafo hebt sie für die lange Strecke auf 380 kV. Nahe der Stadt senken Trafos sie in Stufen: auf 110 kV, auf 10 kV und im Ortsnetz auf 230 V für die Steckdose. Dabei ist 1 kV (Kilovolt) gleich 1000 V. Die Netze heißen nach ihrer Spannung: Die Fernleitung mit 380 kV ist das Höchstspannungsnetz, das Regionalnetz mit 110 kV das Hochspannungsnetz, das Netz in der Stadt mit 10 kV das Mittelspannungsnetz und das Ortsnetz mit 230 V das Niederspannungsnetz. Die großen Trafos dazwischen stehen in **Umspannwerken**.
+          Im Kraftwerk treibt eine Turbine einen Generator an. Er liefert Wechselspannung von etwa 20 kV. Ein Trafo hebt sie für die lange Strecke auf 380 kV. Nahe der Stadt senken Trafos sie in Stufen: auf 110 kV, auf 10 bis 20 kV und im Ortsnetz auf 230 V für die Steckdose. Dabei ist 1 kV (Kilovolt) gleich 1000 V. Die Netze heißen nach ihrer Spannung: Die Fernleitung mit 380 kV ist das Höchstspannungsnetz, das Regionalnetz mit 110 kV das Hochspannungsnetz, das Netz in der Stadt mit 10 bis 20 kV das Mittelspannungsnetz und das Ortsnetz mit 230 V das Niederspannungsnetz. Die großen Trafos dazwischen stehen in **Umspannwerken**.
       - type: text
         text: |
           Der Grund steht in der Leistung $P = U \cdot I$. Das Kraftwerk gibt eine bestimmte Leistung ab, oft viele Megawatt (1 MW ist eine Million Watt). Bei **hoher Spannung** genügt dafür ein **kleiner Strom**: $I = P : U$. Ein Draht erwärmt sich, wenn Strom durch ihn fließt, und dabei geht Leistung als Wärme verloren. Dieser Verlust wächst mit dem **Quadrat** des Stroms. Halber Strom heißt: nur ein Viertel Verlust. Doppelter Strom heißt: vierfacher Verlust.
@@ -63,9 +63,9 @@ blocks:
           - { left: Generator im Kraftwerk, right: 20 kV }
           - { left: Fernleitung, right: 380 kV }
           - { left: Hochspannungsnetz (Regionalnetz), right: 110 kV }
-          - { left: Mittelspannungsnetz vor dem Trafo in der Straße, right: 10 kV }
+          - { left: Mittelspannungsnetz vor dem Trafo in der Straße, right: 10 bis 20 kV }
           - { left: Steckdose, right: 230 V }
-        explanation: "Die Spannung geht für die Fernleitung hinauf auf 380 kV und kommt in Stufen wieder herunter: 110 kV, 10 kV, 230 V."
+        explanation: "Die Spannung geht für die Fernleitung hinauf auf 380 kV und kommt in Stufen wieder herunter: 110 kV, 10 bis 20 kV, 230 V."
       - type: single-choice
         id: warum-hohe-spannung
         text: Warum überträgt man Strom über weite Strecken mit sehr hoher Spannung?

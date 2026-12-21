@@ -69,7 +69,7 @@ blocks:
           Eine Spule mit 12 Windungen an einer Batterie, Strom 1 A, ohne Eisenkern. Sie hält eine Büroklammer. Mehr Windungen, mehr Strom und ein Eisenkern (dreifache Wirkung) lassen sie mehr Klammern halten, bis zu 12. Die Kompassnadel schlägt mit Strom zur Seite aus, ohne Strom zeigt sie nach Norden. Umpolen der Batterie lässt die Nadel zur anderen Seite ausschlagen.
       - type: text
         text: |
-          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Doppelt so viele Windungen oder doppelt so viel Strom machen ihn doppelt so stark. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. In dieser App gilt: Der Kern macht den Magneten dreimal so stark. Im Versuch wirkt ein Eisenkern oft noch viel stärker. Schaltet man den Strom aus, ist das Feld weg.
+          Ein **Elektromagnet** ist eine Spule, also Draht in vielen Windungen. Die Felder der Windungen addieren sich. Doppelt so viele Windungen bei gleichem Strom oder doppelt so viel Strom bei gleichen Windungen machen ihn doppelt so stark. Steckt ein Eisenkern in der Spule, ordnen sich seine Elementarmagnete (die kleinen Magnete im Eisen aus Kapitel 1), und das Feld wird viel stärker. In dieser App gilt: Der Kern macht den Magneten dreimal so stark. Im Versuch wirkt ein Eisenkern oft noch viel stärker. Schaltet man den Strom aus, ist das Feld weg.
       - type: text
         text: |
           Die Nadel unter der Spule zeigt die Pole: Ihre Spitze, der Nordpol der Nadel, wird vom Südpol der Spule angezogen und schlägt zu ihm hin aus. Ohne Strom bleibt sie in Ruhelage und zeigt nach Norden.
@@ -101,21 +101,21 @@ blocks:
             - { answer: "2", seed: 1 }
       - type: single-choice
         id: batterie-umpolen
-        text: Ein Elektromagnet ohne Eisenkern hält 4 Büroklammern. Du polst die Batterie um und setzt zugleich einen Eisenkern ein. Was ändert sich in dieser App?
+        text: "Zwei gleich gewickelte Elektromagnete ohne Eisenkern: A hat 12 Windungen und 2 A. B hat 24 Windungen und 1 A, und seine Batterie ist andersherum angeschlossen als bei A. Was stimmt?"
         options:
-          - text: Die Pole tauschen die Seiten, er hält 12 Klammern.
+          - text: Beide halten gleich viel, bei B liegen die Pole andersherum.
             correct: true
-            info: Umpolen kehrt den Strom und damit das Feld um. Der Kern macht den Magneten in dieser App dreimal so stark.
-          - text: Die Pole bleiben, wo sie waren, er hält 12 Klammern.
+            info: 12 mal 2 ist so viel wie 24 mal 1, also sind beide gleich stark. Die umgekehrte Batterie kehrt bei B das Feld um.
+          - text: B hält doppelt so viel, die Pole liegen bei beiden gleich.
             correct: false
-            info: Der Kern stimmt. Aber kehrt sich der Strom um, kehrt sich auch das Feld um, und die Pole tauschen die Seiten.
-          - text: Die Pole tauschen die Seiten, er hält 4 Klammern.
+            info: Mehr Windungen allein machen B nicht stärker; B hat dafür nur halb so viel Strom. Und die umgekehrte Batterie tauscht die Pole.
+          - text: A hält doppelt so viel, bei B liegen die Pole andersherum.
             correct: false
-            info: Das Umpolen stimmt. Aber der Eisenkern macht den Magneten stärker; wie viel, steht auf der Seite.
-          - text: Die Pole bleiben, wo sie waren, er hält 4 Klammern.
+            info: Mehr Strom allein macht A nicht stärker; A hat dafür nur halb so viele Windungen.
+          - text: Beide halten gleich viel, die Pole liegen bei beiden gleich.
             correct: false
-            info: "Beides ändert sich: Umpolen tauscht die Pole, der Eisenkern macht den Magneten stärker."
-        explanation: Umpolen kehrt das Feld um, aber nicht seine Stärke. Der Eisenkern macht den Magneten in dieser App dreimal so stark.
+            info: Die Stärke stimmt. Aber die umgekehrte Batterie kehrt den Strom und damit das Feld von B um.
+        explanation: Die Stärke hängt von Windungen mal Strom ab, die Lage der Pole von der Stromrichtung.
       - type: vue-component
         id: pol-aus-nadel
         component: SpuleAufgabe

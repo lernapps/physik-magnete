@@ -36,7 +36,7 @@ blocks:
           Streichst du das Eisen mit einem Pol eines Magneten, drehen sich die Elementarmagnete und liegen dann geordnet in einer Richtung. Dann wirken sie zusammen: An einem Ende liegt ein Nordpol, am anderen ein Südpol. Streichst du mit dem Nordpol, entsteht am Ende, an dem du abhebst, ein Südpol, und am Anfang des Strichs ein Nordpol. Man sagt: Das Eisen ist **magnetisiert**. Streichst du ein zweites Mal, ordnet der neue Strich die Elementarmagnete neu, egal wie sie vorher lagen.
       - type: text
         text: |
-          Hitze, Schläge und Schütteln bringen die Elementarmagnete wieder durcheinander. Der Magnet verliert seine Wirkung: Er ist **entmagnetisiert**. Beim Durchbrechen bleiben die Elementarmagnete geordnet, darum hat jedes Stück zwei Pole.
+          Starke Hitze (Eisen verliert seinen Magnetismus erst, wenn es glüht, bei über 768 °C), kräftige Schläge und Schütteln bringen die Elementarmagnete wieder durcheinander. Der Magnet verliert seine Wirkung: Er ist **entmagnetisiert**. Beim Durchbrechen bleiben die Elementarmagnete geordnet, darum hat jedes Stück zwei Pole.
       - type: note
         title: Merke
         blocks:
@@ -74,7 +74,7 @@ blocks:
           - "Für {{d}} ergibt das am linken Ende: {{e.antwort}}."
       - type: single-choice
         id: heisser-magnet
-        text: Du erhitzt einen magnetisierten Nagel lange in einer Flamme und lässt ihn abkühlen. Dann hältst du ihn an Büroklammern. Was beobachtest du, und wie erklärt es das Modell?
+        text: Du erhitzt einen magnetisierten Nagel in einer heißen Flamme, bis er glüht, und lässt ihn abkühlen. Dann hältst du ihn an Büroklammern. Was beobachtest du, und wie erklärt es das Modell?
         options:
           - text: "Er hält keine mehr: Die Elementarmagnete liegen durcheinander."
             correct: true
@@ -121,5 +121,5 @@ blocks:
             info: Auch dann sieht man sie nicht. Nach dem Modell sind sie in jedem Eisen, magnetisch oder nicht.
           - text: "Nein: Sie sind zu klein, ein besseres Gerät zeigte sie."
             correct: false
-            info: Es liegt nicht an der Größe. Elementarmagnete sind eine Vorstellung, kein Ding, das man fotografieren kann.
+            info: "Mit besonderen Mikroskopen sieht man zwar Bereiche im Eisen, in denen die Magnetwirkung gleich ausgerichtet ist. Pfeile wie im Bild sieht man aber nie: Elementarmagnete sind eine Vorstellung."
         explanation: Elementarmagnete sind ein Modell. Es erklärt, was man beobachtet, aber es ist kein Bild.

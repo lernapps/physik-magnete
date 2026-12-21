@@ -100,9 +100,9 @@ blocks:
         id: generator-gleich
         text: Dein Fahrradlicht hängt an einem Dynamo, einem kleinen Generator. An der Ampel stehst du still, und das Licht geht aus. Warum?
         options:
-          - text: Die Spule dreht sich nicht, das Feld in ihr ändert sich nicht.
+          - text: Der Magnet dreht sich nicht, das Feld in der Spule bleibt gleich.
             correct: true
-            info: Ohne Drehung ändert sich das Feld in der Spule nicht, und es entsteht keine Spannung.
+            info: Im Dynamo dreht das Rad einen Magneten neben einer festen Spule. Steht das Rad, ändert sich das Feld in der Spule nicht, und es entsteht keine Spannung.
           - text: Der Magnet im Dynamo verliert im Stand sein Feld.
             correct: false
             info: Der Magnet behält sein Feld. Es fehlt nur die Änderung des Feldes in der Spule.
@@ -111,5 +111,5 @@ blocks:
             info: Ohne Änderung des Feldes entsteht gar keine Spannung. Und eine Spannung fließt nie, ein Strom fließt.
           - text: Der Dynamo braucht den Fahrtwind, um zu arbeiten.
             correct: false
-            info: Der Wind spielt keine Rolle. Das Rad dreht die Spule oder den Magneten im Dynamo.
+            info: Der Wind spielt keine Rolle. Das Rad dreht den Magneten im Dynamo.
         explanation: Ein Generator macht nur Spannung, solange sich das Feld in seiner Spule ändert, also solange er gedreht wird.

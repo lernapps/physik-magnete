@@ -64,21 +64,21 @@ blocks:
             - { answer: unten, seed: 1 }
       - type: single-choice
         id: kommutator-aufgabe
-        text: Wozu hat ein Elektromotor einen Kommutator?
+        text: Ein Motor mit Kommutator läuft nach dem Einschalten manchmal nicht los, bis man ihn leicht anstößt. Warum?
         options:
-          - text: Er kehrt den Strom in der Schleife um, wenn sie senkrecht steht.
+          - text: "Die Schleife stand senkrecht zum Feld: kein Drehmoment."
             correct: true
-            info: Ohne Umpolen würden die Kräfte die Schleife nach dem senkrechten Stand zurückdrehen.
-          - text: Er schaltet den Strom aus, wenn die Schleife senkrecht steht.
+            info: Senkrecht zum Feld ist der Hebelarm null. Die Kräfte ziehen die Schleife nur auseinander und drehen sie nicht.
+          - text: "Die Batterie braucht Zeit, bis Strom fließen kann."
             correct: false
-            info: Der Strom wird nicht abgeschaltet, sondern umgekehrt. Ohne Strom gäbe es danach keine Kraft mehr.
-          - text: Er kehrt das Feld der Magnete um, wenn die Schleife waagerecht liegt.
+            info: Der Strom fließt sofort. Es fehlt nicht der Strom, sondern das Drehmoment in dieser Stellung.
+          - text: "Der Kommutator schaltet den Strom erst später ein."
             correct: false
-            info: Das Feld kommt von den Magneten und bleibt gleich. Der Kommutator polt nur die Schleife um.
-          - text: Er erhöht die Spannung, wenn die Schleife senkrecht steht.
+            info: Der Kommutator schaltet nichts ein. Er kehrt den Strom um, wenn die Schleife senkrecht steht.
+          - text: "Das Feld der Magnete baut sich erst langsam auf."
             correct: false
-            info: Der Kommutator verändert die Spannung nicht. Er polt nur die Schleife um.
-        explanation: Der Kommutator kehrt den Strom immer dann um, wenn die Schleife senkrecht zum Feld steht. So treiben die Kräfte weiter in dieselbe Richtung.
+            info: Dauermagnete haben ihr Feld immer. Es liegt an der Stellung der Schleife.
+        explanation: Steht die Schleife senkrecht zum Feld, ist das Drehmoment null. Ein kleiner Anstoß bringt sie aus dieser Stellung, danach treiben die Kräfte sie weiter.
       - type: single-choice
         id: batterie-und-feld
         text: Du polst die Batterie eines Motors um und drehst zugleich die Magnete um, sodass Nordpol und Südpol die Seiten tauschen. Wie dreht sich der Motor?
