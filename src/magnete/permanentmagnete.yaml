@@ -96,19 +96,19 @@ blocks:
         id: gegenstaende-sortieren
         text: Du hast zwei silbern glänzende Löffel. Löffel A bleibt an einem Magneten hängen, Löffel B nicht. Was kannst du sicher sagen?
         options:
-          - text: A enthält Eisen, Nickel oder Kobalt, B nicht.
+          - text: A ist magnetisierbar, B zieht der Magnet kaum an.
             correct: true
-            info: Ein Magnet zieht nur Stoffe mit Eisen, Nickel oder Kobalt an. Ob A selbst ein Magnet ist, zeigt erst ein Versuch mit beiden Polen.
-          - text: A ist selbst ein Magnet, B nicht.
+            info: Mehr zeigt der Versuch nicht. Ob A selbst ein Magnet ist, zeigt erst ein Versuch mit beiden Polen. B kann auch ein Edelstahl sein, der Eisen enthält und kaum angezogen wird.
+          - text: A ist selbst ein Magnet, B ist kein Magnet.
             correct: false
             info: Anziehen beweist keinen Magneten. Auch Eisen ohne Magnetismus wird angezogen. Erst Abstoßen würde es zeigen.
-          - text: B ist selbst ein Magnet, A nicht.
+          - text: B ist selbst ein Magnet, A ist kein Magnet.
             correct: false
             info: B wird gar nicht angezogen. Ein Magnet aber wirkt auf einen anderen Magneten immer.
-          - text: A und B sind aus demselben Metall.
+          - text: A enthält Eisen, B enthält gar kein Eisen.
             correct: false
-            info: Dann würden sich beide gleich verhalten. Wie Löffel aussehen, sagt nichts darüber, ob Eisen in ihnen steckt.
-        explanation: Wird ein Gegenstand angezogen, steckt Eisen, Nickel oder Kobalt in ihm. Ob er selbst ein Magnet ist, zeigt erst das Abstoßen.
+            info: Das ist zu sicher. Manche Edelstähle, etwa bei Besteck, enthalten Eisen und werden trotzdem kaum angezogen.
+        explanation: Wird ein Gegenstand angezogen, ist er magnetisierbar. Ob er selbst ein Magnet ist, zeigt erst das Abstoßen. Wird er nicht angezogen, kann er trotzdem Eisen enthalten, etwa als Edelstahl.
       - type: single-choice
         id: magnet-zerbrechen
         text: Du brichst einen Stabmagneten in der Mitte durch und legst die Stücke wieder so aneinander wie vorher. Danach drehst du das rechte Stück um und legst es wieder an. Was geschieht jeweils an der Bruchstelle?
