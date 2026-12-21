@@ -41,7 +41,7 @@ const deutlich = (a: number, b: number): boolean => a > b * 1.1 + 0.05;
 
 export function generate(seed: number, _props?: Props): Task {
   const next = zufall(seed);
-  for (let versuch = 0; versuch < 800; versuch++) {
+  for (let versuch = 0; versuch < 5000; versuch++) {
     const laeufe: Lauf[] = Array.from({ length: 4 }, () => ({
       windungen: wahl(next, WINDUNGEN),
       staerke: wahl(next, [1, 2]),
@@ -62,13 +62,32 @@ export function generate(seed: number, _props?: Props): Task {
     const naiv = betraege.indexOf(gross);
     if (naiv === richtig || laeufe[naiv]?.voran !== "Südpol") continue;
     if (!deutlich(gross, hoechst) && gross <= hoechst) continue;
+    // auch die Faustregeln „meiste Windungen“, „stärkster Magnet“, „am schnellsten“, „am langsamsten“ treffen nicht
+    // (bei Gleichstand zählen alle Besten)
+    const besten = (f: (l: Lauf) => number): number[] => {
+      const v = laeufe.map(f);
+      const m = Math.max(...v);
+      return v.flatMap((x, i) => (x === m ? [i] : []));
+    };
+    const regeln = [
+      besten((l) => l.windungen),
+      besten((l) => l.staerke),
+      besten((l) => (l.dauer > 0 ? -l.dauer : -Infinity)),
+      besten((l) => l.dauer),
+    ];
+    if (regeln.some((r) => r.includes(richtig))) continue;
+    // die Lösung gleich oft auf jedem Platz: die Aufbauten werden im Kreis verschoben
+    const n = seed - 1;
+    const ziel = (n + Math.floor(n / 4)) % 4;
+    const schub = (ziel - richtig + 4) % 4;
+    const dreh = <T>(liste: T[]): T[] => liste.map((_, i) => liste[(i - schub + 4) % 4] as T);
     return {
       art: "ausschlag",
-      laeufe,
+      laeufe: dreh(laeufe),
       optionen: laeufe.map((_, i) => ({ id: String(i), text: `Aufbau ${BUCHSTABEN[i]}` })),
-      richtig: String(richtig),
-      naiv: String(naiv),
-      spitzen: rechts.map((x) => Math.round(x * 10) / 10),
+      richtig: String(ziel),
+      naiv: String((naiv + schub) % 4),
+      spitzen: dreh(rechts).map((x) => Math.round(x * 10) / 10),
       daten: {},
     };
   }
@@ -93,8 +112,14 @@ export function generate(seed: number, _props?: Props): Task {
 export const check = (task: Task, answer: Answer): boolean => answer === task.richtig;
 export const solution = (task: Task): Answer => task.richtig;
 export const wrong = (task: Task): Answer => task.naiv;
-/** Der Mensch ohne die Seite: der größte Ausschlag gehört dem Aufbau mit dem größten Betrag, ob links oder rechts. */
-export const naiv = (task: Task): Answer => task.naiv;
+/**
+ * Der Mensch, der die Seite halb kennt, nur aus der Zeichnung: der größte Ausschlag gehört dem Aufbau mit dem größten
+ * Betrag, ob links oder rechts (der Pol, der voranfährt, wird übersehen).
+ */
+export function naiv(task: Task): Answer {
+  const b = task.laeufe.map(betrag);
+  return String(b.indexOf(Math.max(...b)));
+}
 
 const FEHLER = [
   {

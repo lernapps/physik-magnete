@@ -52,23 +52,31 @@ const pfeil = computed(() => {
   return { linie: `M${CX} ${CY}L${x1} ${y1}`, kopf };
 });
 
-// kurve: 330 mal 210; 2 s auf 280 Pixeln, ±4 V auf ±70 Pixeln
+// kurve: 330 mal 236; die Zeitachse (1, 2 oder 4 s) auf 280 Pixeln, ±4 V auf ±70 Pixeln
 const X0 = 38;
-const BX = 140;
+const BREIT = 280;
 const YM = 112;
 const BY = 17.5;
+const BX = computed(() => BREIT / task.value.dauer);
 const kurve = computed(() => {
   const t = task.value;
   let d = "";
-  for (let k = 0; k <= 200; k++) {
-    const z = k * 0.01;
-    d += `${k === 0 ? "M" : "L"}${(X0 + z * BX).toFixed(1)} ${(YM - kurvenWert(t, z) * BY).toFixed(1)}`;
+  for (let k = 0; k <= 240; k++) {
+    const z = (k / 240) * t.dauer;
+    d += `${k === 0 ? "M" : "L"}${(X0 + z * BX.value).toFixed(1)} ${(YM - kurvenWert(t, z) * BY).toFixed(1)}`;
   }
   return d;
 });
+// vier gleiche Abschnitte der Zeitachse, beschriftet unter dem Bild
+const zeitmarken = computed(() =>
+  [0, 1, 2, 3, 4].map((k) => ({
+    x: X0 + (k * BREIT) / 4,
+    t: String((k * task.value.dauer) / 4).replace(".", ","),
+  })),
+);
 const umdrehungsmarken = computed(() => {
   const t = Number(task.value.daten["umdrehung"]);
-  return Array.from({ length: Math.floor(2 / t + 1e-9) + 1 }, (_, k) => X0 + k * t * BX);
+  return Array.from({ length: Math.floor(task.value.dauer / t + 1e-9) + 1 }, (_, k) => X0 + k * t * BX.value);
 });
 const geraet = computed(() =>
   task.value.umpoler === "ringe" ? "Generator mit Schleifringen" : "Generator mit Kommutator",
@@ -106,32 +114,31 @@ const geraet = computed(() =>
       <text x="12" y="202" class="beschr">Punkt: Strom auf dich zu. Kreuz: Strom von dir weg.</text>
     </svg>
 
-    <svg v-else viewBox="0 0 330 210" role="img" :aria-label="`${geraet}: Kurve der Spannung über der Zeit.`">
-      <rect x="0" y="0" width="330" height="210" class="grund" />
+    <svg v-else viewBox="0 0 330 236" role="img" :aria-label="`${geraet}: Kurve der Spannung über der Zeit.`">
+      <rect x="0" y="0" width="330" height="236" class="grund" />
       <text x="12" y="16" class="titel">{{ geraet }}</text>
-      <path :d="`M${X0} ${YM}H${X0 + 2 * BX + 6}M${X0} ${YM - 76}V${YM + 76}`" class="achse" />
-      <g v-for="k in 5" :key="k">
-        <path :d="`M${X0 + (k - 1) * 0.5 * BX} ${YM - 3}V${YM + 3}`" class="achse" />
-        <text :x="X0 + (k - 1) * 0.5 * BX" :y="YM + 17" text-anchor="middle" class="beschr">
-          {{ ["0", "0,5", "1", "1,5", "2"][k - 1] }}
-        </text>
-      </g>
-      <text :x="X0 + 2 * BX + 2" :y="YM + 32" text-anchor="end" class="beschr">Zeit in s</text>
+      <text x="44" y="34" class="beschr">Spannung in V</text>
+      <!-- senkrechte Hilfslinien je Abschnitt der Zeitachse, die Zahlen darunter, außerhalb der Kurve -->
+      <path v-for="(m, k) in zeitmarken" :key="`h${k}`" :d="`M${m.x} ${YM - 72}V${YM + 76}`" class="hilfslinie" />
+      <path :d="`M${X0} ${YM}H${X0 + BREIT + 6}M${X0} ${YM - 76}V${YM + 76}`" class="achse" />
+      <text v-for="(m, k) in zeitmarken" :key="`t${k}`" :x="m.x" :y="YM + 92" text-anchor="middle" class="beschr">
+        {{ m.t }}
+      </text>
+      <text :x="X0 + BREIT + 2" y="228" text-anchor="end" class="beschr">Zeit in s</text>
       <text x="32" :y="YM - 70 + 4" text-anchor="end" class="beschr">4</text>
       <text x="32" :y="YM + 70 + 4" text-anchor="end" class="beschr">−4</text>
       <text x="32" :y="YM + 4" text-anchor="end" class="beschr">0</text>
-      <text x="12" y="33" class="beschr">Spannung in V</text>
       <path :d="kurve" class="kurve" />
       <g v-if="aufgedeckt">
         <path v-for="(x, k) in umdrehungsmarken" :key="k" :d="`M${x} ${YM - 76}V${YM + 76}`" class="marke" />
-        <text :x="X0 + (Number(task.daten['umdrehung']) * BX) / 2" :y="YM + 94" text-anchor="middle" class="beschr">
+        <text :x="X0 + (Number(task.daten['umdrehung']) * BX) / 2" y="228" text-anchor="middle" class="beschr">
           eine Umdrehung
         </text>
       </g>
     </svg>
 
     <fieldset>
-      <legend>{{ frage }}</legend>
+      <legend>{{ task.frage ?? frage }}</legend>
       <label v-for="o in task.optionen" :key="o.id" class="option">
         <input type="radio" :name="name" :value="o.id" :checked="gewaehlt === o.id" @change="waehle(o.id)" />
         <span>{{ o.text }}</span>
@@ -208,6 +215,11 @@ svg {
   font:
     700 13px system-ui,
     sans-serif;
+}
+.hilfslinie {
+  stroke: var(--page-border);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
 }
 .achse {
   stroke: var(--page-text);

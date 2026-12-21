@@ -349,6 +349,128 @@ export function feldlinie(a: Aufbau, start: Vek, grenze: Vek, schritt = 0.12, ma
   return [...lauf(-1).reverse(), start, ...vor];
 }
 
+/** Eine Feldlinie nur in Richtung des Feldes, bis `stopp` sie beendet, sie das Bild verlässt oder zu lang wird. */
+function vorwaerts(a: Aufbau, start: Vek, grenze: Vek, stopp: (p: Vek, k: number) => boolean, schritt = 0.08): Vek[] {
+  const punkte: Vek[] = [start];
+  let p = start;
+  for (let k = 0; k < 400; k++) {
+    const r = (q: Vek): Vek => {
+      const b = feld(a, q);
+      const l = betrag(b) || 1;
+      return { x: b.x / l, y: b.y / l };
+    };
+    const k1 = r(p);
+    const k2 = r({ x: p.x + (k1.x * schritt) / 2, y: p.y + (k1.y * schritt) / 2 });
+    p = { x: p.x + k2.x * schritt, y: p.y + k2.y * schritt };
+    if (Math.abs(p.x) > grenze.x || Math.abs(p.y) > grenze.y) {
+      punkte.push(p);
+      break;
+    }
+    if (stopp(p, k)) break;
+    punkte.push(p);
+  }
+  return punkte;
+}
+
+/** Ein Kreis aus Punkten um (x, y); gegen den Uhrzeigersinn, wenn `links` wahr ist. */
+const kreis = (x: number, y: number, r: number, links: boolean): Vek[] =>
+  Array.from({ length: 49 }, (_, k) => {
+    const w = ((links ? k : -k) / 48) * 2 * Math.PI;
+    return { x: x + r * Math.cos(w), y: y + r * Math.sin(w) };
+  });
+
+/**
+ * Die Feldlinien, die ein Bild zeigt, jede als Punktfolge in Richtung des Feldes:
+ * Stab und Hufeisen: außen vom Nordpol zum Südpol, die Linien beginnen rund um den Nordpol und enden am Körper.
+ * Spule: innen gerade vom Südpol zum Nordpol, außen vom Nordpol zurück zum Südpol. Erde: außen vom magnetischen
+ * Nordpol (im Süden) zum magnetischen Südpol (im Norden), bis zur Oberfläche. Draht: Kreise, nur das Feld des Drahts,
+ * ohne das Erdfeld (das Bild sagt es).
+ */
+export function feldlinienBild(a: Aufbau, grenze: Vek): Vek[][] {
+  const ohneErde: Aufbau = { ...a, hintergrund: undefined };
+  if (a.quelle === "leiter") {
+    const liste: Vek[][] = [];
+    for (const d of a.draehte)
+      if (d.i !== 0)
+        for (const r of [0.6, 1.1, 1.7])
+          if (Math.abs(d.x) + r < grenze.x && Math.abs(d.y) + r < grenze.y) liste.push(kreis(d.x, d.y, r, d.i > 0));
+    return liste;
+  }
+  const n = a.nord;
+  const s = a.sued;
+  if (n === undefined || s === undefined) return [];
+  if (a.quelle === "erde") {
+    const r = (a.kugel ?? 1.3) + 0.04;
+    const innen = (p: Vek, k: number): boolean => k > 3 && Math.hypot(p.x, p.y) < r;
+    // Startpunkte auf der Oberfläche um den magnetischen Nordpol (unten), links und rechts gleich
+    return [22, 40, 58, 76].flatMap((g) =>
+      [-1, 1].map((seite) => {
+        const w = (g * Math.PI) / 180;
+        return vorwaerts(ohneErde, { x: seite * r * Math.sin(w), y: -r * Math.cos(w) }, grenze, innen);
+      }),
+    );
+  }
+  const l = Math.hypot(n.x - s.x, n.y - s.y) || 1;
+  const d = { x: (n.x - s.x) / l, y: (n.y - s.y) / l };
+  const e = { x: -d.y, y: d.x };
+  const nahSued = (p: Vek): boolean => Math.hypot(p.x - s.x, p.y - s.y) < 0.25;
+  if (a.quelle === "spule") {
+    const m = { x: (n.x + s.x) / 2, y: (n.y + s.y) / 2 };
+    const h = l / 2;
+    const r = (a.ringe[0]?.r ?? 0.7) + 0.08;
+    const imRohr = (p: Vek): boolean => {
+      const u = (p.x - m.x) * d.x + (p.y - m.y) * d.y;
+      const v = (p.x - m.x) * e.x + (p.y - m.y) * e.y;
+      return Math.abs(u) < h && Math.abs(v) < r;
+    };
+    const liste: Vek[][] = [];
+    for (const o of [-0.6, -0.4, -0.2, 0.2, 0.4, 0.6]) {
+      const a0 = { x: m.x - h * d.x + o * e.x, y: m.y - h * d.y + o * e.y };
+      const a1 = { x: m.x + h * d.x + o * e.x, y: m.y + h * d.y + o * e.y };
+      // innen gerade, dann außen vom Nordpol zurück zum Südpol
+      const aussen = vorwaerts(ohneErde, a1, grenze, (p, k) => k > 3 && imRohr(p));
+      const ende = aussen[aussen.length - 1] as Vek;
+      // endet die Linie am Südpol-Ende der Spule, schließt sie sich dort
+      const zurueck = Math.hypot(ende.x - a0.x, ende.y - a0.y) < 0.7 ? [a0] : [];
+      liste.push([a0, ...aussen, ...zurueck]);
+    }
+    return liste;
+  }
+  // Stab und Hufeisen: Startpunkte vor der Stirnseite des Nordpols und neben seinem Ende, außerhalb des Körpers
+  const nk = a.koerper.find((k) => k.nord === 1);
+  const aus = nk === undefined ? d : { x: nk.nx, y: nk.ny };
+  const quer = { x: -aus.y, y: aus.x };
+  const starts: Vek[] = [];
+  for (const g of [-40, -12, 12, 40]) {
+    const w = (g * Math.PI) / 180;
+    starts.push({
+      x: n.x + 0.5 * (Math.cos(w) * aus.x + Math.sin(w) * quer.x),
+      y: n.y + 0.5 * (Math.cos(w) * aus.y + Math.sin(w) * quer.y),
+    });
+  }
+  if (a.quelle === "hufeisen") {
+    // neben dem Nordschenkel: innen (zur Lücke, quer) und außen
+    for (const t of [0.45, 1.0, 1.55])
+      starts.push({ x: n.x - t * aus.x + 0.5 * quer.x, y: n.y - t * aus.y + 0.5 * quer.y });
+    for (const t of [0.45, 1.1]) starts.push({ x: n.x - t * aus.x - 0.5 * quer.x, y: n.y - t * aus.y - 0.5 * quer.y });
+  } else {
+    // neben der Nordhälfte des Stabs, auf beiden Seiten: diese Linien kehren im Bild zum Südpol zurück
+    const k = a.koerper[0];
+    const b = (k?.b ?? 0.45) + 0.3;
+    const h = l / 2;
+    const m = { x: (n.x + s.x) / 2, y: (n.y + s.y) / 2 };
+    for (const t of [0.5, 0.75, 0.95])
+      for (const seite of [-1, 1])
+        starts.push({ x: m.x + t * h * d.x + seite * b * e.x, y: m.y + t * h * d.y + seite * b * e.y });
+  }
+  const liste: Vek[][] = [];
+  for (const start of starts) {
+    if (imKoerper(a, start, 0.02)) continue;
+    liste.push(vorwaerts(ohneErde, start, grenze, (p) => imKoerper(a, p, 0.02) || nahSued(p)));
+  }
+  return liste;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // Zufall (deterministisch je Nummer)
 

@@ -75,9 +75,9 @@ blocks:
           frage: In welche Richtung fließt der Strom in jedem der beiden Drähte?
         examples:
           accepted:
-            - { answer: "+-", seed: 2 }
+            - { answer: "0+", seed: 2 }
           rejected:
-            - { answer: "-+", seed: 2 }
+            - { answer: "0-", seed: 2 }
       - type: vue-component
         id: staerkster-magnet
         component: SpuleAufgabe
@@ -86,9 +86,9 @@ blocks:
           frage: Welcher Elektromagnet hält die meisten Büroklammern?
         examples:
           accepted:
-            - { answer: "2", seed: 1 }
+            - { answer: "3", seed: 1 }
           rejected:
-            - { answer: "0", seed: 1 }
+            - { answer: "2", seed: 1 }
       - type: single-choice
         id: batterie-umpolen
         text: Du polst die Batterie eines Elektromagneten um. Alles andere bleibt gleich. Was ändert sich?
@@ -114,9 +114,9 @@ blocks:
           frage: Wo liegt der Nordpol der Spule?
         examples:
           accepted:
-            - { answer: keiner, seed: 5 }
+            - { answer: "rechts|keiner", seed: 5 }
           rejected:
-            - { answer: links, seed: 5 }
+            - { answer: "links|keiner", seed: 5 }
       - type: true-false
         id: feldlinien-um-draht
         text: Die Feldlinien um einen geraden Draht, durch den Strom fließt, verlaufen entlang des Drahtes, parallel zu ihm.

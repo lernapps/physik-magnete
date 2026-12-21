@@ -55,9 +55,9 @@ blocks:
           frage: Ein Magnet liegt unter der Abdeckung. Auf welcher Seite liegt sein Nordpol?
         examples:
           accepted:
-            - { answer: oben, seed: 3 }
+            - { answer: links, seed: 3 }
           rejected:
-            - { answer: unten, seed: 3 }
+            - { answer: rechts, seed: 3 }
       - type: single-choice
         id: spitze-zum-nordpol
         text: "Eine Mitschülerin sagt: „Die Spitze der Nadel zeigt auf den Nordpol des Magneten. Darum liegt der Nordpol dort, wohin die Spitzen zeigen.“ Was stimmt?"

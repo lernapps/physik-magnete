@@ -85,13 +85,31 @@ const SEITEN: { id: Richtung; x: number; y: number; text: string }[] = [
   { id: "links", x: -3, y: 1, text: "links" },
 ];
 
+/** Naiver Löser für pol: die Seite, zu der die Nadelspitze am deutlichsten hinzeigt, ist der Nordpol. */
+function naivPol(a: Aufbau): Richtung {
+  let beste = SEITEN[0] as (typeof SEITEN)[number];
+  let bestWert = -Infinity;
+  for (const s of SEITEN) {
+    const w = (nadelWinkel(a, s) * Math.PI) / 180;
+    const nach = -(Math.cos(w) * s.x + Math.sin(w) * s.y); // Spitze zeigt zur Mitte
+    if (nach > bestWert) {
+      bestWert = nach;
+      beste = s;
+    }
+  }
+  return beste.id;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // pol: ein Magnet unter einer Abdeckung, rundherum Nadeln; auf welcher Seite liegt der Nordpol?
 
 function pol(seed: number, ohneSpule = false): Task {
   const next = zufall(seed);
-  const winkel = 90 * Math.floor(next() * 4);
+  const n0 = seed - 1;
+  // der Nordpol liegt gleich oft auf jeder Seite (rechts, oben, links, unten), nach der Nummer verteilt
+  const seite = (n0 + Math.floor(n0 / 4) + Math.floor(n0 / 16)) % 4;
   const umgekehrt = next() < 0.5;
+  const winkel = (90 * seite + (umgekehrt ? 180 : 0)) % 360;
   const verschiebung = [-0.4, 0, 0.4];
   // gut jede dritte Aufgabe versteckt eine Spule mit Strom statt eines Stabmagneten
   const wuerfel = next();
@@ -112,23 +130,13 @@ function pol(seed: number, ohneSpule = false): Task {
   const a = aufbauVon(bild);
   const n = a.nord as Vek;
   const richtig = richtungVon((Math.atan2(n.y - (bild.mitteY ?? 0), n.x - (bild.mitteX ?? 0)) * 180) / Math.PI);
-  // naiver Löser: die Seite, zu der die Nadelspitze hinzeigt, ist der Nordpol
-  let beste = SEITEN[0] as (typeof SEITEN)[number];
-  let bestWert = -Infinity;
-  for (const s of SEITEN) {
-    const w = (nadelWinkel(a, s) * Math.PI) / 180;
-    const nach = -(Math.cos(w) * s.x + Math.sin(w) * s.y); // Spitze zeigt zur Mitte
-    if (nach > bestWert) {
-      bestWert = nach;
-      beste = s;
-    }
-  }
+
   return {
     art: "pol",
     bild,
     optionen: SEITEN.map((s) => ({ id: s.id, text: `Der Nordpol liegt ${s.text}.` })),
     richtig,
-    naiv: beste.id,
+    naiv: naivPol(a),
     daten: Object.fromEntries(SEITEN.map((s) => [s.id, richtungVon(nadelWinkel(a, s))])),
   };
 }
@@ -165,22 +173,37 @@ function nadel(seed: number, planet = false): Task {
   let p: Vek = { x: 3, y: 2 };
   let richtig: Richtung = "rechts";
   let naiv: Richtung = "links";
-  for (let versuch = 0; versuch < 400; versuch++) {
-    const q = { x: Math.round((next() * 9 - 4.5) * 2) / 2, y: Math.round((next() * 5.4 - 2.7) * 2) / 2 };
+  // alle Stellen sammeln, die taugen; auf der Erde danach eine Richtung je Nummer reihum wählen, damit jede gleich oft
+  // vorkommt
+  const kandidaten: { q: Vek; r: Richtung; z: Richtung }[] = [];
+  // die Erde ist immer gleich: ihre Stellen kommen aus einem festen Raster (einmal gerechnet), die Magnete aus Zufall
+  const raster: Vek[] = [];
+  if (planet) for (let ix = -9; ix <= 9; ix++) for (let iy = -5; iy <= 5; iy++) raster.push({ x: ix / 2, y: iy / 2 });
+  for (let versuch = 0; versuch < (planet ? raster.length : 400); versuch++) {
+    const q = planet
+      ? (raster[versuch] as Vek)
+      : { x: Math.round((next() * 9 - 4.5) * 2) / 2, y: Math.round((next() * 5.4 - 2.7) * 2) / 2 };
     if (planet ? Math.hypot(q.x, q.y) < (a.kugel ?? 0) + 0.8 : imKoerper(a, q, 0.9)) continue;
     if (betrag(feld(a, q)) < 0.05 * bez) continue;
-    // auf der Erde: weder genau am Äquator (dort zeigt die Nadel nach oben) noch über den Beschriftungen der Pole
-    if (planet && (Math.abs(q.y) < 1 || (Math.abs(q.x) < 2.4 && Math.abs(q.y) > 1.2))) continue;
+    // auf der Erde: weder genau am Äquator (dort zeigt die Nadel nach oben) noch auf den Beschriftungen der Pole
+    if (planet && (Math.abs(q.y) < 1 || (Math.abs(q.x) < 3.3 && Math.abs(q.y) > 0.8 && Math.abs(q.y) < 2.4))) continue;
     const w = nadelWinkel(a, q);
     if (abstandZurMitte(w) > 11) continue;
     const r = richtungVon(w);
     // Mensch ohne die Seite: am Magneten zeigt die Spitze zum Nordpol, auf der Erde nach Norden (oben)
     const z: Richtung = planet ? "oben" : richtungVon((Math.atan2(n.y - q.y, n.x - q.x) * 180) / Math.PI);
     if (r === z) continue;
-    p = q;
-    richtig = r;
-    naiv = z;
-    break;
+    kandidaten.push({ q, r, z });
+    if (!planet) break;
+  }
+  const gruppen = [...new Set(kandidaten.map((c) => c.r))].sort();
+  const n0 = seed - 1;
+  const gruppe = kandidaten.filter((c) => c.r === gruppen[(n0 + Math.floor(n0 / 5)) % Math.max(1, gruppen.length)]);
+  const gewaehlt = planet ? gruppe[Math.floor(next() * gruppe.length)] : kandidaten[0];
+  if (gewaehlt !== undefined) {
+    p = gewaehlt.q;
+    richtig = gewaehlt.r;
+    naiv = gewaehlt.z;
   }
   // Rückfall, falls keine Stelle taugte: der Schlüssel kommt trotzdem aus der Rechnung
   richtig = richtungVon(nadelWinkel(a, p));
@@ -189,7 +212,16 @@ function nadel(seed: number, planet = false): Task {
   const uebrig = RICHTUNGEN.filter((r) => r !== richtig && r !== naiv && r !== gegen);
   const vier = new Set<Richtung>([richtig, naiv, gegen]);
   while (vier.size < 4) vier.add(wahl(next, uebrig));
-  const optionen = mischen(next, [...vier]).map((r) => ({ id: r, text: `Nach ${r}` }));
+  // die Lösung gleich oft auf jedem Platz
+  const platz = (n0 + Math.floor(n0 / 4)) % 4;
+  const falsche = mischen(
+    next,
+    [...vier].filter((r) => r !== richtig),
+  );
+  const optionen = [...falsche.slice(0, platz), richtig, ...falsche.slice(platz)].map((r) => ({
+    id: r,
+    text: `Nach ${r}`,
+  }));
   return {
     art: planet ? "erde" : "nadel",
     bild: { ...bild, punktX: p.x, punktY: p.y },
@@ -203,18 +235,35 @@ function nadel(seed: number, planet = false): Task {
 // ---------------------------------------------------------------------------------------------------------------
 // strom: zwei Drähte senkrecht zum Bild, rundherum Nadeln; wie fließt der Strom in jedem?
 
-const STROM = [
-  { id: "++", text: "Draht 1 aus dem Bild, Draht 2 aus dem Bild" },
-  { id: "+-", text: "Draht 1 aus dem Bild, Draht 2 in das Bild" },
-  { id: "-+", text: "Draht 1 in das Bild, Draht 2 aus dem Bild" },
-  { id: "--", text: "Draht 1 in das Bild, Draht 2 in das Bild" },
-] as const;
-const dreh = (id: string): string => id.replace(/[+-]/g, (c) => (c === "+" ? "-" : "+"));
+// Je Draht: aus dem Bild (+), in das Bild (−) oder kein Strom (0); nie beide ohne Strom
+const DRAHT_TEXT: Record<string, string> = { "+": "aus dem Bild", "-": "in das Bild", "0": "kein Strom" };
+const STROM_FAELLE = ["+-", "0+", "--", "+0", "-+", "0-", "++", "-0"] as const;
+const stromText = (id: string): string =>
+  `Draht 1 ${DRAHT_TEXT[id[0] as string] as string}, Draht 2 ${DRAHT_TEXT[id[1] as string] as string}`.replace(
+    /Draht (\d) kein Strom/g,
+    "Draht $1 ohne Strom",
+  );
+const vzVon = (c: string | undefined): number => (c === "+" ? 1 : c === "-" ? -1 : 0);
+/** Die Stelle, an der die Nadel über Draht 1 und über Draht 2 steht. */
+const UEBER = [
+  { x: -2, y: 1 },
+  { x: 2, y: 1 },
+];
+
+/** Der Mensch ohne die Seite: Laufen die Nadeln über dem Draht nach rechts (im Uhrzeigersinn), kommt der Strom aus dem Bild. */
+const stromNaiv = (a: Aufbau): string =>
+  UEBER.map((p, k) => {
+    const d = a.draehte[k];
+    // ohne Strom laufen die Nadeln nicht um den Draht; das sieht man
+    if (d === undefined || d.i === 0) return "0";
+    const w = nadelWinkel(a, p);
+    return Math.cos((w * Math.PI) / 180) > 0 ? "+" : "-";
+  }).join("");
 
 function strom(seed: number): Task {
   const next = zufall(seed);
-  const richtig = wahl(next, STROM).id as string;
-  const vz = (c: string | undefined): number => (c === "+" ? 1 : -1);
+  const n = seed - 1;
+  const richtig = STROM_FAELLE[(n + Math.floor(n / 8) * 3) % 8] as string;
   const bild: Bild = {
     name: "Zwei Drähte stehen senkrecht zum Bild, Draht 1 links und Draht 2 rechts. Rundherum stehen Kompassnadeln.",
     quelle: "leiter",
@@ -222,18 +271,27 @@ function strom(seed: number): Task {
     umgekehrt: false,
     darstellung: "nadeln",
     abdecken: false,
-    stromLinks: vz(richtig[0]),
-    strom: vz(richtig[1]),
+    stromLinks: vzVon(richtig[0]),
+    strom: vzVon(richtig[1]),
     hintergrund: true,
   };
   const a = aufbauVon(bild);
+  const naiv = stromNaiv(a);
+  // vier Optionen: die Lösung, der naive Fehler und zwei weitere Fälle; die Lösung an wechselnder Stelle
+  const andere = mischen(
+    next,
+    STROM_FAELLE.filter((f) => f !== richtig && f !== naiv),
+  );
+  const drei = [naiv, ...andere].filter((f, k, l) => f !== richtig && l.indexOf(f) === k).slice(0, 3);
+  const platz = (n + Math.floor(n / 4)) % 4;
+  const ids = [...drei.slice(0, platz), richtig, ...drei.slice(platz)];
   return {
     art: "strom",
     bild,
-    optionen: mischen(next, STROM).map((s) => ({ id: s.id, text: s.text })),
+    optionen: ids.map((id) => ({ id, text: stromText(id) })),
     richtig,
-    naiv: dreh(richtig),
-    daten: { oben1: richtungVon(nadelWinkel(a, { x: -2, y: 1 })), oben2: richtungVon(nadelWinkel(a, { x: 2, y: 1 })) },
+    naiv,
+    daten: Object.fromEntries(UEBER.map((p, k) => [`oben${k + 1}`, richtungVon(nadelWinkel(a, p))])),
   };
 }
 
@@ -259,8 +317,21 @@ export const solution = (task: Task): Answer => task.richtig;
 /** Eine falsche Antwort: die des naiven Lösers. */
 export const wrong = (task: Task): Answer => task.naiv;
 
-/** Die Antwort eines Menschen mit einer Alltagsregel, ohne die Seite: die Nadelspitze zeigt zum Nordpol, der Umlaufsinn des Stroms folgt der Nadel. */
-export const naiv = (task: Task): Answer => task.naiv;
+/**
+ * Die Antwort eines Menschen mit einer Alltagsregel, ohne die Seite, nur aus der Zeichnung: pol, die Nadelspitzen
+ * zeigen zum Nordpol; nadel, die Spitze zeigt zum Nordpol des Magneten; erde, die Spitze zeigt nach Norden (oben);
+ * strom, laufen die Nadeln über dem Draht nach rechts, kommt der Strom aus dem Bild.
+ */
+export function naiv(task: Task): Answer {
+  const a = aufbauDerAufgabe(task);
+  if (task.art === "strom") return stromNaiv(a);
+  if (task.art === "pol") return naivPol(a);
+  if (task.art === "erde") return "oben";
+  const n = a.nord as Vek;
+  const px = task.bild.punktX ?? 0;
+  const py = task.bild.punktY ?? 0;
+  return richtungVon((Math.atan2(n.y - py, n.x - px) * 180) / Math.PI);
+}
 
 interface Fehler {
   art: Art;
@@ -295,18 +366,8 @@ const FEHLER: Fehler[] = [
   },
   {
     art: "strom",
-    text: "Den Umlaufsinn der Nadeln mit der Stromrichtung verwechselt: beide Drähte verkehrt herum.",
+    text: "Den Umlaufsinn der Nadeln falsch herum mit der Stromrichtung verbunden (Uhrzeigersinn für „aus dem Bild“).",
     antwort: (t) => t.naiv,
-  },
-  {
-    art: "strom",
-    text: "Nur Draht 1 richtig gelesen, bei Draht 2 den Umlaufsinn verwechselt.",
-    antwort: (t) => t.richtig[0] + (t.richtig[1] === "+" ? "-" : "+"),
-  },
-  {
-    art: "strom",
-    text: "Nur Draht 2 richtig gelesen, bei Draht 1 den Umlaufsinn verwechselt.",
-    antwort: (t) => (t.richtig[0] === "+" ? "-" : "+") + t.richtig[1],
   },
 ];
 
@@ -332,8 +393,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
           : "Zeichne die Feldlinie, die durch den Punkt P läuft: Sie verläuft außen vom Nordpol zum Südpol. Die Spitze zeigt in die Richtung, in die sich die Linie dort bewegt.";
     default:
       return treffer === 0
-        ? "Du hast beide Drähte verkehrt herum gelesen. Der Strom liegt nicht in Richtung der Nadelspitzen. Er steht senkrecht zum Bild. Lege den Daumen der rechten Hand in die Stromrichtung: Die Finger zeigen dann, wie die Nadelspitzen umlaufen."
-        : "Prüfe jeden Draht einzeln: Wie laufen die Nadelspitzen direkt um ihn herum, im Uhrzeigersinn oder dagegen? Die Rechte-Hand-Regel verbindet den Umlaufsinn mit der Stromrichtung.";
+        ? "Du hast den Umlauf der Nadeln falsch herum mit der Stromrichtung verbunden. Lege den Daumen der rechten Hand in die Stromrichtung: Die gekrümmten Finger zeigen, wie die Nadelspitzen umlaufen. Prüfe so jeden Draht mit Strom."
+        : "Prüfe jeden Draht einzeln. Zeigen die Nadeln nahe am Draht alle nach Norden, fließt dort kein Strom. Sonst: Laufen die Nadelspitzen im Uhrzeigersinn oder dagegen? Die Rechte-Hand-Regel verbindet den Umlauf mit der Stromrichtung.";
   }
 }
 
@@ -387,7 +448,7 @@ const ABOUT: Record<Art, string> = {
   nadel:
     "Ein beschrifteter Stab- oder Hufeisenmagnet und ein Punkt P. Das Kind wählt, in welche von vier Richtungen die Spitze einer Nadel in P zeigt.",
   strom:
-    "Zwei Drähte stehen senkrecht zum Bild, Nadeln laufen um sie herum. Das Kind wählt, ob der Strom in jedem Draht aus dem Bild oder in das Bild fließt.",
+    "Zwei Drähte stehen senkrecht zum Bild, rundherum Nadeln. Das Kind wählt für jeden Draht, ob der Strom aus dem Bild, in das Bild oder gar nicht fließt.",
 };
 
 export const about = {

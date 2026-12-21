@@ -28,6 +28,8 @@ const props = defineProps<{
   zeigeWerte?: boolean;
   /** Verdeckt, wie die Batterie gepolt ist: keine Vorzeichen, keine Pfeile in den Drähten. */
   ohneVorzeichen?: boolean;
+  /** Ein Buchstabe oben links, wenn mehrere Spulen nebeneinander stehen. */
+  marke?: string;
 }>();
 const st = (k: Stell) => (props.stellbar ?? []).includes(k);
 const id = useId();
@@ -82,12 +84,25 @@ const NADEL_S = "M0 -5L-21 0L0 5Z";
   <div class="spule">
     <svg :viewBox="`0 0 ${W} ${H}`" role="img" :aria-label="beschreibung">
       <rect x="0" y="0" :width="W" :height="H" class="grund" />
+      <text v-if="marke" x="10" y="22" class="marke">{{ marke }}</text>
 
       <!-- Batterie und Drähte -->
       <path
-        :d="`M${px(-halb)} ${py(CY + 0.7)}V${py(2.6)}H${px(-0.7)}M${px(0.7)} ${py(2.6)}H${px(halb)}V${py(CY + 0.7)}`"
+        :d="`M${px(-halb)} ${py(CY + 0.7)}V${py(2.6)}H${px(-0.7)}M${px(0.7)} ${py(2.6)}H${px(0.95)}M${px(1.4)} ${py(2.6)}H${px(halb)}V${py(CY + 0.7)}`"
         class="draht"
       />
+      <!-- Schalter: zu, wenn Strom fließt; offen bei 0 A -->
+      <circle :cx="px(0.95)" :cy="py(2.6)" r="2.5" class="kontakt" />
+      <circle :cx="px(1.4)" :cy="py(2.6)" r="2.5" class="kontakt" />
+      <path
+        :d="
+          stromAn ? `M${px(0.95)} ${py(2.6)}L${px(1.4)} ${py(2.6)}` : `M${px(0.95)} ${py(2.6)}L${px(1.33)} ${py(2.85)}`
+        "
+        class="draht"
+      />
+      <text :x="px(halb) + 7" :y="py(2.6) + 4" class="beschr">
+        {{ stromAn ? "Schalter zu" : "Schalter offen" }}
+      </text>
       <rect :x="px(-0.7)" :y="py(3)" :width="1.4 * E" :height="0.8 * E" class="batterie" />
       <text :x="px(-0.45)" :y="py(2.6) + 5" text-anchor="middle" class="vz">
         {{ ohneVorzeichen ? "?" : richtung > 0 ? "+" : "−" }}
@@ -108,6 +123,7 @@ const NADEL_S = "M0 -5L-21 0L0 5Z";
         :height="0.56 * E"
         class="kern"
       />
+      <text v-if="kern" :x="W - 10" :y="H - 8" text-anchor="end" class="beschr">gestrichelt: Eisenkern</text>
 
       <!-- Windungen: die vordere Hälfte dick mit Pfeil, die hintere dünn -->
       <g v-for="(x, k) in ringe" :key="k">
@@ -122,8 +138,8 @@ const NADEL_S = "M0 -5L-21 0L0 5Z";
 
       <!-- Pole -->
       <g v-if="ohnePole !== true && nord !== 0">
-        <text :x="px(nord * (ende + 0.45))" :y="py(CY) + 5" text-anchor="middle" class="buchstabe-n-aussen">N</text>
-        <text :x="px(-nord * (ende + 0.45))" :y="py(CY) + 5" text-anchor="middle" class="buchstabe-s-aussen">S</text>
+        <text :x="px(nord * (ende + 0.7))" :y="py(CY) + 5" text-anchor="middle" class="buchstabe-n-aussen">N</text>
+        <text :x="px(-nord * (ende + 0.7))" :y="py(CY) + 5" text-anchor="middle" class="buchstabe-s-aussen">S</text>
       </g>
 
       <!-- Büroklammern -->
@@ -195,6 +211,15 @@ svg {
   border: 1px solid var(--page-border);
   border-radius: 0.5rem;
   display: block;
+}
+.marke {
+  fill: var(--page-text);
+  font:
+    700 16px system-ui,
+    sans-serif;
+}
+.kontakt {
+  fill: var(--page-text);
 }
 .grund {
   fill: var(--page-background);

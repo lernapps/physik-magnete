@@ -8,7 +8,7 @@ phase: code
 # prePushFailures: failed pre-push runs of this increment, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
-failedChecks: {}
+failedChecks: { checks-pass: 1 }
 ---
 
 # Increment: runde-2
@@ -37,6 +37,13 @@ Runde 2 (Epic lernapps/apps#376): Keine Übung ist mehr ohne die Seite lösbar, 
 - Auswahl mit nur 2 oder 3 möglichen Antworten wird eine Zahl, eine Reihenfolge oder eine Auswahl aus mehreren Teilen (Regel des Orchestrators). `true-false`-Aufgaben werden darum zu Auswahlaufgaben mit vier Optionen oder fliegen raus.
 - Jede Falle lehrt die Seite vorher; fehlt der Gedanke auf der Seite, kommt ein kurzer Block dazu.
 - Keine neuen Komponenten; die vorhandenen werden erweitert.
+- Kein `scope` (wie Runde 1): keine open-task, kein eigenes Material.
+- Lage der Lösung: Aufgabenkomponenten setzen die richtige Option nach der Nummer reihum auf jeden Platz (nicht zufällig), damit kein fester Platz über 30 % kommt. (guess)
+- `pol-aus-nadel` zeigt jetzt zwei Spulen A und B mit Schalter; Antwort „A: …, B: …“ (vier Optionen aus acht Paaren). `strom-aus-nadeln` kennt je Draht auch „ohne Strom“ (acht Fälle). Grund: Regel „mindestens 4 etwa gleich oft richtige Antworten“.
+- `staerkster-magnet` nimmt feinere Werte (6 bis 24 Windungen, 0,5 bis 2 A) als die Knöpfe der Spule, sonst ist „mit Kern zuerst“ nicht zu widerlegen. (guess)
+- `kraft-auf-leiter` hat physikalisch nur 8 Fälle (Lage des Nordpols mal Stromrichtung); `umdrehung-aus-kurve` 35 verschiedene (Umpoler, gefragte Größe, Wert, Zeitachse). Mehr gibt der Aufbau nicht her; Begründung im Bericht.
+- Feldlinien: neue Rechnung `feldlinienBild` in `Magnet.ts` (vom Nordpol zum Südpol; Spule innen und außen; Draht Kreise ohne Erdfeld). Ein einzelner Draht steht in der Bildmitte mit schwächerem Erdfeld, damit die Stelle, an der sich die Felder aufheben, außerhalb des Bildes liegt.
+- Gespeicherter Stand: Die App speichert keine Antworten der Übungen (nur Tutor-Wahl), darum bricht eine geänderte Antwortform keinen alten Stand.
 
 ## Notes
 
@@ -157,12 +164,12 @@ Karte `map/physik.yaml` (wie Runde 1), Laientest-Rohberichte `/tmp/laie-r2-a/ber
 - [x] (skipped: Branch runde-2 nach Auftrag des Orchestrators, Plan dort committet) `git switch -c increment/<NN>-<short name>` from `main`. Commit this plan on it.
 - [x] Load skill `lernapps-cli`. Update the app as its section "Update" says. Commit the update alone and fix its
       findings before any content. The update replaces the `lernapps-*` skills: read again those you use.
-- [ ] Load skill `lernapps-explainer` and the content guide.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer` and the content guide.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-- [ ] Grundlage (allein, kein Sub-Agent: gemeinsame Komponenten): Fachfehler trafo-strom-windungen und trafo-messbereich; Anzeigefehler Feldlinien (Hufeisen, Erde, Spule, Draht), Nadeln auf Schrift, Generator im Stand, Spule mit Schalter, Kompass im Bild, Screenreader-Texte; gemeinsamer Test test/naiv-mehrfach.test.ts (mehrere naive Löser je Art und Block, feste Antwort und größte Zahl höchstens 30 %); naiv(task) aus dem Sichtbaren in allen Aufgabenkomponenten
+- [x] Grundlage (allein, kein Sub-Agent: gemeinsame Komponenten): Fachfehler trafo-strom-windungen und trafo-messbereich; Anzeigefehler Feldlinien (Hufeisen, Erde, Spule, Draht), Nadeln auf Schrift, Generator im Stand, Spule mit Schalter, Kompass im Bild, Screenreader-Texte; gemeinsamer Test test/naiv-mehrfach.test.ts (mehrere naive Löser je Art und Block, feste Antwort und größte Zahl höchstens 30 %); naiv(task) aus dem Sichtbaren in allen Aufgabenkomponenten
 - [ ] permanentmagnete (allein): Geschichte für Feldbild und Kompass, Knopf Magnet umdrehen genutzt, kette-aus-drei-magneten mit größerem Vorrat und gefragtem Ende, Auswahlfragen schwerer; danach fremder Laientest und Fachprüfung dieser Seite (erste überarbeitete Seite Kapitel 1)
 - [ ] elementarmagnete-modell, magnetfeld-feldlinien, erdmagnetfeld-kompass (allein): Geschichten für Elementarmagnete und FeldAufgabe, pol-beim-streichen mehrteilig mit 4 Antworten, true-false zu Auswahl, Optionen gleich lang, Rückmeldungen ohne Lösung
 - [ ] magnetwirkung-strom und Recap (allein): Geschichte Ørsted für Draht und Spule mit Bedienung, staerkster-magnet gegen 'Kern zuerst', pol-aus-nadel mit 4 Antworten, strom-aus-nadeln mit mehr Fällen; danach Laientest der Seite

@@ -85,15 +85,19 @@ test("elektromagnet: der Stärkste ist eindeutig, hält mehr Klammern als der Zw
   }
 });
 
-test("ablesen: die Nadel schlägt zur Seite des Südpols aus; ohne Strom bleibt sie in Ruhe", () => {
-  const richtig = new Set(seeds.map((s) => gen("ablesen", s).richtig));
-  expect(richtig).toEqual(new Set(["links", "rechts", "keiner"]));
+test("ablesen: je Spule schlägt die Nadel zur Seite des Südpols aus; ohne Strom bleibt sie in Ruhe", () => {
+  const seiten = new Set(seeds.flatMap((s) => gen("ablesen", s).richtig.split("|")));
+  expect(seiten).toEqual(new Set(["links", "rechts", "keiner"]));
   for (const seed of seeds) {
     const t = gen("ablesen", seed);
-    const aus = Number(t.daten["ausschlag"]);
-    if (t.richtig === "keiner") expect(aus).toBe(0);
-    // Ausschlag nach links (positiv): der Südpol liegt links, der Nordpol rechts
-    if (t.richtig === "rechts") expect(aus).toBeGreaterThan(0);
-    if (t.richtig === "links") expect(aus).toBeLessThan(0);
+    expect(t.aufbauten).toHaveLength(2);
+    expect(t.optionen).toHaveLength(4);
+    t.richtig.split("|").forEach((seite, i) => {
+      const aus = Number(t.daten[i === 0 ? "ausschlagA" : "ausschlagB"]);
+      if (seite === "keiner") expect(aus).toBe(0);
+      // Ausschlag nach links (positiv): der Südpol liegt links, der Nordpol rechts
+      if (seite === "rechts") expect(aus).toBeGreaterThan(0);
+      if (seite === "links") expect(aus).toBeLessThan(0);
+    });
   }
 });

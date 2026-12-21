@@ -57,7 +57,7 @@ blocks:
           frage: Wie lange dauert eine Umdrehung der Spule?
         examples:
           accepted:
-            - { answer: "2", seed: 4 }
+            - { answer: "0.5", seed: 4 }
           rejected:
             - { answer: "1", seed: 4 }
       - type: generated

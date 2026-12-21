@@ -84,9 +84,9 @@ blocks:
           frage: Unter der Abdeckung liegt ein Magnet oder eine Spule. Auf welcher Seite liegt der Nordpol?
         examples:
           accepted:
-            - { answer: oben, seed: 3 }
+            - { answer: links, seed: 3 }
           rejected:
-            - { answer: unten, seed: 3 }
+            - { answer: rechts, seed: 3 }
       - type: true-false
         id: feldlinien-enden
         text: Die Feldlinien eines Magneten beginnen am Nordpol und enden am Südpol.

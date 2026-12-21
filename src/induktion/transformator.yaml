@@ -62,7 +62,7 @@ blocks:
             message: Du hast die Windungen verkehrt herum eingesetzt. Die Sekundärspannung wächst mit den Windungen der Sekundärspule, also steht n₂ im Zähler.
           - value: "e.u1"
             message: Die Spannung bleibt nur gleich, wenn beide Spulen gleich viele Windungen haben. Hier sind es verschieden viele.
-        hint: "Die Spannung verhält sich wie die Windungen: Wie oft passen {{e.n1}} Windungen in {{e.n2}}?"
+        hint: "Die Spannung verhält sich wie die Windungen. Welcher Spule gehört der Zähler, welcher der Nenner?"
         steps:
           - '$U_2 = U_1 \cdot \frac{n_2}{n_1} = {{e.u1}}\ \text{V} \cdot \frac{{{e.n2}}}{{{e.n1}}} = {{answer}}\ \text{V}$'
       - type: generated
@@ -95,21 +95,21 @@ blocks:
           compare: { number: { format: decimal, decimals: 2, tolerance: 0.01, unit: "A" } }
         mistakes:
           - value: "i * n2 / n1"
-            message: Du hast gedacht, mehr Windungen geben auch mehr Strom. Mehr Windungen geben mehr Spannung, und bei gleicher Leistung dafür weniger Strom.
-        hint: "Mehr Windungen sekundär geben mehr Spannung. Die Leistung bleibt gleich, also wird der Strom kleiner. Um denselben Faktor."
+            message: Du hast den Strom im selben Verhältnis geändert wie die Windungen. So ändert sich die Spannung. Die Leistung bleibt gleich, darum ändert sich der Strom im umgekehrten Verhältnis.
+        hint: "Die Leistung U · I ist auf beiden Seiten gleich. Wird die Spannung größer, muss der Strom kleiner werden, und umgekehrt."
         steps:
-          - "Die Spannung wächst wie die Windungen: sekundär {{n2}} zu {{n1}}. Die Leistung bleibt gleich."
-          - "Also ist der Strom um denselben Faktor kleiner: {{i}} A mal {{n1}} geteilt durch {{n2}} ergibt {{answer}} A."
+          - "Die Spannung ändert sich wie die Windungen, im Verhältnis {{n2}} : {{n1}}. Die Leistung U · I bleibt gleich."
+          - "Also ändert sich der Strom im umgekehrten Verhältnis {{n1}} : {{n2}}: {{i}} A mal {{n1}} geteilt durch {{n2}} ergibt {{answer}} A."
       - type: generated
         id: trafo-messbereich
         given:
           e: { pick: 1, from: { data: trafos } }
         task:
-          text: "Eine Schülerin misst die Sekundärspannung eines Trafos. Er hat {{e.n1}} Windungen primär und {{e.n2}} Windungen sekundär und liegt an {{e.u1}} V Wechselspannung. Welchen Messbereich stellt sie am Voltmeter ein, damit der Zeiger nicht am Anschlag steht und möglichst weit ausschlägt?"
+          text: "Eine Schülerin misst die Sekundärspannung eines Trafos. Er hat {{e.n1}} Windungen primär und {{e.n2}} Windungen sekundär und liegt an {{e.u1}} V Wechselspannung. Welchen Messbereich stellt sie am Voltmeter ein, damit der Wert auf die Skala passt und der Zeiger möglichst weit ausschlägt?"
         answer:
           value: "e.bereich"
           compare: { choice: ["6 V", "12 V", "24 V", "48 V", "96 V"] }
-        hint: "Rechne zuerst die Sekundärspannung aus. Der Messbereich muss mindestens so groß sein, aber möglichst nicht größer."
+        hint: "Rechne zuerst die Sekundärspannung aus. Der Messbereich ist der größte Wert der Skala: Er muss mindestens so groß sein wie die Spannung, aber möglichst nicht größer."
         steps:
           - "Die Sekundärspannung ist {{e.u1}} V mal {{e.n2}} geteilt durch {{e.n1}}, also {{e.u2}} V."
           - "Der kleinste Messbereich, der {{e.u2}} V zeigt, ist {{e.bereich}}."

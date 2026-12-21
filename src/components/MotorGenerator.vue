@@ -118,7 +118,8 @@ const stromA = computed<1 | -1>(() => {
   if (props.art === "motor") return stromSeiteA(umpoler.value, winkel.value, polung.value);
   return cosw.value >= 0 ? -1 : 1;
 });
-const u = computed(() => spannung(umpoler.value, winkel.value, drehzahl.value));
+// Steht die Schleife still, ändert sich das Feld in ihr nicht: keine Spannung, auch wenn man sie von Hand stellt
+const u = computed(() => (laeuft.value ? spannung(umpoler.value, winkel.value, drehzahl.value) : 0));
 const kraftA = computed(() => (props.art === "motor" ? stromA.value : 0));
 const moment = computed(() => drehmoment(umpoler.value, winkel.value, polung.value));
 const bogenA = computed(() => {

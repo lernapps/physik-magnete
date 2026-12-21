@@ -51,9 +51,9 @@ blocks:
           frage: Bei welchem Aufbau schlägt der Zeiger beim Hineinfahren am weitesten nach rechts aus?
         examples:
           accepted:
-            - { answer: "2", seed: 1 }
-          rejected:
             - { answer: "0", seed: 1 }
+          rejected:
+            - { answer: "3", seed: 1 }
       - type: single-choice
         id: magnet-ruht
         text: Ein starker Magnet liegt still mitten in einer Spule mit 1200 Windungen. Was zeigt das Messgerät?
