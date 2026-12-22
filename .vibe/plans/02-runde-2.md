@@ -220,12 +220,17 @@ Karte `map/physik.yaml` (wie Runde 1), Laientest-Rohberichte `/tmp/laie-r2-a/ber
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+Bis Commit: Recherche, Plan und Musterseite vom Orchestrator bestätigt; PR #3 offen, Checks grün; Checkpoint „Veröffentlichen“ gestellt, nicht gemergt.
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+Vier Nachrichten des Orchestrators nach der Bestätigung: Musterseite freigegeben mit einem Fachfehler (Löffel-Aufgabe); Hinweis auf gesperrte Eingaben nach falscher Antwort (geprüft, nicht betroffen); Textalternativen für Bildschirmleser (nachgetragen); Fortsetzen nach dem Limit.
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, content guide, messages or answers, and your choice. "None" if none. -->
+- Lage der Lösung reihum nach der Nummer statt zufällig, damit keine feste Stelle über 30 % kommt.
+- `staerkster-magnet` mit feineren Werten (6 bis 24 Windungen, 0,5 bis 2 A) als die Knöpfe der Spule.
+- `trafo-art` und `trafo-strom-windungen` in `trafo-sekundaerspannung` zusammengelegt (keine Tutorregel nennt die IDs).
+- `kraft-auf-leiter` (8 Fälle) und `umdrehung-aus-kurve` (35) bleiben unter 67 Aufgaben; mehr Fälle gibt der Aufbau nicht her.
+- Die Einheit einer `generated`-Antwort liest keinen Platzhalter; bei gemischten Einheiten steht sie im Aufgabentext.
+- Der Plan-Skip „Didaktik und Umfang“ traf versehentlich eine erledigte Aufgabe; die Notizen stehen unter „Notes“.
