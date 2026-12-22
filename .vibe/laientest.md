@@ -210,7 +210,7 @@ Fachprüfung: Alle Zeilen von `streichen`, `trafo-faelle`, `trafos` und `generat
 2. **Erdpole zu absolut:** „Am geografischen Nordpol liegt ein magnetischer Südpol“ heißt jetzt „nahe dem“, mit einem Satz zur
    Lage (einige hundert Kilometer daneben, wandert) und zur Abweichung des Kompasses; dazu die Neigung des Erdfelds in Deutschland
    (mehr als 60 Grad). Auch der Inhaltsleitfaden ist angepasst.
-3. **Kleinere:** Mittelspannung „10 bis 20 kV“ (Text, Bild, Zuordnung); Entmagnetisieren durch Hitze erst beim Glühen (über 768 °C);
+3. **Kleinere:** Mittelspannung „10 bis 20 kV“ (Text, Bild, Zuordnung); Entmagnetisieren durch Hitze erst über 768 °C (dann glüht Eisen schon rot);
    Mikroskope zeigen Bereiche, keine Pfeile; `trafo-fehler` erklärt den Faktor richtig; „doppelt so viele Windungen“ gilt bei
    gleichem Strom; Rückmeldung zu `strom-aus-nadeln` beim Draht ohne Strom.
 4. **Zu leicht:** `kompass-am-magnet` (jetzt Nordpol eines Magneten östlich neben dem Kompass), `kommutator-aufgabe` (Motor läuft
