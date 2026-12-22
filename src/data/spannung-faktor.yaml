@@ -1,0 +1,9 @@
+# Wie die Spannung einer Leitung geändert wird (bei gleicher Leistung): f ist neue Spannung durch alte Spannung
+- { id: f2, text: "erhöht die Spannung auf das Doppelte", f: 2 }
+- { id: f4, text: "erhöht die Spannung auf das 4-Fache", f: 4 }
+- { id: f5, text: "erhöht die Spannung auf das 5-Fache", f: 5 }
+- { id: f10, text: "erhöht die Spannung auf das 10-Fache", f: 10 }
+- { id: f20, text: "erhöht die Spannung auf das 20-Fache", f: 20 }
+- { id: h2, text: "senkt die Spannung auf die Hälfte", f: 0.5 }
+- { id: h4, text: "senkt die Spannung auf ein Viertel", f: 0.25 }
+- { id: h5, text: "senkt die Spannung auf ein Fünftel", f: 0.2 }

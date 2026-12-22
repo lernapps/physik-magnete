@@ -111,7 +111,7 @@ svg {
 .werte {
   fill: var(--page-text);
   font:
-    12px system-ui,
+    13.5px system-ui,
     sans-serif;
 }
 .rueck {

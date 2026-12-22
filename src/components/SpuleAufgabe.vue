@@ -4,11 +4,11 @@
 // Antwort zeigt die Zeichnung, was verdeckt war.
 import { computed, ref, useId } from "vue";
 import Spule from "./Spule.vue";
-import { check, generate } from "./SpuleAufgabe.ts";
+import { angaben, check, generate } from "./SpuleAufgabe.ts";
 import { klammern } from "./Spule.ts";
 
 const props = defineProps<{
-  /** pol: Nordpol bei vier Spulen; elektromagnet: die stärkste von vier; ablesen: Pol aus dem Ausschlag der Nadel. */
+  /** pol: Nordpol bei vier Spulen; elektromagnet: die stärkste von vier; ablesen: Pole zweier Spulen aus dem Ausschlag ihrer Nadeln. */
   art: "pol" | "elektromagnet" | "ablesen";
   /** Die Frage über der Zeichnung. Die Zahlen stehen in der Zeichnung, nicht hier. */
   frage: string;
@@ -68,7 +68,7 @@ const chevron = (x: number, y: number, runter: boolean) =>
         :key="i"
         :viewBox="`0 0 ${BREITE} 112`"
         role="img"
-        :aria-label="`Elektromagnet ${BUCHSTABEN[i]}: ${a.windungen} Windungen, ${a.strom} A, ${a.kern ? 'mit' : 'ohne'} Eisenkern.`"
+        :aria-label="`Elektromagnet ${BUCHSTABEN[i]}: ${a.windungen} Windungen, ${String(a.strom).replace('.', ',')} A, ${a.kern ? 'mit' : 'ohne'} Eisenkern.`"
       >
         <rect x="0" y="0" :width="BREITE" height="112" class="grund" />
         <text x="8" y="18" class="beschriftung">{{ BUCHSTABEN[i] }}</text>
@@ -79,7 +79,7 @@ const chevron = (x: number, y: number, runter: boolean) =>
         </g>
         <text :x="BREITE / 2" y="78" text-anchor="middle" class="werte">{{ a.windungen }} Windungen</text>
         <text :x="BREITE / 2" y="94" text-anchor="middle" class="werte">
-          {{ a.strom }} A{{ a.kern ? ", mit Eisenkern" : ", ohne Kern" }}
+          {{ String(a.strom).replace(".", ",") }} A{{ a.kern ? ", mit Eisenkern" : ", ohne Kern" }}
         </text>
         <text v-if="aufgedeckt" :x="BREITE / 2" y="108" text-anchor="middle" class="werte">
           hält {{ klammern(a) }} Klammern
@@ -87,20 +87,25 @@ const chevron = (x: number, y: number, runter: boolean) =>
       </svg>
     </div>
 
-    <!-- ablesen: die Spule mit der Nadel -->
-    <Spule
-      v-else-if="task.aufbau"
-      :key="`${seed}-${aufgedeckt}`"
-      name="Eine Spule an einer Batterie, deren Pole verdeckt sind, mit einer Kompassnadel darunter."
-      :windungen="task.aufbau.windungen as 6 | 12 | 24"
-      :strom="task.aufbau.strom as 0 | 1 | 2"
-      :kern="task.aufbau.kern"
-      :richtung="task.aufbau.richtung"
-      ohne-klammern
-      :ohne-pole="!aufgedeckt"
-      :ohne-vorzeichen="!aufgedeckt"
-    />
+    <!-- ablesen: zwei Spulen mit je einer Nadel, untereinander -->
+    <div v-else class="spalte">
+      <Spule
+        v-for="(a, i) in task.aufbauten"
+        :key="`${seed}-${i}-${aufgedeckt}`"
+        :marke="BUCHSTABEN[i] ?? ''"
+        :name="`Spule ${BUCHSTABEN[i]} an einer Batterie, deren Pole verdeckt sind, mit Schalter und einer Kompassnadel darunter.`"
+        :windungen="a.windungen as 6 | 12 | 24"
+        :strom="a.strom as 0 | 1 | 2"
+        :kern="a.kern"
+        :richtung="a.richtung"
+        ohne-klammern
+        :ohne-pole="!aufgedeckt"
+        :ohne-vorzeichen="!aufgedeckt"
+      />
+    </div>
 
+    <!-- dieselben Angaben wie die Zeichnung, für Bildschirmleser -->
+    <p class="nur-vorlesen">{{ angaben(task) }}</p>
     <fieldset>
       <legend>{{ frage }}</legend>
       <label v-for="o in task.optionen" :key="o.id" class="option">
@@ -112,9 +117,22 @@ const chevron = (x: number, y: number, runter: boolean) =>
 </template>
 
 <style scoped>
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .spule-aufgabe {
   display: grid;
   gap: 0.75rem;
+}
+.spalte {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 28rem;
 }
 .raster {
   display: grid;
@@ -141,7 +159,7 @@ svg {
 .werte {
   fill: var(--page-text);
   font:
-    12px system-ui,
+    14px system-ui,
     sans-serif;
 }
 .pol {

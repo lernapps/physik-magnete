@@ -1,7 +1,7 @@
 // Die Logik von SpuleAufgabe.vue: Elektromagnete lesen und vergleichen. Rein und deterministisch: gleicher Seed,
 // gleiche Aufgabe. Die Zahlen stehen in der Zeichnung (Windungen, Ampere, Kern), nicht im Aufgabentext.
 import { wahl, zufall } from "./Magnet.ts";
-import { KERN_FAKTOR, STROEME, WINDUNGEN, klammern, nadelWinkel, nordSeite, staerke } from "./Spule.ts";
+import { KERN_FAKTOR, WINDUNGEN, klammern, nadelWinkel, nordSeite, staerke } from "./Spule.ts";
 import type { Aufbau } from "./Spule.ts";
 
 export type Art = "pol" | "elektromagnet" | "ablesen";
@@ -95,15 +95,16 @@ function pol(seed: number): Task {
 // ---------------------------------------------------------------------------------------------------------------
 // elektromagnet: vier Aufbauten; welcher hält die meisten Büroklammern?
 
-const ALLE: Aufbau[] = WINDUNGEN.flatMap((windungen) =>
-  STROEME.filter((s) => s > 0).flatMap((strom) =>
-    [false, true].map((kern): Aufbau => ({ windungen, strom, richtung: 1, kern })),
-  ),
+// Die Aufgabe nimmt feinere Werte als die Knöpfe der Spule, damit keine Faustregel („mit Kern zuerst“) trägt
+const W_AUFGABE = [6, 12, 18, 24] as const;
+const I_AUFGABE = [0.5, 1, 1.5, 2] as const;
+const ALLE: Aufbau[] = W_AUFGABE.flatMap((windungen) =>
+  I_AUFGABE.flatMap((strom) => [false, true].map((kern): Aufbau => ({ windungen, strom, richtung: 1, kern }))),
 );
 
 function elektromagnet(seed: number): Task {
   const next = zufall(seed);
-  for (let versuch = 0; versuch < 200; versuch++) {
+  for (let versuch = 0; versuch < 5000; versuch++) {
     const vier = mischen(next, ALLE).slice(0, 4);
     const st = vier.map(staerke);
     const hoechst = Math.max(...st);
@@ -120,11 +121,28 @@ function elektromagnet(seed: number): Task {
     const punkte = vier.map((a) => (a.windungen === maxW ? 1 : 0) + (a.strom === maxS ? 1 : 0) + (a.kern ? 1 : 0));
     const meiste = punkte.indexOf(Math.max(...punkte));
     if (meiste === richtig) continue;
+    // weitere Alltagsregeln führen nicht zum Stärksten: „mit Kern zuerst, dann Windungen“ (oder Strom),
+    // „Windungen mal Strom“ ohne den Kern, „der meiste Strom“
+    // (bei Gleichstand zählen alle Besten: wer rät, kann jeden von ihnen nehmen)
+    const besten = (f: (a: Aufbau) => number): number[] => {
+      const v = vier.map(f);
+      const m = Math.max(...v);
+      return v.flatMap((x, i) => (x === m ? [i] : []));
+    };
+    const regeln = [
+      besten((a) => a.windungen),
+      besten((a) => (a.kern ? 1000 : 0) + a.windungen),
+      besten((a) => (a.kern ? 1000 : 0) + a.strom),
+      besten((a) => a.windungen * a.strom),
+      besten((a) => a.strom),
+    ];
+    if (regeln.some((r) => r.includes(richtig))) continue;
     // die Klammern der Spitze und der zweiten unterscheiden sich, damit „genauer hinsehen“ lohnt
     const sortiert = [...st].sort((a, b) => b - a);
     if (klammern(vier[richtig] as Aufbau) === klammern(vier[st.indexOf(sortiert[1] as number)] as Aufbau)) continue;
     // die Lösung gleichmäßig auf die vier Plätze verteilen: die Aufbauten werden im Kreis verschoben
-    const ziel = Math.floor(next() * 4);
+    // die Lösung gleich oft auf jedem Platz, nach der Nummer verteilt
+    const ziel = (seed * 3 + Math.floor(seed / 4)) % 4;
     const schub = (ziel - richtig + 4) % 4;
     const verschoben = vier.map((_, i) => vier[(i - schub + 4) % 4] as Aufbau);
     return {
@@ -156,37 +174,67 @@ function elektromagnet(seed: number): Task {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// ablesen: die Nadel neben der Spule schlägt aus; wo liegt der Nordpol der Spule?
+// ablesen: zwei Spulen A und B, je eine Nadel darunter; wo liegt bei jeder der Nordpol, oder hat sie keinen?
 
-const OPTIONEN_ABLESEN = [
-  { id: "links", text: "Der Nordpol der Spule liegt links." },
-  { id: "rechts", text: "Der Nordpol der Spule liegt rechts." },
-  { id: "keiner", text: "Die Spule hat keinen Pol, sie ist ohne Strom." },
-] as const;
+export type Seite = "links" | "rechts" | "keiner";
+const SEITEN_ABLESEN: readonly Seite[] = ["links", "rechts", "keiner"];
+const SEITE_TEXT: Record<Seite, string> = { links: "Nordpol links", rechts: "Nordpol rechts", keiner: "kein Pol" };
+
+/** Wo der Nordpol einer Spule liegt. */
+export const seiteVon = (a: Aufbau): Seite => {
+  const n = nordSeite(a);
+  return n === 0 ? "keiner" : n > 0 ? "rechts" : "links";
+};
+/** Wohin die Nadel unter der Spule ausschlägt, in Grad aus der Ruhelage (positiv: nach links). */
+export const ausschlagVon = (a: Aufbau): number => Math.round(nadelWinkel(a) - 90);
+/** Der Mensch ohne die Seite: Die Nadelspitze zeigt zum Nordpol der Spule. */
+const seiteNaiv = (a: Aufbau): Seite => {
+  const aus = ausschlagVon(a);
+  return aus === 0 ? "keiner" : aus > 0 ? "links" : "rechts";
+};
+const paar = (a: Seite, b: Seite): string => `${a}|${b}`;
+const paarText = (id: string): string => {
+  const [a, b] = id.split("|") as [Seite, Seite];
+  return `A: ${SEITE_TEXT[a]}, B: ${SEITE_TEXT[b]}`;
+};
 
 function ablesen(seed: number): Task {
   const next = zufall(seed);
-  const strom = seed % 5 === 0 ? 0 : wahl(next, [1, 2]);
-  const aufbau: Aufbau = {
+  const spule = (): Aufbau => ({
     windungen: wahl(next, WINDUNGEN),
-    strom,
+    strom: next() < 0.22 ? 0 : wahl(next, [1, 2]),
     richtung: next() < 0.5 ? 1 : -1,
     kern: next() < 0.5,
-  };
-  const seite = nordSeite(aufbau);
-  const richtig = seite === 0 ? "keiner" : seite > 0 ? "rechts" : "links";
-  // naiv: die Nadelspitze zeigt zum Nordpol der Spule
-  const winkel = nadelWinkel(aufbau);
-  const ausschlag = Math.round(winkel - 90);
-  const naiv = ausschlag === 0 ? "keiner" : ausschlag > 0 ? "links" : "rechts";
+  });
+  let zwei: Aufbau[] = [spule(), spule()];
+  for (let k = 0; k < 20 && zwei.every((a) => a.strom === 0); k++) zwei = [spule(), spule()];
+  if (zwei.every((a) => a.strom === 0)) zwei[0] = { ...(zwei[0] as Aufbau), strom: 1 };
+  const [a, b] = zwei as [Aufbau, Aufbau];
+  const richtig = paar(seiteVon(a), seiteVon(b));
+  const naiv = paar(seiteNaiv(a), seiteNaiv(b));
+  const alle = SEITEN_ABLESEN.flatMap((x) => SEITEN_ABLESEN.map((y) => paar(x, y))).filter(
+    (id) => id !== "keiner|keiner",
+  );
+  const vier = new Set<string>([richtig, naiv]);
+  const rest = mischen(
+    next,
+    alle.filter((id) => !vier.has(id)),
+  );
+  for (const id of rest) if (vier.size < 4) vier.add(id);
   return {
     art: "ablesen",
     ...leer(),
-    aufbau,
-    optionen: mischen(next, OPTIONEN_ABLESEN).map((o) => ({ id: o.id, text: o.text })),
+    aufbauten: zwei,
+    optionen: (() => {
+      // die Lösung gleich oft auf jedem Platz
+      const n = seed - 1;
+      const platz = (n + Math.floor(n / 4)) % 4;
+      const falsche = [...vier].filter((id) => id !== richtig);
+      return [...falsche.slice(0, platz), richtig, ...falsche.slice(platz)].map((id) => ({ id, text: paarText(id) }));
+    })(),
     richtig,
     naiv,
-    daten: { ausschlag },
+    daten: { ausschlagA: ausschlagVon(a), ausschlagB: ausschlagVon(b) },
   };
 }
 
@@ -207,9 +255,21 @@ export function generate(seed: number, props?: Props): Task {
 export const check = (task: Task, answer: Answer): boolean => answer === task.richtig;
 export const solution = (task: Task): Answer => task.richtig;
 export const wrong = (task: Task): Answer =>
-  task.naiv !== task.richtig ? task.naiv : task.art === "ablesen" ? "links" : (task.optionen[0]?.id ?? "0");
-/** Der Mensch ohne die Seite: die falsche Hand, die meisten Windungen, die Nadelspitze zeigt zum Nordpol. */
-export const naiv = (task: Task): Answer => task.naiv;
+  task.naiv !== task.richtig ? task.naiv : (task.optionen.find((o) => o.id !== task.richtig)?.id ?? "0");
+
+/**
+ * Der Mensch ohne die Seite, nur aus dem, was die Zeichnung zeigt: pol, die linke Hand (Strom vorn nach oben heißt
+ * Nordpol rechts); elektromagnet, die meisten Windungen; ablesen, die Nadelspitze zeigt zum Nordpol der Spule.
+ */
+export function naiv(task: Task): Answer {
+  if (task.art === "pol") return task.minis.flatMap((m, i) => (m.vorn === -1 ? [i] : [])).join(",");
+  if (task.art === "elektromagnet") {
+    const w = task.aufbauten.map((a) => a.windungen);
+    return String(w.indexOf(Math.max(...w)));
+  }
+  const [a, b] = task.aufbauten as [Aufbau, Aufbau];
+  return paar(seiteNaiv(a), seiteNaiv(b));
+}
 
 interface Fehler {
   art: Art;
@@ -242,16 +302,21 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
       return treffer
         ? "Du hast genau die Spulen gewählt, bei denen es umgekehrt ist. Fasse die Spule mit der rechten Hand so, dass die Finger in Richtung des Stroms zeigen. Dann zeigt der Daumen zum Nordpol. Der Strom fließt vorn, auf der dir zugewandten Seite."
         : "Prüfe jede Spule einzeln mit der Rechten-Hand-Regel: Finger in Stromrichtung auf der dir zugewandten Seite, der Daumen zeigt zum Nordpol. Schau, ob der Daumen nach rechts zeigt.";
-    case "elektromagnet":
-      return treffer
-        ? "Du hast auf die Windungen geachtet. Die Stärke hängt auch vom Strom ab und davon, ob ein Eisenkern drin steckt. Alles zusammen entscheidet."
-        : "Vergleiche die drei Dinge zusammen: Windungen, Stromstärke und Eisenkern. Mehr von jedem macht den Elektromagneten stärker. Wie viel der Kern bringt, steht auf der Seite.";
+    case "elektromagnet": {
+      const g = task.aufbauten[Number(answer)];
+      const max = (f: (a: Aufbau) => number): number => Math.max(...task.aufbauten.map(f));
+      if (g !== undefined && g.windungen === max((a) => a.windungen))
+        return "Du hast vor allem auf die Windungen geachtet. Die Stärke hängt genauso vom Strom ab und davon, ob ein Eisenkern drin steckt. Rechne für jeden Aufbau alle drei zusammen.";
+      if (g !== undefined && g.strom === max((a) => a.strom))
+        return "Du hast vor allem auf die Stromstärke geachtet. Die Stärke hängt genauso von den Windungen ab und davon, ob ein Eisenkern drin steckt. Rechne für jeden Aufbau alle drei zusammen.";
+      if (g?.kern === true)
+        return "Ein Eisenkern macht den Magneten stärker, aber nicht beliebig: Wie oft er die Wirkung vervielfacht, steht auf der Seite. Rechne für jeden Aufbau Windungen, Strom und Kern zusammen.";
+      return "Vergleiche die drei Dinge zusammen: Windungen, Stromstärke und Eisenkern. Wie sie zusammenwirken und wie viel der Kern bringt, steht auf der Seite.";
+    }
     default:
       return treffer
-        ? "Du hast die Nadelspitze zum Nordpol der Spule gedreht gedacht. Die Spitze ist aber der Nordpol der Nadel, und der wird vom Südpol der Spule angezogen. Unter der Spule läuft das Feld außen vom Nordpol zum Südpol."
-        : task.richtig === "keiner"
-          ? "Sieh dir die Nadel an: Wohin zeigt sie? Ohne Strom steht sie so wie ohne die Spule."
-          : "Sieh dir an, wohin die Nadelspitze aus ihrer Ruhelage schlägt. Sie zeigt zum Südpol der Spule. Welcher Pol liegt dann auf der anderen Seite?";
+        ? "Du hast angenommen, die Nadelspitze zeige zum Nordpol der Spule. Die Spitze ist aber der Nordpol der Nadel. Welcher Pol der Spule zieht einen Nordpol an? Prüfe so jede Spule einzeln."
+        : "Prüfe jede Spule einzeln. Ist der Schalter offen, fließt kein Strom, und die Nadel bleibt in Ruhelage (nach Norden). Sonst schlägt die Spitze aus: Sie wird vom Südpol der Spule angezogen.";
   }
 }
 
@@ -264,17 +329,20 @@ export const angaben = (task: Task): string => {
         .join(" ");
     case "elektromagnet":
       return task.aufbauten
-        .map((a, i) => `${BUCHSTABEN[i]}: ${a.windungen} Wdg., ${a.strom} A, ${a.kern ? "Kern" : "kein Kern"}.`)
+        .map(
+          (a, i) =>
+            `${BUCHSTABEN[i]}: ${a.windungen} Wdg., ${String(a.strom).replace(".", ",")} A, ${a.kern ? "Kern" : "kein Kern"}.`,
+        )
         .join(" ");
-    default: {
-      const a = task.aufbau as Aufbau;
-      const ausschlag = Number(task.daten["ausschlag"]);
-      return `Eine Spule mit ${a.windungen} Windungen ${a.kern ? "mit" : "ohne"} Eisenkern. Die Nadel unter der Spule ${
-        ausschlag === 0
-          ? "bleibt in Ruhelage und zeigt nach Norden"
-          : `schlägt nach ${ausschlag > 0 ? "links" : "rechts"} aus`
-      }.`;
-    }
+    default:
+      return task.aufbauten
+        .map((a, i) => {
+          const aus = ausschlagVon(a);
+          return `Spule ${BUCHSTABEN[i]}: ${a.windungen} Windungen, ${a.kern ? "mit" : "ohne"} Eisenkern, Schalter ${
+            a.strom === 0 ? "offen" : "zu"
+          }; die Nadel darunter ${aus === 0 ? "bleibt in Ruhelage und zeigt nach Norden" : `schlägt nach ${aus > 0 ? "links" : "rechts"} aus`}.`;
+        })
+        .join(" ");
   }
 };
 
@@ -312,7 +380,7 @@ const ABOUT: Record<Art, string> = {
   pol: "Vier kleine Spulen, bei jeder zeigen Pfeile, ob der Strom vorn nach unten oder oben fließt. Das Kind wählt alle Spulen, bei denen der Nordpol rechts liegt (Rechte-Hand-Regel).",
   elektromagnet: `Vier Elektromagnete mit Windungen, Ampere und Eisenkern in der Zeichnung. Das Kind wählt den, der die meisten Büroklammern hält (Windungen mal Strom, mal ${KERN_FAKTOR} mit Eisenkern).`,
   ablesen:
-    "Eine Spule, deren Batteriepolung verdeckt ist, und eine Kompassnadel darunter. Das Kind liest am Ausschlag der Nadel ab, wo der Nordpol der Spule liegt (oder dass kein Strom fließt).",
+    "Zwei Spulen A und B, deren Batteriepolung verdeckt ist, je mit einem Schalter und einer Kompassnadel darunter. Das Kind liest für jede Spule am Ausschlag der Nadel ab, wo ihr Nordpol liegt oder dass sie keinen hat (Schalter offen).",
 };
 
 export const about = {

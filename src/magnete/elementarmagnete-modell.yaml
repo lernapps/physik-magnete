@@ -12,7 +12,10 @@ blocks:
           Nach dieser Seite kannst du erklären, wie man ein Stück Eisen zu einem Magneten macht und wie es seine Wirkung wieder verliert. Du weißt schon: Ein Magnet hat einen Nordpol und einen Südpol, und beim Durchbrechen hat jedes Stück wieder beide Pole.
       - type: text
         text: |
-          Das Bild zeigt ein Eisenstück, in dem viele kleine Magnete liegen. Jeder ist ein Pfeil: die ausgefüllte Hälfte ist sein Nordpol. Zeigen alle Nordpole der kleinen Magnete nach links, liegt am linken Ende des Stücks ein Nordpol (grauer Balken) und am rechten Ende ein Südpol (gestrichelt). Der Knopf „Mit dem Nordpol streichen“ führt den Nordpol eines Magneten in 4 Sekunden von links nach rechts über das Stück. „Schütteln“ wirft die kleinen Magnete durcheinander. „In der Mitte durchbrechen“ geht erst, wenn das Stück geordnet ist, und teilt es. „Schütteln“ macht es wieder unmagnetisch. Streiche, schüttle, brich durch. Was ändert sich an den kleinen Magneten, was am Stück?
+          Stell dir vor: Dein Kompass ist kaputt, du brauchst einen neuen. Du nimmst einen Eisennagel und streichst mehrmals mit einem Magneten darüber, immer in dieselbe Richtung. Danach zieht der Nagel selbst Büroklammern an. Was ist im Nagel passiert?
+      - type: text
+        text: |
+          Das Bild zeigt ein Eisenstück stark vergrößert, so wie man es sich vorstellt: Darin liegen viele kleine Magnete. Jeder ist ein Pfeil, die ausgefüllte Hälfte ist sein Nordpol. Zeigen alle Nordpole nach links, liegt am linken Ende des Stücks ein Nordpol (grauer Balken) und am rechten Ende ein Südpol (gestrichelt). Der Knopf „Mit dem Nordpol streichen“ führt den Nordpol eines Magneten in 4 Sekunden von links nach rechts über das Stück. „Schütteln“ wirft die kleinen Magnete durcheinander. „In der Mitte durchbrechen“ geht erst, wenn das Stück geordnet ist, und teilt es. Streiche, brich durch, schüttle. Was ändert sich an den kleinen Magneten, was am Stück?
       - type: vue-component
         id: eisenstueck-ausprobieren
         component: Elementarmagnete
@@ -27,13 +30,13 @@ blocks:
     blocks:
       - type: text
         text: |
-          Nach dem **Modell der Elementarmagnete** besteht Eisen aus winzigen Magneten, den **Elementarmagneten**. Sie sind schon da, auch im Eisen, das kein Magnet ist. Dort zeigen sie in alle Richtungen, und ihre Wirkungen heben sich auf.
+          Ein **Modell** ist eine Vorstellung, mit der man Beobachtungen erklärt. Nach dem **Modell der Elementarmagnete** besteht Eisen aus winzigen Magneten, den **Elementarmagneten**. Sie sind schon da, auch im Eisen, das kein Magnet ist. Dort zeigen sie in alle Richtungen, und ihre Wirkungen heben sich auf.
       - type: text
         text: |
-          Streichst du das Eisen mit einem Pol eines Magneten, drehen sich die Elementarmagnete und liegen dann geordnet in einer Richtung. Dann wirken sie zusammen: An einem Ende liegt ein Nordpol, am anderen ein Südpol. Streichst du mit dem Nordpol, entsteht am Ende, an dem du abhebst, ein Südpol. Man sagt: Das Eisen ist **magnetisiert**.
+          Streichst du das Eisen mit einem Pol eines Magneten, drehen sich die Elementarmagnete und liegen dann geordnet in einer Richtung. Dann wirken sie zusammen: An einem Ende liegt ein Nordpol, am anderen ein Südpol. Streichst du mit dem Nordpol, entsteht am Ende, an dem du abhebst, ein Südpol, und am Anfang des Strichs ein Nordpol. Man sagt: Das Eisen ist **magnetisiert**. Streichst du ein zweites Mal, ordnet der neue Strich die Elementarmagnete neu, egal wie sie vorher lagen.
       - type: text
         text: |
-          Hitze, Schläge und Schütteln bringen die Elementarmagnete wieder durcheinander. Der Magnet verliert seine Wirkung: Er ist **entmagnetisiert**. Beim Durchbrechen bleiben die Elementarmagnete geordnet, darum hat jedes Stück zwei Pole.
+          Starke Hitze (Eisen verliert seinen Magnetismus erst bei über 768 °C; dann glüht es schon rot), kräftige Schläge und Schütteln bringen die Elementarmagnete wieder durcheinander. Der Magnet verliert seine Wirkung: Er ist **entmagnetisiert**. Beim Durchbrechen bleiben die Elementarmagnete geordnet, darum hat jedes Stück zwei Pole.
       - type: note
         title: Merke
         blocks:
@@ -48,59 +51,75 @@ blocks:
         id: pol-beim-streichen
         given:
           e: { pick: 1, from: { data: streichen } }
-          d: { oneOf: ["einen Eisennagel", "einen Stahlstab", "eine Stricknadel aus Stahl", "eine Eisenschraube"] }
+          d:
+            {
+              oneOf:
+                ["einen Eisennagel", "einen Stahlstab", "einen Schraubenzieher aus Stahl", "einen Draht aus Eisen"],
+            }
         task:
-          text: "Du streichst {{d}} mit dem {{e.p}} eines Magneten {{e.weg}} und hebst den Magneten am Ende ab. Welcher Pol entsteht am {{e.ende}} Ende?"
+          text: "Du hast {{d}}, der noch kein Magnet ist. {{e.text}} Welcher Pol liegt nach jedem der drei Schritte am linken Ende?"
         answer:
           value: "e.antwort"
           compare:
-            choice:
-              - "Es entsteht ein Nordpol."
-              - "Es entsteht ein Südpol."
-              - "Es entsteht kein Pol, Eisen bleibt Eisen."
+            choice: "e.optionen"
         mistakes:
           - value: "e.falsch"
-            message: Du hast den Pol des Magneten für den Pol am Abhebeende genommen. Am Ende, an dem du abhebst, entsteht der andere Pol.
-        hint: "Die Elementarmagnete drehen sich, weil der Pol des Magneten sie anzieht oder abstößt. Überlege, wohin ihre Nordpole zeigen, wenn der Magnet sie verlässt."
+            message: Du hast angenommen, am Ende, an dem du abhebst, bleibe der Pol des Magneten. Dort entsteht aber der andere Pol. Prüfe jeden Strich noch einmal.
+          - value: "e.falsch2"
+            message: Hitze und kräftige Schläge bringen die Elementarmagnete durcheinander. Was bleibt dann von den Polen übrig?
+        hint: "Geh Schritt für Schritt vor. Ein neuer Strich ordnet die Elementarmagnete neu, egal wie sie vorher lagen. Am Ende, an dem du abhebst, entsteht der andere Pol als der, mit dem du streichst."
         steps:
-          - "Der {{e.p}} des Magneten dreht die Elementarmagnete. Nach dem Streichen liegen sie geordnet, und am Ende, an dem du abhebst, entsteht der andere Pol als der, mit dem du streichst."
-          - "Am anderen Ende liegt der gleiche Pol wie der des Magneten. Am {{e.ende}} Ende gilt also: {{e.antwort}}"
+          - "Bei jedem Strich liegt am Anfang des Strichs der Pol, mit dem du streichst, und am Ende, an dem du abhebst, der andere Pol."
+          - "Hitze oder Schläge bringen die Elementarmagnete durcheinander: Danach hat das linke Ende keinen Pol."
+          - "Für {{d}} ergibt das am linken Ende: {{e.antwort}}."
       - type: single-choice
         id: heisser-magnet
-        text: Ein Magnet verliert seine Wirkung, wenn man ihn lange erhitzt. Was sagt das Modell der Elementarmagnete dazu?
+        text: Du erhitzt einen magnetisierten Nagel in einer heißen Flamme, bis er hellrot glüht, und lässt ihn abkühlen. Dann hältst du ihn an Büroklammern. Was beobachtest du, und wie erklärt es das Modell?
         options:
-          - text: Die Elementarmagnete geraten durcheinander und wirken nicht mehr zusammen.
+          - text: "Er hält keine mehr: Die Elementarmagnete liegen durcheinander."
             correct: true
-            info: Hitze bewegt die kleinen Magnete. Sie zeigen nicht mehr in eine Richtung, ihre Wirkungen heben sich auf.
-          - text: Jeder Elementarmagnet wird durch die Hitze schwächer und wirkt kaum noch.
+            info: Hitze bringt die Elementarmagnete in Unordnung. Ihre Wirkungen heben sich auf, der Nagel ist entmagnetisiert.
+          - text: "Er hält keine mehr: Die Elementarmagnete sind verbrannt."
             correct: false
-            info: Die einzelnen Elementarmagnete bleiben so stark wie vorher. Nur ihre Ordnung geht verloren.
-          - text: Die Elementarmagnete schmelzen und verbinden sich zu einem einzigen Stück.
+            info: Die Elementarmagnete bleiben im Eisen. Nur ihre Ordnung geht verloren; ein neuer Strich ordnet sie wieder.
+          - text: "Er hält mehr: Die Hitze hat die Elementarmagnete gestärkt."
             correct: false
-            info: Die Elementarmagnete bleiben einzeln. Das wäre auch das Gegenteil von Unordnung.
-          - text: Die Elementarmagnete verschwinden, weil die Hitze sie verbraucht hat.
+            info: Hitze macht die Elementarmagnete nicht stärker. Sie bringt sie durcheinander.
+          - text: "Er hält gleich viele: Elementarmagnete ändern sich nicht."
             correct: false
-            info: Die Elementarmagnete sind in jedem Eisen vorhanden. Sie verschwinden nicht, sie liegen nur nicht mehr geordnet.
-        explanation: Beim Erhitzen geraten die Elementarmagnete durcheinander. Der Magnet wird entmagnetisiert.
-      - type: true-false
+            info: Die Elementarmagnete selbst bleiben, aber ihre Ordnung ändert sich durch Hitze.
+        explanation: Beim Erhitzen geraten die Elementarmagnete durcheinander. Der Nagel wird entmagnetisiert, kann aber wieder magnetisiert werden.
+      - type: single-choice
         id: elementarmagnete-erst-nach-streichen
-        text: Im Eisennagel entstehen die Elementarmagnete erst, wenn man ihn mit einem Magneten streicht.
-        answer: false
+        text: Was geschieht nach dem Modell mit den Elementarmagneten in einem Eisennagel, wenn du ihn mit einem Magneten streichst?
+        options:
+          - text: Sie sind schon im Nagel und drehen sich in eine Richtung.
+            correct: true
+            info: Die Elementarmagnete sind auch im unmagnetischen Eisen. Das Streichen ordnet sie nur.
+          - text: Sie entstehen erst beim Streichen und füllen dann den Nagel.
+            correct: false
+            info: Nach dem Modell sind sie schon vorher da. Sonst hätte jedes Bruchstück eines Nagels keine Elementarmagnete.
+          - text: Sie wandern vom Magneten in den Nagel und bleiben dort.
+            correct: false
+            info: Der Magnet gibt nichts ab. Er bleibt so stark wie vorher, auch nach vielen Strichen.
+          - text: Sie werden beim Streichen größer, bis sie sich berühren.
+            correct: false
+            info: Die Elementarmagnete bleiben gleich groß. Nur ihre Richtung ändert sich.
         explanation: Die Elementarmagnete sind schon im unmagnetischen Eisen. Dort zeigen sie in alle Richtungen. Das Streichen ordnet sie nur.
       - type: single-choice
         id: modell-grenze
         text: Eine Mitschülerin fragt, ob man Elementarmagnete mit einem guten Mikroskop sehen kann. Was antwortest du?
         options:
-          - text: Nein, man sieht nur Wirkungen. Eine Vorstellung hilft, sie zu erklären.
+          - text: "Nein: Sie sind eine Vorstellung, die Beobachtungen erklärt."
             correct: true
-            info: Die Vorstellung der Elementarmagnete erklärt zum Beispiel das Durchbrechen und das Entmagnetisieren. Sie ist kein Foto vom Eisen.
-          - text: Ja, man sieht sie als winzige Pfeile, wenn man das Eisen stark vergrößert.
+            info: Das Modell erklärt zum Beispiel das Durchbrechen und das Entmagnetisieren. Es ist kein Foto vom Eisen.
+          - text: "Ja: Bei starker Vergrößerung sieht man Pfeile im Eisen."
             correct: false
             info: Die Pfeile im Bild sind gezeichnet. Im Eisen sieht man keine solchen Pfeile.
-          - text: Ja, aber nur in Eisen, das schon ein Magnet ist, sieht man sie.
+          - text: "Ja: Man sieht sie aber nur in Eisen, das magnetisch ist."
             correct: false
             info: Auch dann sieht man sie nicht. Nach dem Modell sind sie in jedem Eisen, magnetisch oder nicht.
-          - text: Nein, denn sie sind zu schwach, als dass ein Mikroskop sie zeigen könnte.
+          - text: "Nein: Sie sind zu klein, ein besseres Gerät zeigte sie."
             correct: false
-            info: Es liegt nicht an der Stärke. Die Elementarmagnete sind eine Vorstellung, die Beobachtungen erklärt.
+            info: "Mit besonderen Mikroskopen sieht man zwar Bereiche im Eisen, in denen die Magnetwirkung gleich ausgerichtet ist. Pfeile wie im Bild sieht man aber nie: Elementarmagnete sind eine Vorstellung."
         explanation: Elementarmagnete sind ein Modell. Es erklärt, was man beobachtet, aber es ist kein Bild.

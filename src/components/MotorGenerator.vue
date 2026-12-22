@@ -39,6 +39,9 @@ const laeuft = ref(false);
 const ruhig = ref(false);
 let uhr: ReturnType<typeof setInterval> | undefined;
 let zuletzt = 0;
+// Generator: die Spannung der letzten 2 Sekunden, für die Kurve unter dem Messgerät
+const verlauf = ref<{ t: number; u: number }[]>([]);
+const jetztZeit = ref(0);
 let rest = 0;
 
 function tick(): void {
@@ -48,6 +51,12 @@ function tick(): void {
   zuletzt = jetzt;
   if (props.art === "generator") {
     winkel.value = generatorWinkel(dt, drehzahl.value, winkel.value) % 360;
+    jetztZeit.value += dt;
+    const t = jetztZeit.value;
+    verlauf.value = [
+      ...verlauf.value.filter((p) => t - p.t <= 2),
+      { t, u: spannung(umpoler.value, winkel.value, drehzahl.value) },
+    ];
     return;
   }
   rest += dt;
@@ -118,7 +127,17 @@ const stromA = computed<1 | -1>(() => {
   if (props.art === "motor") return stromSeiteA(umpoler.value, winkel.value, polung.value);
   return cosw.value >= 0 ? -1 : 1;
 });
-const u = computed(() => spannung(umpoler.value, winkel.value, drehzahl.value));
+// Steht die Schleife still, ändert sich das Feld in ihr nicht: keine Spannung, auch wenn man sie von Hand stellt
+const u = computed(() => (laeuft.value ? spannung(umpoler.value, winkel.value, drehzahl.value) : 0));
+// Kurve: 2 s auf 280 Pixeln, ±6 V auf ±40 Pixeln; rechts ist „jetzt“
+const kurvePfad = computed(() =>
+  verlauf.value
+    .map(
+      (p, k) =>
+        `${k === 0 ? "M" : "L"}${(38 + (2 - (jetztZeit.value - p.t)) * 140).toFixed(1)} ${(58 - (p.u * 40) / 6).toFixed(1)}`,
+    )
+    .join(""),
+);
 const kraftA = computed(() => (props.art === "motor" ? stromA.value : 0));
 const moment = computed(() => drehmoment(umpoler.value, winkel.value, polung.value));
 const bogenA = computed(() => {
@@ -238,6 +257,19 @@ const umdrehung = computed(() => umdrehungen(zustand.value));
 
     <div v-if="art === 'generator' && ohneMessgeraet !== true" class="messung">
       <Zeigerinstrument name="Voltmeter" :wert="u" :bereich="6" einheit="V" :teilung="1" :zahlen="3" null-mitte />
+      <svg viewBox="0 0 330 124" role="img" aria-label="Kurve der Spannung in den letzten 2 Sekunden.">
+        <rect x="0" y="0" width="330" height="124" class="grund" />
+        <text x="44" y="14" class="beschr">Spannung in V</text>
+        <path d="M38 58H324M38 16V100" class="achse" />
+        <text x="32" y="22" text-anchor="end" class="beschr">6</text>
+        <text x="32" y="62" text-anchor="end" class="beschr">0</text>
+        <text x="32" y="102" text-anchor="end" class="beschr">−6</text>
+        <text x="38" y="116" text-anchor="middle" class="beschr">−2</text>
+        <text x="178" y="116" text-anchor="middle" class="beschr">−1</text>
+        <text x="318" y="116" text-anchor="middle" class="beschr">0</text>
+        <text x="248" y="116" text-anchor="middle" class="beschr">Zeit in s</text>
+        <path :d="kurvePfad" class="verlauf" />
+      </svg>
       <p class="zeile" aria-live="off">Drehzahl: {{ drehzahlText }} Umdrehungen je Sekunde.</p>
     </div>
     <p v-else-if="art === 'motor' && ohneKraefte !== true" class="zeile" aria-live="polite">
@@ -288,6 +320,16 @@ const umdrehung = computed(() => umdrehungen(zustand.value));
 </template>
 
 <style scoped>
+.verlauf {
+  fill: none;
+  stroke: var(--page-text);
+  stroke-width: 2;
+}
+.achse {
+  stroke: var(--page-muted);
+  stroke-width: 1;
+}
+
 .motor {
   display: grid;
   gap: 0.6rem;

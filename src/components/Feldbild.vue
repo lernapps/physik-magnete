@@ -3,7 +3,7 @@
 // Spule, zwei Drähte oder die Erde. Es zeigt die Wirklichkeit des Modells, das Magnet.ts rechnet; dieselbe Rechnung
 // prüft die Aufgaben. Pole: ausgefüllt und „N“ = Nordpol, nur umrandet und „S“ = Südpol (Form, nicht Farbe).
 import { computed, onMounted, ref, useId } from "vue";
-import { aufbau, betrag, bezug, feld, feldlinie, imKoerper, nadelWinkel, richtungVon, zufall } from "./Magnet.ts";
+import { aufbau, betrag, bezug, feld, feldlinienBild, imKoerper, nadelWinkel, richtungVon, zufall } from "./Magnet.ts";
 import type { Quelle, Rechteck, Vek } from "./Magnet.ts";
 
 type Stell = "darstellung" | "umpolen" | "kompass" | "form" | "strom" | "schalter";
@@ -45,6 +45,8 @@ const props = defineProps<{
   drahtZeichen?: boolean;
   /** Zeigt den Kompass an dem Ort (kompassX, kompassY), ohne dass man ihn führen kann. */
   kompassFest?: boolean;
+  /** Welche Ansichten die Knöpfe anbieten; ohne Wert alle drei. */
+  darstellungen?: ("nadeln" | "spaene" | "linien")[];
   /** Der Kompass startet an diesem Ort (x, y). */
   kompassX?: number;
   kompassY?: number;
@@ -68,7 +70,7 @@ const MITTE = 111;
 const E = 30;
 const px = (x: number) => W / 2 + x * E;
 const py = (y: number) => MITTE - y * E;
-const GRENZE: Vek = { x: 5.5, y: 3.7 };
+const GRENZE: Vek = { x: 5.5, y: 3.4 };
 
 const a = computed(() => {
   const q = form.value;
@@ -84,11 +86,19 @@ const a = computed(() => {
           windungen: props.windungen ?? 8,
           strom: stromRichtung.value,
         });
+  // ein einzelner Draht steht in der Mitte; das Erdfeld ist so schwach, dass die Stelle, an der sich beide Felder
+  // aufheben, außerhalb des Bildes liegt
+  if (q === "leiter" && props.stromLinks === undefined)
+    return {
+      ...basis,
+      draehte: [{ x: 0, y: 0, i: an.value ? stromRichtung.value : 0 }],
+      hintergrund: hinter === undefined ? undefined : { x: 0, y: 0.17 },
+    };
   if (q === "leiter")
     return {
       ...basis,
       draehte: [
-        ...(props.stromLinks !== undefined ? [{ x: -2, y: 0, i: props.stromLinks }] : []),
+        { x: -2, y: 0, i: props.stromLinks ?? 0 },
         { x: 2, y: 0, i: an.value ? stromRichtung.value : 0 },
       ],
       hintergrund: hinter,
@@ -109,6 +119,8 @@ const nadeln = computed(() => {
       if (props.ohneAchsen === true && (x === 0 || y === 0)) continue;
       if (a.value.quelle === "spule" && Math.abs(y) < 0.95 && Math.abs(x) < 2.1) continue;
       if (a.value.quelle === "erde" && Math.hypot(x, y) < (a.value.kugel ?? 0) + 0.1) continue;
+      // nicht auf die Beschriftungen der geografischen Pole
+      if (a.value.quelle === "erde" && Math.abs(y) === 2 && Math.abs(x) <= 2) continue;
       liste.push({ x, y, w: nadelWinkel(a.value, { x, y }) });
     }
   return liste;
@@ -142,9 +154,7 @@ const spaene = computed(() => {
 // Feldlinien: Pfad und ein Pfeil in der Mitte
 const linien = computed(() => {
   const liste: { d: string; pfeil: { x: number; y: number; w: number }[] }[] = [];
-  const startpunkte = a.value.quelle === "leiter" ? leiterSaat.value : a.value.saat;
-  for (const s of startpunkte) {
-    const pkt = feldlinie(a.value, s, GRENZE);
+  for (const pkt of feldlinienBild(a.value, GRENZE)) {
     if (pkt.length < 3) continue;
     const d = pkt.map((p, k) => `${k === 0 ? "M" : "L"}${px(p.x).toFixed(1)} ${py(p.y).toFixed(1)}`).join("");
     const pfeil: { x: number; y: number; w: number }[] = [];
@@ -168,11 +178,6 @@ const linien = computed(() => {
     liste.push({ d, pfeil });
   }
   return liste;
-});
-const leiterSaat = computed(() => {
-  const s: Vek[] = [];
-  for (const dr of a.value.draehte) if (dr.i !== 0) for (const r of [0.7, 1.2, 1.7]) s.push({ x: dr.x + r, y: dr.y });
-  return s;
 });
 
 // Magnetkörper: je zwei Hälften, N ausgefüllt, S umrandet
@@ -216,8 +221,15 @@ const buchstaben = computed(() => {
 // Kompass zum Führen
 const kompassWinkel = computed(() => nadelWinkel(a.value, kompass.value));
 const kompassText = computed(() => `Die Spitze der Nadel zeigt nach ${richtungVon(kompassWinkel.value)}.`);
+// Der Kompass bleibt ganz im Bild und liegt nie auf dem Magneten, der Erde oder einem Draht
 function setzeKompass(x: number, y: number): void {
-  kompass.value = { x: Math.max(-5.2, Math.min(5.2, x)), y: Math.max(-3.4, Math.min(3.4, y)) };
+  const p = { x: Math.max(-4.6, Math.min(4.6, x)), y: Math.max(-2.7, Math.min(2.8, y)) };
+  const aa = a.value;
+  if (imKoerper(aa, p, 0.85)) return;
+  if (aa.quelle === "erde" && Math.hypot(p.x, p.y) < (aa.kugel ?? 0) + 0.85) return;
+  if (aa.quelle === "spule" && Math.abs(p.y) < 1.6 && Math.abs(p.x) < 2.9) return;
+  if (aa.draehte.some((d) => Math.hypot(p.x - d.x, p.y - d.y) < 0.95)) return;
+  kompass.value = p;
 }
 const svg = ref<SVGSVGElement | null>(null);
 function aufPunkt(e: PointerEvent): void {
@@ -239,7 +251,7 @@ function taste(e: KeyboardEvent): void {
   e.preventDefault();
 }
 const NADEL = (l: number): { n: string; s: string } => {
-  const w = l * 0.17;
+  const w = l * 0.21;
   return {
     n: `M0 ${-w}L${l / 2} 0L0 ${w}Z`,
     s: `M0 ${-w}L${-l / 2} 0L0 ${w}Z`,
@@ -275,18 +287,38 @@ const spulenPole = computed(() => {
 const mounted = ref(false);
 onMounted(() => (mounted.value = true));
 const beschreibung = computed(() => {
-  const was = darst.value === "nadeln" ? "Kompassnadeln" : darst.value === "spaene" ? "Eisenfeilspäne" : "Feldlinien";
-  return `${props.name}. Dargestellt mit ${was}.`;
+  const was =
+    darst.value === "nadeln"
+      ? " Dargestellt mit Kompassnadeln."
+      : darst.value === "spaene"
+        ? " Dargestellt mit Eisenfeilspänen."
+        : darst.value === "linien"
+          ? " Dargestellt mit Feldlinien."
+          : "";
+  const q =
+    form.value === props.quelle
+      ? ""
+      : form.value === "hufeisen"
+        ? " Jetzt ein Hufeisenmagnet."
+        : " Jetzt ein Stabmagnet.";
+  const um =
+    umgekehrt.value !== (props.umgekehrt === true)
+      ? " Der Magnet ist umgedreht: Nordpol und Südpol sind getauscht."
+      : "";
+  return `${props.name}${q}${um}${was}`;
 });
 const quellen: { q: Quelle; t: string }[] = [
   { q: "stab", t: "Stabmagnet" },
   { q: "hufeisen", t: "Hufeisenmagnet" },
 ];
-const darstellungen: { d: Zeige; t: string }[] = [
+const ansichten: { d: Zeige; t: string }[] = [
   { d: "nadeln", t: "Kompassnadeln" },
   { d: "spaene", t: "Eisenfeilspäne" },
   { d: "linien", t: "Feldlinien" },
 ];
+const darstellungen = computed(() =>
+  ansichten.filter((x) => props.darstellungen === undefined || (props.darstellungen as Zeige[]).includes(x.d)),
+);
 </script>
 
 <template>
@@ -334,12 +366,13 @@ const darstellungen: { d: Zeige; t: string }[] = [
       <!-- Erdkugel mit dem Stabmagneten im Inneren (Modell) -->
       <g v-if="a.kugel !== undefined">
         <circle :cx="px(0)" :cy="py(0)" :r="a.kugel * E" class="kugel" />
+        <path :d="`M${px(-a.kugel)} ${py(0)}H${px(a.kugel)}`" class="aequator" />
         <path :d="`M${px(-0.3)} ${py(0)}H${px(0.3)}V${py(-0.9)}H${px(-0.3)}Z`" class="n-koerper" />
         <path :d="`M${px(-0.3)} ${py(0.9)}H${px(0.3)}V${py(0)}H${px(-0.3)}Z`" class="s-koerper" />
         <text :x="px(0)" :y="py(0.45) + 5" text-anchor="middle" class="buchstabe-s">S</text>
         <text :x="px(0)" :y="py(-0.45) + 5" text-anchor="middle" class="buchstabe-n">N</text>
-        <text :x="px(0)" :y="py(a.kugel) - 6" text-anchor="middle" class="beschr">geografischer Nordpol</text>
-        <text :x="px(0)" :y="py(-a.kugel) + 15" text-anchor="middle" class="beschr">geografischer Südpol</text>
+        <text :x="px(0)" :y="py(a.kugel) - 6" text-anchor="middle" class="beschr halo">geografischer Nordpol</text>
+        <text :x="px(0)" :y="py(-a.kugel) + 15" text-anchor="middle" class="beschr halo">geografischer Südpol</text>
       </g>
 
       <!-- Spule: Windungen, vorn dick mit Pfeil in Stromrichtung -->
@@ -428,12 +461,15 @@ const darstellungen: { d: Zeige; t: string }[] = [
           <path :d="klein.s" class="s-teil" />
           <path :d="klein.n" class="n-teil" />
         </g>
-        <text :x="38" :y="H - 9" class="beschr">Spitze = Nordpol der Nadel</text>
+        <text :x="38" :y="H - 9" class="beschr">ausgefüllte Spitze = Nordpol der Nadel</text>
       </g>
     </svg>
 
     <p v-if="a.quelle === 'leiter' && !an" class="zeile" role="status">
       Ohne Strom gibt es kein Feld um den Draht. Die Nadeln zeigen alle nach Norden, nach oben.
+    </p>
+    <p v-if="a.quelle === 'leiter' && darst === 'linien' && hintergrund === true" class="zeile">
+      Die Feldlinien zeigen nur das Feld des Drahts, ohne das Feld der Erde.
     </p>
     <p v-if="st('kompass')" class="zeile" aria-live="polite">
       Kompass: {{ kompassText }} Zieh ihn mit der Maus oder dem Finger, oder nutze die Pfeiltasten.
@@ -516,6 +552,17 @@ svg {
   font:
     700 14px system-ui,
     sans-serif;
+}
+.halo {
+  paint-order: stroke;
+  stroke: var(--page-background);
+  stroke-width: 4px;
+}
+.aequator {
+  fill: none;
+  stroke: var(--page-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
 }
 .beschr {
   fill: var(--page-muted);

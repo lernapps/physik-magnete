@@ -12,7 +12,7 @@ blocks:
           Nach dieser Seite kannst du das Feld eines Stabmagneten mit Feldlinien zeichnen und lesen. Du kennst die Pole eines Magneten: Nordpol (N) und Südpol (S). Ein Magnet zieht Eisen auch aus der Ferne an. Den Raum um ihn, in dem er wirkt, nennt man **Magnetfeld**. Man sieht es nicht, aber Kompassnadeln zeigen es an.
       - type: text
         text: |
-          Im Bild stehen viele Kompassnadeln um einen Stabmagneten. Bei jeder Nadel ist die ausgefüllte Spitze der Nordpol der Nadel. Der Kreis mit der großen Nadel ist ein Kompass, den du führst: Ziehe ihn mit der Maus oder dem Finger, oder nimm die Pfeiltasten. Die drei Knöpfe oben wechseln zwischen Kompassnadeln, Eisenfeilspänen und Feldlinien (gezeichneten Linien, die dem Feld folgen), die Knöpfe darunter zwischen Stabmagnet und Hufeisenmagnet. „Magnet umdrehen“ vertauscht die Pole. Wohin zeigt die Spitze nahe dem Nordpol des Magneten, wohin nahe dem Südpol?
+          Im Bild stehen viele Kompassnadeln um einen Stabmagneten. Bei jeder Nadel ist die ausgefüllte Spitze der Nordpol der Nadel. Der Kreis mit der großen Nadel ist ein Kompass, den du führst: Ziehe ihn mit der Maus oder dem Finger, oder nimm die Pfeiltasten. Die drei Knöpfe unter dem Bild wechseln zwischen Kompassnadeln, Eisenfeilspänen und Feldlinien (gezeichneten Linien, die dem Feld folgen), die Knöpfe darunter zwischen Stabmagnet und Hufeisenmagnet. „Magnet umdrehen“ vertauscht die Pole. Wohin zeigt die Spitze nahe dem Nordpol des Magneten, wohin nahe dem Südpol?
       - type: vue-component
         id: feld-ausprobieren
         component: Feldbild
@@ -46,6 +46,9 @@ blocks:
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: |
+          Ein Rätsel aus dem Unterricht: Deine Lehrerin legt einen Stabmagneten auf den Tisch und deckt ihn mit einer grauen Pappe zu. Rundherum stellt sie Kompassnadeln auf. Du siehst nur die Nadeln. Im Bild ist die Pappe das graue Feld mit dem „?“. Wähle unter dem Bild die Seite, auf der der Nordpol liegt, und drücke „Prüfen“. „Neue Aufgabe“ legt den Magneten anders hin.
       - type: vue-component
         id: pol-unter-abdeckung
         component: FeldAufgabe
@@ -55,26 +58,26 @@ blocks:
           frage: Ein Magnet liegt unter der Abdeckung. Auf welcher Seite liegt sein Nordpol?
         examples:
           accepted:
-            - { answer: oben, seed: 3 }
+            - { answer: links, seed: 3 }
           rejected:
-            - { answer: unten, seed: 3 }
+            - { answer: rechts, seed: 3 }
       - type: single-choice
         id: spitze-zum-nordpol
-        text: "Eine Mitschülerin sagt: „Die Spitze der Nadel zeigt auf den Nordpol des Magneten. Darum liegt der Nordpol dort, wohin die Spitzen zeigen.“ Was stimmt?"
+        text: Du stellst einen Kompass rechts neben das rechte Ende eines Stabmagneten. Die Spitze der Nadel zeigt vom Magneten weg. Dann drehst du den Magneten um und lässt den Kompass stehen. Was zeigt die Spitze jetzt, und warum?
         options:
-          - text: Dort liegt der Südpol, denn der Nordpol der Nadel wird vom Südpol angezogen.
+          - text: "Zum Magneten hin: Jetzt liegt dort ein Südpol."
             correct: true
-            info: Ungleiche Pole ziehen sich an. Die Spitze ist der Nordpol der Nadel, also zeigt sie zum Südpol des Magneten.
-          - text: Dort liegt der Nordpol, denn der Nordpol der Nadel wird vom Nordpol angezogen.
+            info: Vorher zeigte die Spitze weg, also lag rechts ein Nordpol. Nach dem Umdrehen liegt dort der Südpol, und er zieht den Nordpol der Nadel an.
+          - text: "Zum Magneten hin: Jetzt liegt dort ein Nordpol."
             correct: false
-            info: Gleiche Pole stoßen sich ab. Die Nadel dreht sich so, dass ihr Nordpol dem Südpol zugewandt ist.
-          - text: "Das hängt vom Abstand ab: Nahe am Magneten wird die Nadel angezogen, weiter weg abgestoßen."
+            info: Die Beobachtung stimmt, der Grund nicht. Ein Nordpol würde die Spitze, den Nordpol der Nadel, abstoßen.
+          - text: "Weiter vom Magneten weg: Spitzen zeigen nach außen."
             correct: false
-            info: Der Abstand ändert nur, wie stark die Nadel dreht. Nahe dem Südpol zeigt die Spitze dorthin, nahe dem Nordpol weg.
-          - text: Dort liegt kein Pol, denn die Nadel wird nur von der Erde nach Norden angezogen.
+            info: Die Spitze zeigt nicht immer nach außen. Sie zeigt zum Südpol hin und vom Nordpol weg.
+          - text: "Nach Norden: Der Kompass folgt nur dem Erdfeld."
             correct: false
-            info: Nahe dem Magneten ist sein Feld viel stärker als das der Erde. Die Nadel wird dann vom Magneten angezogen oder abgestoßen.
-        explanation: Die Spitze einer Nadel ist ihr Nordpol. Sie zeigt zum Südpol des Magneten.
+            info: Dicht am Magneten ist sein Feld viel stärker als das der Erde. Die Nadel folgt ihm.
+        explanation: Die Spitze ist der Nordpol der Nadel. Sie zeigt zum Südpol des Magneten. Nach dem Umdrehen liegt der Südpol auf der Seite des Kompasses.
       - type: vue-component
         id: nadel-am-punkt
         component: FeldAufgabe
@@ -86,11 +89,23 @@ blocks:
             - { answer: rechts oben, seed: 5 }
           rejected:
             - { answer: oben, seed: 5 }
-      - type: true-false
+      - type: single-choice
         id: linien-kreuzen
-        text: Zwei Feldlinien eines Magneten können sich an einer Stelle kreuzen.
-        answer: false
-        explanation: An jedem Ort zeigt die Nadel in genau eine Richtung. Eine Kreuzung hätte zwei Richtungen an einem Ort.
+        text: Ein Mitschüler zeichnet die Feldlinien eines Stabmagneten. Welche Stelle seiner Zeichnung ist sicher falsch?
+        options:
+          - text: Zwei Linien kreuzen sich neben dem Magneten.
+            correct: true
+            info: An jedem Ort zeigt eine Nadel in genau eine Richtung. Eine Kreuzung hätte an einem Ort zwei Richtungen.
+          - text: Nahe den Polen liegen die Linien dichter.
+            correct: false
+            info: Das stimmt so. Nahe den Polen ist das Feld am stärksten, darum liegen die Linien dort dicht.
+          - text: Außen laufen die Pfeile vom Nordpol zum Südpol.
+            correct: false
+            info: Das stimmt so. Außerhalb des Magneten zeigen die Feldlinien vom Nordpol zum Südpol.
+          - text: Einige Linien laufen über den Bildrand hinaus.
+            correct: false
+            info: Das ist erlaubt. Das Feld reicht weiter, als das Bild zeigt; die Zeichnung zeigt nur einige Linien.
+        explanation: Feldlinien kreuzen sich nie, denn eine Nadel zeigt an jedem Ort in genau eine Richtung.
       - type: single-choice
         id: spaene-oder-nadeln
         text: Über einem Magneten haben sich Eisenfeilspäne in Reihen gelegt. Du zeichnest die Reihen ab. Was fehlt in deiner Zeichnung noch, damit sie ein Feldlinienbild ist?

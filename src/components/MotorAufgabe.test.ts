@@ -76,7 +76,12 @@ test("kurve: bei Schleifringen dauert die Umdrehung so lang wie die Periode, bei
   for (const seed of seeds) {
     const t = gen("kurve", seed);
     const p = t.periode;
-    expect(Number(t.richtig)).toBe(t.umpoler === "ringe" ? p : 2 * p);
+    const umdrehung = t.umpoler === "ringe" ? p : 2 * p;
+    expect(Number(t.richtig)).toBe(t.groesse === "dauer" ? umdrehung : 1 / umdrehung);
+    // die Lösung steht unter den Optionen, die Zeitachse zeigt zwei bis acht Wiederholungen
+    expect(t.optionen.some((o) => o.id === t.richtig)).toBe(true);
+    expect(t.dauer / p).toBeGreaterThanOrEqual(2);
+    expect(t.dauer / p).toBeLessThanOrEqual(8);
     // die Kurve wiederholt sich nach genau einer Periode (Kommutator) beziehungsweise sie ist nach einer halben negativ (Ringe)
     expect(kurvenWert(t, 0.2)).toBeCloseTo(kurvenWert(t, 0.2 + (t.umpoler === "ringe" ? p : p)), 9);
     if (t.umpoler === "kommutator") for (let z = 0; z < 2; z += 0.1) expect(kurvenWert(t, z)).toBeGreaterThanOrEqual(0);
@@ -84,4 +89,6 @@ test("kurve: bei Schleifringen dauert die Umdrehung so lang wie die Periode, bei
   }
   const umpoler = new Set(seeds.map((s) => gen("kurve", s).umpoler));
   expect(umpoler).toEqual(new Set(["ringe", "kommutator"]));
+  const groessen = new Set(seeds.map((s) => gen("kurve", s).groesse));
+  expect(groessen).toEqual(new Set(["dauer", "drehzahl"]));
 });

@@ -73,3 +73,28 @@ for (const block of alle) {
     expect(falsch / SEEDS.length).toBeGreaterThanOrEqual(SCHWELLE);
   });
 }
+
+// Runde 2: keine feste Antwort trifft bei mehr als 30 % der Nummern 1 bis 67, und der Vorrat hat mindestens 67
+// verschiedene Aufgaben (gezählt über 400 Nummern).
+const HOECHSTENS = 0.3;
+const VORRAT = 67;
+for (const block of alle) {
+  const aufgabe = (seed: number) =>
+    generate(
+      block as unknown as Parameters<typeof generate>[0],
+      seed,
+      daten as unknown as Parameters<typeof generate>[2],
+    );
+  test(`${String(block.id)}: keine feste Antwort über 30 %`, () => {
+    const zahl = new Map<string, number>();
+    for (const seed of SEEDS) {
+      const k = JSON.stringify(einfach(aufgabe(seed).answer));
+      zahl.set(k, (zahl.get(k) ?? 0) + 1);
+    }
+    expect(Math.max(...zahl.values()) / SEEDS.length).toBeLessThanOrEqual(HOECHSTENS);
+  });
+  test(`${String(block.id)}: mindestens 67 verschiedene Aufgaben`, () => {
+    const verschieden = new Set(Array.from({ length: 400 }, (_, i) => JSON.stringify(einfach(aufgabe(i + 1).values))));
+    expect(verschieden.size).toBeGreaterThanOrEqual(VORRAT);
+  });
+}

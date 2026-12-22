@@ -123,13 +123,15 @@ test("erde: Punkte rund um die Erde, die Nadel folgt der Feldlinie, „nach oben
   expect(richtungen.size).toBeGreaterThanOrEqual(4);
 });
 
-test("strom: vier Kombinationen kommen vor; die Umkehr beider Drähte ist der naive Fehler", () => {
+test("strom: acht Fälle (aus, in, ohne Strom je Draht) kommen vor; der naive Fehler kehrt jeden Draht mit Strom um", () => {
   const k = new Set(seeds.map((s) => gen("strom", s).richtig));
-  expect(k).toEqual(new Set(["++", "+-", "-+", "--"]));
+  expect(k).toEqual(new Set(["++", "+-", "-+", "--", "+0", "-0", "0+", "0-"]));
   for (const seed of seeds) {
     const t = gen("strom", seed);
     expect(t.bild.hintergrund).toBe(true);
-    expect(t.naiv).toBe(t.richtig.replace(/./g, (c) => (c === "+" ? "-" : "+")));
+    expect(naiv(t)).toBe(t.richtig.replace(/[+-]/g, (c) => (c === "+" ? "-" : "+")));
+    expect(t.optionen).toHaveLength(4);
+    expect(new Set(t.optionen.map((o) => o.id)).size).toBe(4);
   }
 });
 

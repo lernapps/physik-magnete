@@ -7,6 +7,7 @@ import {
   erde,
   feld,
   feldlinie,
+  feldlinienBild,
   flussBei,
   hufeisen,
   induktion,
@@ -107,4 +108,38 @@ test("der Zufall ist je Nummer fest", () => {
   const a = zufall(5);
   const b = zufall(5);
   expect([a(), a(), a()]).toEqual([b(), b(), b()]);
+});
+
+test("feldlinienBild: Linien laufen außen vom Nordpol weg und in Richtung des Feldes; Drähte zeigen Kreise", () => {
+  const G = { x: 5.5, y: 3.4 };
+  for (const a of [aufbau("stab"), aufbau("hufeisen"), aufbau("erde"), aufbau("spule", { windungen: 8, strom: 1 })]) {
+    const linien = feldlinienBild(a, G);
+    expect(linien.length).toBeGreaterThanOrEqual(4);
+    for (const l of linien) {
+      // jeder Schritt außerhalb des Körpers zeigt in Richtung des Feldes
+      for (let k = 2; k < Math.min(l.length, 40); k++) {
+        const p = l[k - 1] as { x: number; y: number };
+        const q = l[k] as { x: number; y: number };
+        const b = feld(a, p);
+        expect((q.x - p.x) * b.x + (q.y - p.y) * b.y).toBeGreaterThan(0);
+      }
+    }
+  }
+  // Stab: mindestens vier Linien kehren im Bild zum Südpol zurück
+  const stabLinien = feldlinienBild(aufbau("stab"), G);
+  const zurueck = stabLinien.filter((l) => {
+    const e = l[l.length - 1] as { x: number; y: number };
+    return Math.abs(e.x) < G.x && Math.abs(e.y) < G.y && e.x < 0;
+  });
+  expect(zurueck.length).toBeGreaterThanOrEqual(4);
+  // Draht: Kreise um den Draht, gegen den Uhrzeigersinn bei Strom aus dem Bild
+  const kreise = feldlinienBild({ ...draehte(0, 1), hintergrund: { x: 0, y: 0.2 } }, G);
+  expect(kreise.length).toBe(3);
+  for (const k of kreise) {
+    const r = k.map((p) => Math.hypot(p.x - 2, p.y));
+    expect(Math.max(...r) - Math.min(...r)).toBeLessThan(1e-9);
+    const a0 = k[0] as { x: number; y: number };
+    const a1 = k[1] as { x: number; y: number };
+    expect(a1.y - a0.y).toBeGreaterThan(0);
+  }
 });

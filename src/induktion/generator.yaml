@@ -12,7 +12,10 @@ blocks:
           Nach dieser Seite kannst du erklären, wie ein Generator aus Drehung Wechselspannung macht. Du kennst die Induktion: Ändert sich das Feld in einer Spule, entsteht eine Spannung. Und du kennst den Aufbau des Motors: eine Leiterschleife zwischen Nordpol und Südpol.
       - type: text
         text: |
-          Das Bild zeigt denselben Aufbau, aber ohne Batterie. Stattdessen dreht jemand die Schleife, und ein Voltmeter zeigt die Spannung. Der Regler stellt die Drehzahl ein, der Knopf „Kurbel drehen“ lässt die Schleife in Echtzeit kreisen. Mit dem Regler „Stellung“ stellst du die Schleife selbst. Die Kreise zeigen, in welche Richtung der Strom in den Seiten der Schleife fließen würde, wenn der Kreis geschlossen ist. Wie bewegt sich der Zeiger? Was ändert sich mit der Drehzahl? Was geschieht, wenn du auf Schleifringe oder Kommutator umschaltest?
+          Stell dir eine Kurbel-Taschenlampe vor: Du drehst an einer Kurbel, und die Lampe leuchtet. Hörst du auf zu kurbeln, wird sie dunkel. In der Lampe steckt ein kleiner Generator.
+      - type: text
+        text: |
+          Das Bild zeigt denselben Aufbau wie beim Motor, aber ohne Batterie. Stattdessen dreht jemand die Schleife, und ein Voltmeter zeigt die Spannung. Der Regler stellt die **Drehzahl** ein, also wie viele Umdrehungen die Schleife in einer Sekunde macht. Der Knopf „Kurbel drehen“ lässt die Schleife in Echtzeit kreisen, „Anhalten“ hält sie an. Unter dem Messgerät zeichnet eine Kurve die Spannung der letzten 2 Sekunden auf. Mit dem Regler „Stellung“ stellst du die Schleife selbst. Die Kreise zeigen, in welche Richtung der Strom in den Seiten der Schleife fließen würde, wenn der Kreis geschlossen ist. Wie bewegt sich der Zeiger? Was ändert sich mit der Drehzahl? Was geschieht, wenn du auf Schleifringe oder Kommutator umschaltest?
       - type: vue-component
         id: generator-ausprobieren
         component: MotorGenerator
@@ -35,7 +38,7 @@ blocks:
           Ein **Generator** hat denselben Aufbau wie der Motor. Man dreht die Schleife von außen, zum Beispiel mit einer Turbine. Dabei ändert sich das Feld, das durch die Schleife geht, und es entsteht eine Spannung. Liegt die Schleife waagerecht, geht gerade kein Feld durch sie hindurch, aber das Feld in ihr ändert sich am schnellsten: Dort ist die Spannung am größten. Steht die Schleife senkrecht zum Feld, geht das meiste Feld hindurch, aber es ändert sich gerade nicht: Dort ist die Spannung null.
       - type: text
         text: |
-          Nach jeder halben Umdrehung läuft die Schleife durch die senkrechte Stellung, und die Richtung der Spannung kehrt sich um. Mit **Schleifringen** gibt das **Wechselspannung**: Der Zeiger pendelt hin und her, und eine Umdrehung ist eine ganze Schwingung. Die Anzahl der Schwingungen je Sekunde heißt Frequenz, in Hertz (Hz). Mit einem **Kommutator** wird jede zweite Halbschwingung umgepolt: Die Spannung hat immer dieselbe Richtung, schwankt aber noch.
+          Nach jeder halben Umdrehung läuft die Schleife durch die senkrechte Stellung, und die Richtung der Spannung kehrt sich um. Mit **Schleifringen** gibt das **Wechselspannung**: Der Zeiger pendelt hin und her, und eine Umdrehung ist eine ganze Schwingung. Die Anzahl der Schwingungen je Sekunde heißt Frequenz, in Hertz (Hz). Mit einem **Kommutator** wird nach jeder halben Umdrehung umgepolt: Die Spannung hat immer dieselbe Richtung, schwankt aber noch. Ihre Kurve besteht aus gleichen **Buckeln** über der Null, und zwei Buckel sind eine Umdrehung.
       - type: text
         text: |
           Mehr Drehzahl heißt mehr Spannung und schnelleren Wechsel. In einem Kraftwerk treibt eine Turbine den Generator an. Das Stromnetz hat 50 Hz: Die Spannung schwingt 50-mal je Sekunde hin und her, die Richtung wechselt dabei 100-mal.
@@ -57,7 +60,7 @@ blocks:
           frage: Wie lange dauert eine Umdrehung der Spule?
         examples:
           accepted:
-            - { answer: "2", seed: 4 }
+            - { answer: "0.5", seed: 4 }
           rejected:
             - { answer: "1", seed: 4 }
       - type: generated
@@ -65,17 +68,17 @@ blocks:
         given:
           e: { pick: 1, from: { data: generatoren } }
         task:
-          text: "Ein Generator {{e.bauart}} erzeugt eine {{e.art}} {{e.f}} {{e.einheit}}. Wie viele Umdrehungen je Sekunde macht seine Spule?"
+          text: "Ein Generator {{e.bauart}} liefert {{e.gegeben}}. {{e.frage}}"
         answer:
           value: "e.antwort"
-          compare: { number: { format: integer, unit: "Umdrehungen je Sekunde" } }
+          compare: { number: { format: integer } }
         mistakes:
           - value: "e.falsch"
-            message: Du hast die Zahl der Schwingungen oder Buckel mit der Zahl der Umdrehungen gleichgesetzt. Prüfe, wie viele Schwingungen oder Buckel zu einer Umdrehung gehören. Das hängt davon ab, ob die Spannung umgepolt wird.
+            message: Prüfe, wie viele Schwingungen oder Buckel zu einer Umdrehung gehören. Das hängt davon ab, ob die Spannung nach jeder halben Umdrehung umgepolt wird.
         hint: "Bei Schleifringen ist eine Umdrehung eine ganze Schwingung. Beim Kommutator wird nach jeder halben Umdrehung umgepolt: Wie viele Buckel hat dann eine Umdrehung?"
         steps:
           - "Schleifringe: Eine Umdrehung ist eine ganze Schwingung. Kommutator: Eine Umdrehung hat zwei Buckel, denn nach jeder halben Umdrehung wird umgepolt."
-          - "Bei {{e.f}} {{e.einheit}} macht die Spule also {{answer}} Umdrehungen je Sekunde."
+          - "Hier: {{answer}} {{e.einheit}}."
       - type: single-choice
         id: doppelt-so-schnell
         text: Du drehst die Schleife eines Generators mit Schleifringen doppelt so schnell. Was ändert sich am Ausschlag des Zeigers?
@@ -95,18 +98,18 @@ blocks:
         explanation: "Doppelte Drehzahl: doppelte Spannung und doppelte Frequenz."
       - type: single-choice
         id: generator-gleich
-        text: Ein Fahrraddynamo erzeugt beim Fahren Strom für das Licht. Wie hängt das mit der Induktion zusammen?
+        text: Dein Fahrradlicht hängt an einem Dynamo, einem kleinen Generator. An der Ampel stehst du still, und das Licht geht aus. Warum?
         options:
-          - text: Ein Magnet dreht sich in einer Spule, das Feld ändert sich, und es entsteht eine Wechselspannung.
+          - text: Der Magnet dreht sich nicht, das Feld in der Spule bleibt gleich.
             correct: true
-            info: Das ist ein kleiner Generator. Je schneller man fährt, desto heller leuchtet das Licht.
-          - text: Die Batterie im Dynamo gibt den Strom ab, die Drehung schaltet ihn nur ein.
+            info: Im Dynamo dreht das Rad einen Magneten neben einer festen Spule. Steht das Rad, ändert sich das Feld in der Spule nicht, und es entsteht keine Spannung.
+          - text: Der Magnet im Dynamo verliert im Stand sein Feld.
             correct: false
-            info: Ein Dynamo hat keine Batterie. Der Strom entsteht aus der Drehung.
-          - text: Der Magnet im Dynamo magnetisiert die Speichen, und diese geben den Strom ab.
+            info: Der Magnet behält sein Feld. Es fehlt nur die Änderung des Feldes in der Spule.
+          - text: Die Spannung ist noch da, sie fließt nur beim Fahren.
             correct: false
-            info: Die Speichen haben mit dem Strom nichts zu tun. Der Strom entsteht in der Spule des Dynamos.
-          - text: Die Reibung am Reifen erzeugt Wärme, und die Wärme wird in Strom umgewandelt.
+            info: Ohne Änderung des Feldes entsteht gar keine Spannung. Und eine Spannung fließt nie, ein Strom fließt.
+          - text: Der Dynamo braucht den Fahrtwind, um zu arbeiten.
             correct: false
-            info: Die Reibung treibt nur die Drehung an. Den Strom macht die Induktion.
-        explanation: Der Dynamo ist ein Generator. Aus Drehung entsteht Wechselspannung.
+            info: Der Wind spielt keine Rolle. Das Rad dreht den Magneten im Dynamo.
+        explanation: Ein Generator macht nur Spannung, solange sich das Feld in seiner Spule ändert, also solange er gedreht wird.
