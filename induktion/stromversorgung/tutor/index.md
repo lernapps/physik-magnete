@@ -45,13 +45,13 @@ Den Weg des Stroms vom Kraftwerk bis zur Steckdose beschreiben und erklären, wa
 
 Nach dieser Seite kannst du den Weg des Stroms vom Kraftwerk zur Steckdose beschreiben und erklären, warum man ihn mit sehr hoher Spannung durch das Land schickt. Du kennst Generator und Trafo und die Leistung $P = U \cdot I$.
 
-Bild: Sechs Stationen von oben nach unten, jede mit ihrer Spannung: Generator 20 kV, Trafo hinauf auf 380 kV, Fernleitung 380 kV, Trafo hinunter auf 110 kV und 10 kV, Ortsnetz-Trafo auf 230 V, Steckdose 230 V. Bildunterschrift: Der Weg des Stroms: Die Spannung geht hinauf für die weite Strecke und kurz vor dem Haus wieder hinunter. Die Zahlen sind übliche Werte in Deutschland.
+Bild: Sechs Stationen von oben nach unten, jede mit ihrer Spannung: Generator 20 kV, Trafo hinauf auf 380 kV, Fernleitung 380 kV, Trafo hinunter auf 110 kV und 10 bis 20 kV, Ortsnetz-Trafo auf 230 V, Steckdose 230 V. Bildunterschrift: Der Weg des Stroms: Die Spannung geht hinauf für die weite Strecke und kurz vor dem Haus wieder hinunter. Die Zahlen sind übliche Werte in Deutschland.
 
 ### Warum hohe Spannung?
 
-Im Kraftwerk treibt eine Turbine einen Generator an. Er liefert Wechselspannung von etwa 20 kV. Ein Trafo hebt sie für die lange Strecke auf 380 kV. Nahe der Stadt senken Trafos sie in Stufen: auf 110 kV, auf 10 kV und im Ortsnetz auf 230 V für die Steckdose.
+Im Kraftwerk treibt eine Turbine einen Generator an. Er liefert Wechselspannung von etwa 20 kV. Ein Trafo hebt sie für die lange Strecke auf 380 kV. Nahe der Stadt senken Trafos sie in Stufen: auf 110 kV, auf 10 bis 20 kV und im Ortsnetz auf 230 V für die Steckdose. Dabei ist 1 kV (Kilovolt) gleich 1000 V. Die Netze heißen nach ihrer Spannung: Die Fernleitung mit 380 kV ist das Höchstspannungsnetz, das Regionalnetz mit 110 kV das Hochspannungsnetz, das Netz in der Stadt mit 10 bis 20 kV das Mittelspannungsnetz und das Ortsnetz mit 230 V das Niederspannungsnetz. Die großen Trafos dazwischen stehen in **Umspannwerken**.
 
-Der Grund steht in der Leistung $P = U \cdot I$. Das Kraftwerk gibt eine bestimmte Leistung ab. Bei **hoher Spannung** genügt dafür ein **kleiner Strom**: $I = P : U$. Ein Draht erwärmt sich, wenn Strom durch ihn fließt, und dabei geht Leistung als Wärme verloren. Dieser Verlust wächst mit dem **Quadrat** des Stroms. Halber Strom heißt: nur ein Viertel Verlust.
+Der Grund steht in der Leistung $P = U \cdot I$. Das Kraftwerk gibt eine bestimmte Leistung ab, oft viele Megawatt (1 MW ist eine Million Watt). Bei **hoher Spannung** genügt dafür ein **kleiner Strom**: $I = P : U$. Ein Draht erwärmt sich, wenn Strom durch ihn fließt, und dabei geht Leistung als Wärme verloren. Dieser Verlust wächst mit dem **Quadrat** des Stroms. Halber Strom heißt: nur ein Viertel Verlust. Doppelter Strom heißt: vierfacher Verlust.
 
 Darum überträgt man Strom mit hoher Spannung und kleinem Strom. Nur Wechselspannung lässt sich mit Trafos so einfach hinauf- und hinuntertransformieren. Im Haus genügen 230 V. Auch sie können lebensgefährlich sein.
 
@@ -71,40 +71,94 @@ Hohe Spannung sorgt nicht für höhere Leistung, sondern für weniger Verlust: D
 
 ### Aufgabe verlust-prozent
 
-- Aufgabe: „Eine Leitung überträgt eine feste Leistung von {p} MW. Man erhöht die Spannung auf das {k}-Fache. Auf wie viel Prozent des bisherigen Verlustes in der Leitung sinkt er?“
+- Aufgabe: „Eine Leitung überträgt eine feste Leistung von {p} MW. Man {e.text}. Auf wie viel Prozent des bisherigen Verlustes in der Leitung ändert sich der Verlust?“
 - Antwortformat: eine Zahl eintippen (%)
-- Tipp der App: „Bei der {k}-fachen Spannung ist der Strom nur der {k}-te Teil. Der Verlust hängt vom Quadrat des Stroms ab.“
+- Tipp der App: „Wie ändert sich der Strom, wenn die Leistung gleich bleibt und sich die Spannung ändert? Und wie hängt der Verlust vom Strom ab?“
 - Lösungsweg:
-  - Bei {k}-facher Spannung ist die Stromstärke nur noch der {k}-te Teil, denn $I = P : U$.
-  - Der Verlust wächst mit dem Quadrat der Stromstärke: Er ist nur noch der {k} mal {k}-te Teil, also {answer} % des alten Verlustes.
+  - Bei gleicher Leistung gilt $I = P : U$: Ändert sich die Spannung um einen Faktor, ändert sich der Strom um den umgekehrten Faktor.
+  - Der Verlust wächst mit dem Quadrat des Stroms. Darum ändert er sich auf {answer} % des alten Verlustes.
 - Typische Fehler und was die App sagt:
-  - F1: „Du hast den Strom gemeint, nicht den Verlust. Der Strom sinkt auf den k-ten Teil, der Verlust wächst aber mit dem Quadrat des Stroms.“
-  - F2: „Das Quadrat von k ist k mal k, nicht k plus k.“
+  - F1: „So ändert sich der Strom, nicht der Verlust. Der Verlust hängt vom Quadrat des Stroms ab.“
 - Link zu Nummer n: `../?verlust-prozent=n&via=tutor#verlust-prozent`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. `{answer}` ist die Lösung.
 
 ```
-Nr. | p | k | Lösung | F1 | F2
-1 | 2 | 4 | 6,25 % (erlaubte Abweichung: 0,01 %) | 25 | 12,5
-2 | 10 | 10 | 1 % (erlaubte Abweichung: 0,01 %) | 10 | 5
-3 | 4 | 4 | 6,25 % (erlaubte Abweichung: 0,01 %) | 25 | 12,5
-4 | 2 | 5 | 4 % (erlaubte Abweichung: 0,01 %) | 20 | 10
-5 | 6 | 4 | 6,25 % (erlaubte Abweichung: 0,01 %) | 25 | 12,5
-6 | 10 | 5 | 4 % (erlaubte Abweichung: 0,01 %) | 20 | 10
-7 | 6 | 5 | 4 % (erlaubte Abweichung: 0,01 %) | 20 | 10
-8 | 4 | 10 | 1 % (erlaubte Abweichung: 0,01 %) | 10 | 5
-9 | 4 | 5 | 4 % (erlaubte Abweichung: 0,01 %) | 20 | 10
-10 | 6 | 10 | 1 % (erlaubte Abweichung: 0,01 %) | 10 | 5
-11 | 2 | 10 | 1 % (erlaubte Abweichung: 0,01 %) | 10 | 5
-12 | 10 | 4 | 6,25 % (erlaubte Abweichung: 0,01 %) | 25 | 12,5
+Nr. | p | e.text | Lösung | F1
+1 | 4 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+2 | 40 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+3 | 4 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+4 | 6 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+5 | 4 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+6 | 4 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+7 | 20 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+8 | 40 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
+9 | 40 | senkt die Spannung auf die Hälfte | 400 % (erlaubte Abweichung: 0,01 %) | 200
+10 | 12 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+11 | 2 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+12 | 40 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+13 | 10 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+14 | 6 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
+15 | 4 | senkt die Spannung auf die Hälfte | 400 % (erlaubte Abweichung: 0,01 %) | 200
+16 | 8 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+17 | 12 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+18 | 8 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+19 | 10 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+20 | 5 | senkt die Spannung auf die Hälfte | 400 % (erlaubte Abweichung: 0,01 %) | 200
+21 | 2 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+22 | 50 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+23 | 5 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+24 | 12 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+25 | 12 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+26 | 10 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+27 | 2 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+28 | 20 | erhöht die Spannung auf das 5-Fache | 4 % (erlaubte Abweichung: 0,01 %) | 20
+29 | 20 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+30 | 6 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+31 | 40 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+32 | 5 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+33 | 20 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
+34 | 10 | senkt die Spannung auf die Hälfte | 400 % (erlaubte Abweichung: 0,01 %) | 200
+35 | 5 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
+36 | 8 | erhöht die Spannung auf das 5-Fache | 4 % (erlaubte Abweichung: 0,01 %) | 20
+37 | 50 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+38 | 50 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+39 | 20 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+40 | 2 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+41 | 5 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+42 | 50 | erhöht die Spannung auf das 5-Fache | 4 % (erlaubte Abweichung: 0,01 %) | 20
+43 | 6 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+44 | 8 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
+45 | 2 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+46 | 6 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+47 | 12 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
+48 | 10 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+49 | 20 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+50 | 50 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+51 | 40 | erhöht die Spannung auf das 10-Fache | 1 % (erlaubte Abweichung: 0,01 %) | 10
+52 | 40 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+53 | 5 | erhöht die Spannung auf das 5-Fache | 4 % (erlaubte Abweichung: 0,01 %) | 20
+54 | 10 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
+55 | 8 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+56 | 40 | erhöht die Spannung auf das 5-Fache | 4 % (erlaubte Abweichung: 0,01 %) | 20
+57 | 5 | erhöht die Spannung auf das 4-Fache | 6,25 % (erlaubte Abweichung: 0,01 %) | 25
+58 | 2 | erhöht die Spannung auf das 5-Fache | 4 % (erlaubte Abweichung: 0,01 %) | 20
+59 | 12 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+60 | 6 | erhöht die Spannung auf das 20-Fache | 0,25 % (erlaubte Abweichung: 0,01 %) | 5
+61 | 20 | senkt die Spannung auf die Hälfte | 400 % (erlaubte Abweichung: 0,01 %) | 200
+62 | 2 | senkt die Spannung auf die Hälfte | 400 % (erlaubte Abweichung: 0,01 %) | 200
+63 | 10 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+64 | 8 | erhöht die Spannung auf das Doppelte | 25 % (erlaubte Abweichung: 0,01 %) | 50
+65 | 4 | senkt die Spannung auf ein Viertel | 1600 % (erlaubte Abweichung: 0,01 %) | 400
+66 | 12 | erhöht die Spannung auf das 5-Fache | 4 % (erlaubte Abweichung: 0,01 %) | 20
+67 | 50 | senkt die Spannung auf ein Fünftel | 2500 % (erlaubte Abweichung: 0,01 %) | 500
 ```
 
 ### Aufgabe spannungen-zuordnen
 
 - Aufgabe: Ordne jeder Station ihre Spannung zu.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Generator im Kraftwerk – 20 kV; Fernleitung – 380 kV; Hochspannungsnetz (Regionalnetz) – 110 kV; Mittelspannungsnetz vor dem Trafo in der Straße – 10 kV; Steckdose – 230 V
-- Erklärung: Die Spannung geht für die Fernleitung hinauf auf 380 kV und kommt in Stufen wieder herunter: 110 kV, 10 kV, 230 V.
+- Lösung: Generator im Kraftwerk – 20 kV; Fernleitung – 380 kV; Hochspannungsnetz (Regionalnetz) – 110 kV; Mittelspannungsnetz vor dem Trafo in der Straße – 10 bis 20 kV; Steckdose – 230 V
+- Erklärung: Die Spannung geht für die Fernleitung hinauf auf 380 kV und kommt in Stufen wieder herunter: 110 kV, 10 bis 20 kV, 230 V.
 - Link: [../?via=tutor#spannungen-zuordnen](../?via=tutor#spannungen-zuordnen)
 
 ### Aufgabe warum-hohe-spannung
@@ -112,11 +166,11 @@ Nr. | p | k | Lösung | F1 | F2
 - Aufgabe: Warum überträgt man Strom über weite Strecken mit sehr hoher Spannung?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Bei hoher Spannung genügt ein kleiner Strom für dieselbe Leistung, und es geht weniger Wärme in der Leitung verloren. – Aus $I = P : U$ folgt, dass bei größerem U der Strom kleiner ist. Der Verlust wächst mit dem Quadrat des Stroms.
-  - ✗ Hohe Spannung bringt mehr Leistung ins Haus, weil die Spannung die Leistung vergrößert. – Die Leistung bleibt gleich. Hohe Spannung ändert nur, wie die Leistung aufgeteilt ist, auf Spannung und Strom.
-  - ✗ Hohe Spannung treibt den Strom schneller durch die Leitung, darum kommt er früher an. – Die Spannung treibt den Strom an, aber sie macht ihn nicht schneller durch die Leitung.
-  - ✗ Hohe Spannung macht den Strom ungefährlicher, darum ist sie für Leitungen gut. – Hohe Spannung ist gefährlicher. Das ist ein Nachteil und kein Grund für die hohe Spannung in den Leitungen.
-- Lösung: Bei hoher Spannung genügt ein kleiner Strom für dieselbe Leistung, und es geht weniger Wärme in der Leitung verloren.
+  - ✓ Der Strom wird kleiner, und es geht weniger Wärme verloren. – Aus $I = P : U$ folgt: Bei größerem U ist der Strom kleiner. Der Verlust wächst mit dem Quadrat des Stroms.
+  - ✗ Die Leistung wird größer, und es kommt mehr im Haus an. – Die Leistung bleibt gleich. Hohe Spannung ändert nur, wie sie auf Spannung und Strom aufgeteilt ist.
+  - ✗ Der Strom wird schneller und kommt früher im Haus an. – Die Spannung treibt den Strom an, aber sie macht ihn nicht schneller zum Ziel.
+  - ✗ Der Strom wird ungefährlicher für Menschen an der Leitung. – Hohe Spannung ist gefährlicher. Das ist ein Nachteil und kein Grund für die hohe Spannung.
+- Lösung: Der Strom wird kleiner, und es geht weniger Wärme verloren.
 - Erklärung: Hohe Spannung, kleiner Strom, kleiner Verlust.
 - Link: [../?via=tutor#warum-hohe-spannung](../?via=tutor#warum-hohe-spannung)
 
@@ -125,10 +179,10 @@ Nr. | p | k | Lösung | F1 | F2
 - Aufgabe: Ein Land betreibt sein Netz mit Gleichspannung statt mit Wechselspannung. Was wird dadurch schwerer?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Die Spannung auf der Strecke hinauf- und hinunterzutransformieren, denn ein Trafo braucht Wechselspannung. – Ein Trafo arbeitet nur mit einem sich ändernden Feld. Mit Gleichspannung geht es nicht so einfach.
-  - ✗ Den Strom zu erzeugen, denn ein Generator liefert nur Wechselspannung. – Mit einem Kommutator liefert ein Generator auch Gleichspannung. Schwerer ist das Transformieren.
-  - ✗ Den Strom in die Steckdose zu bringen, denn eine Steckdose braucht Wechselspannung. – Eine Steckdose könnte auch Gleichspannung liefern. Das Problem liegt auf dem Weg dorthin.
-  - ✗ Nichts, denn Trafos arbeiten mit beiden Arten gleich gut. – Ein Trafo braucht ein sich änderndes Feld und damit Wechselspannung.
-- Lösung: Die Spannung auf der Strecke hinauf- und hinunterzutransformieren, denn ein Trafo braucht Wechselspannung.
+  - ✓ Die Spannung mit Trafos hinauf- und hinunterzusetzen. – Ein Trafo braucht ein sich änderndes Feld, also Wechselspannung. Mit Gleichspannung geht es nicht so einfach.
+  - ✗ Den Strom überhaupt in Kraftwerken zu erzeugen. – Mit einem Kommutator liefert ein Generator auch Gleichspannung. Schwerer ist das Transformieren.
+  - ✗ Die Geräte im Haushalt mit Strom zu versorgen. – Viele Geräte arbeiten intern sogar mit Gleichspannung. Das Problem liegt auf dem Weg dorthin.
+  - ✗ Den Strom über weite Strecken zu messen. – Messen lässt sich Gleichspannung genauso. Schwer ist es, sie hinauf- und hinunterzusetzen.
+- Lösung: Die Spannung mit Trafos hinauf- und hinunterzusetzen.
 - Erklärung: Trafos arbeiten nur mit Wechselspannung. Darum ist das Netz ein Wechselspannungsnetz.
 - Link: [../?via=tutor#ohne-trafo](../?via=tutor#ohne-trafo)

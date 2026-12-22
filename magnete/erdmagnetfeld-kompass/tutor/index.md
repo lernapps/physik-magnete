@@ -45,17 +45,19 @@ Erklären, wie ein Kompass mit dem Magnetfeld der Erde die Himmelsrichtung anzei
 
 Nach dieser Seite kannst du erklären, warum ein Kompass nach Norden zeigt. Du kennst schon das Feld eines Stabmagneten und weißt, dass die Spitze einer Nadel zum Südpol eines Magneten zeigt.
 
-Das Bild zeigt die Erde als Modell: In ihrem Inneren steckt ein Stabmagnet. Oben ist Norden. Beachte die Buchstaben auf dem Stabmagneten im Inneren. Um die Erde stehen Kompassnadeln, und ein Kompass lässt sich führen. Die Knöpfe wechseln zwischen Nadeln und Feldlinien. Führe den Kompass vom Äquator nach oben und nach unten. Wohin zeigt die Spitze am Äquator, wohin über dem geografischen Nordpol?
+Stell dir vor: Eine Forscherin reist mit einem Kompass vom Äquator bis weit in den Norden, nach Grönland. Am Äquator zeigt die Nadel nach Norden. Je weiter sie nach Norden kommt, desto seltsamer verhält sich der Kompass. Warum?
+
+Das Bild zeigt die Erde als Modell: In ihrem Inneren steckt ein Stabmagnet. Die Erde ist von der Seite gezeichnet: Oben ist Norden, unten Süden, die gestrichelte Linie ist der Äquator. Links und rechts im Bild sind hier keine Himmelsrichtungen. Beachte die Buchstaben auf dem Stabmagneten im Inneren. Um die Erde stehen Kompassnadeln, und den großen Kompass führst du selbst: Ziehe ihn mit Maus oder Finger, oder nimm die Pfeiltasten. Die Knöpfe unter dem Bild wechseln zwischen Kompassnadeln und Feldlinien. Führe den Kompass vom Äquator nach oben und nach unten. Wohin zeigt die Spitze am Äquator, wohin über dem geografischen Nordpol?
 
 Interaktiv: Die Erde als Kugel mit einem Stabmagneten im Inneren. Sein Südpol liegt oben, im geografischen Norden, sein Nordpol unten, im geografischen Süden. Am Äquator zeigen die Nadeln nach oben, zum geografischen Nordpol. Über dem Nordpol zeigen sie nach unten, in die Erde hinein.
 
 ### Die Erde als Magnet
 
-Die Erde hat ein Magnetfeld, ähnlich dem eines Stabmagneten. Ein Kompass ist eine Magnetnadel, die sich frei drehen kann. Sie folgt dem Feld der Erde. Ihre Spitze, der Nordpol der Nadel, zeigt zum geografischen Norden. Dort liegt in der Erde ein magnetischer **Südpol**, und der zieht den Nordpol der Nadel an.
+Die Erde hat ein Magnetfeld, ähnlich dem eines Stabmagneten. Ein Kompass ist eine Magnetnadel, die sich frei drehen kann. Sie folgt dem Feld der Erde. Ihre Spitze, der Nordpol der Nadel, zeigt nach Norden. In der Nähe des geografischen Nordpols liegt ein magnetischer **Südpol**, und der zieht den Nordpol der Nadel an.
 
-Der **geografische Nordpol** ist darum ein magnetischer Südpol. Am geografischen Südpol liegt ein magnetischer Nordpol. Die Namen „Nordpol“ und „Südpol“ eines Magneten kommen davon, dass ein Pol nach Norden und der andere nach Süden zeigt.
+Nahe dem **geografischen Nordpol** liegt darum ein magnetischer Südpol, nahe dem geografischen Südpol ein magnetischer Nordpol. Die magnetischen Pole liegen einige hundert Kilometer neben den geografischen und wandern langsam. Darum zeigt ein Kompass nicht genau nach Norden, und in Grönland weicht er stark ab. Die Namen „Nordpol“ und „Südpol“ eines Magneten kommen davon, dass ein Pol nach Norden und der andere nach Süden zeigt.
 
-Nahe am Äquator verläuft das Erdfeld waagerecht, und der Kompass zeigt ziemlich genau nach Norden. Nahe den Polen läuft es schräg in die Erde hinein oder aus ihr heraus. Ein Magnet in der Nähe stört den Kompass, denn sein Feld ist dann viel stärker.
+Nahe am Äquator verläuft das Erdfeld waagerecht. Je näher man einem Pol kommt, desto steiler läuft es; schon in Deutschland zeigt es mehr als 60 Grad schräg nach unten. Ein gewöhnlicher Kompass zeigt trotzdem nach Norden, weil seine Nadel sich nur waagerecht drehen kann. Nahe den Polen läuft es schräg: Nahe dem geografischen Nordpol läuft es in die Erde hinein, nahe dem geografischen Südpol aus ihr heraus. Eine Nadel, die sich auch neigen kann, zeigt dort schräg nach unten oder oben. Ein Magnet in der Nähe stört den Kompass, denn sein Feld ist dann viel stärker.
 
 **Merke: Merke**
 
@@ -75,7 +77,7 @@ Das Bild mit dem Stabmagneten im Inneren ist ein Modell. Das Feld der Erde entst
 
 ### Aufgabe nadel-an-der-erde
 
-- Was zu tun ist: Ein Stabmagnet liegt unter einer Abdeckung, rundherum stehen Kompassnadeln. Das Kind wählt die Seite, auf der der Nordpol liegt (oben, rechts, unten, links). Oder: Die Erde als Modell mit einem Stabmagneten im Inneren und ein Punkt P. Das Kind wählt, in welche von vier Richtungen die Spitze einer Nadel in P zeigt. Oder: Ein beschrifteter Stab- oder Hufeisenmagnet und ein Punkt P. Das Kind wählt, in welche von vier Richtungen die Spitze einer Nadel in P zeigt. Oder: Zwei Drähte stehen senkrecht zum Bild, Nadeln laufen um sie herum. Das Kind wählt, ob der Strom in jedem Draht aus dem Bild oder in das Bild fließt.
+- Was zu tun ist: Ein Stabmagnet liegt unter einer Abdeckung, rundherum stehen Kompassnadeln. Das Kind wählt die Seite, auf der der Nordpol liegt (oben, rechts, unten, links). Oder: Die Erde als Modell mit einem Stabmagneten im Inneren und ein Punkt P. Das Kind wählt, in welche von vier Richtungen die Spitze einer Nadel in P zeigt. Oder: Ein beschrifteter Stab- oder Hufeisenmagnet und ein Punkt P. Das Kind wählt, in welche von vier Richtungen die Spitze einer Nadel in P zeigt. Oder: Zwei Drähte stehen senkrecht zum Bild, rundherum Nadeln. Das Kind wählt für jeden Draht, ob der Strom aus dem Bild, in das Bild oder gar nicht fließt.
 - Aufgabe: „Im Punkt P steht frei eine Kompassnadel. In welche Richtung zeigt ihre Spitze? {angaben}“
 - Antwortformat: Das Kind wählt eine Option und drückt „Prüfen“.
 - Was als richtig zählt: Richtig ist die Option, die das Feld der Zeichnung beschreibt, so wie es die Rechnung von Magnet.ts zeigt: Feldlinien laufen außen vom Nordpol zum Südpol, die Nadelspitze zeigt mit; ein Südpol zieht die Nadelspitze an; um einen Draht laufen die Nadeln nach der Rechte-Hand-Regel.
@@ -85,81 +87,79 @@ Das Bild mit dem Stabmagneten im Inneren ist ein Modell. Das Feld der Erde entst
   - F3: Die Richtung der Feldlinie umgekehrt gelesen: vom Südpol zum Nordpol statt vom Nordpol zum Südpol.
   - F4: Die Spitze nach oben gerichtet, so wie ein Kompass am Äquator nach Norden zeigt, statt der Feldlinie am Ort zu folgen.
   - F5: Die Richtung der Feldlinie umgekehrt gelesen: vom Nordpol zum Südpol der Erde statt umgekehrt.
-  - F6: Den Umlaufsinn der Nadeln mit der Stromrichtung verwechselt: beide Drähte verkehrt herum.
-  - F7: Nur Draht 1 richtig gelesen, bei Draht 2 den Umlaufsinn verwechselt.
-  - F8: Nur Draht 2 richtig gelesen, bei Draht 1 den Umlaufsinn verwechselt.
+  - F6: Den Umlaufsinn der Nadeln falsch herum mit der Stromrichtung verbunden (Uhrzeigersinn für „aus dem Bild“).
 - Link zu Nummer n: `../?nadel-an-der-erde=n&via=tutor#nadel-an-der-erde`
 - Aufgaben nach Nummer: die Werte für `{…}`, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.
 
 ```
 Nr. | angaben | Lösung | F4 | F5
-1 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -2,5). | Nach rechts | Nach oben | Nach links
-2 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (2,5 / 2). | Nach links | Nach oben | Nach rechts
-3 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / -2,5). | Nach rechts | Nach oben | Nach links
-4 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (2,5 / 2). | Nach links | Nach oben | Nach rechts
-5 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -1). | Nach links oben | Nach oben | Nach rechts unten
-6 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / 2). | Nach links | Nach oben | Nach rechts
-7 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
-8 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
-9 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / -1). | Nach rechts oben | Nach oben | Nach links unten
-10 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -1). | Nach links oben | Nach oben | Nach rechts unten
-11 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -1,5). | Nach links oben | Nach oben | Nach rechts unten
-12 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 2,5). | Nach links | Nach oben | Nach rechts
-13 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -2,5). | Nach rechts | Nach oben | Nach links
-14 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 2). | Nach rechts | Nach oben | Nach links
-15 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / -1,5). | Nach rechts oben | Nach oben | Nach links unten
-16 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 2,5). | Nach links | Nach oben | Nach rechts
-17 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 1,5). | Nach links oben | Nach oben | Nach rechts unten
-18 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / -2,5). | Nach rechts | Nach oben | Nach links
-19 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2). | Nach links | Nach oben | Nach rechts
-20 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 2,5). | Nach rechts | Nach oben | Nach links
-21 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 1). | Nach rechts oben | Nach oben | Nach links unten
-22 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2). | Nach links | Nach oben | Nach rechts
-23 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -1). | Nach rechts oben | Nach oben | Nach links unten
-24 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / -1). | Nach rechts oben | Nach oben | Nach links unten
-25 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 2,5). | Nach links | Nach oben | Nach rechts
-26 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 2,5). | Nach rechts | Nach oben | Nach links
-27 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 2,5). | Nach links | Nach oben | Nach rechts
-28 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 1). | Nach rechts oben | Nach oben | Nach links unten
-29 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
-30 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / -1). | Nach links oben | Nach oben | Nach rechts unten
-31 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-2,5 / 2). | Nach rechts | Nach oben | Nach links
-32 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2,5). | Nach links | Nach oben | Nach rechts
-33 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / 2). | Nach links | Nach oben | Nach rechts
-34 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 2,5). | Nach rechts | Nach oben | Nach links
-35 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
-36 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -2,5). | Nach rechts | Nach oben | Nach links
+1 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 2,5). | Nach links | Nach oben | Nach rechts
+2 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -1). | Nach links oben | Nach oben | Nach rechts unten
+3 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1,5 / 2,5). | Nach links unten | Nach oben | Nach rechts oben
+4 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / -2,5). | Nach rechts | Nach oben | Nach links
+5 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
+6 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / 2,5). | Nach unten | Nach oben | Nach oben
+7 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2,5). | Nach links | Nach oben | Nach rechts
+8 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -1). | Nach links oben | Nach oben | Nach rechts unten
+9 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / -2,5). | Nach links unten | Nach oben | Nach rechts oben
+10 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -2,5). | Nach rechts | Nach oben | Nach links
+11 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / 2,5). | Nach rechts unten | Nach oben | Nach links oben
+12 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / 2,5). | Nach unten | Nach oben | Nach oben
+13 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 2,5). | Nach links | Nach oben | Nach rechts
+14 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / -1). | Nach links oben | Nach oben | Nach rechts unten
+15 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1,5 / -2,5). | Nach links unten | Nach oben | Nach rechts oben
+16 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / -1). | Nach rechts oben | Nach oben | Nach links unten
+17 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1 / -2,5). | Nach rechts unten | Nach oben | Nach links oben
+18 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / 2,5). | Nach unten | Nach oben | Nach oben
+19 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -2,5). | Nach links | Nach oben | Nach rechts
+20 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / -1). | Nach links oben | Nach oben | Nach rechts unten
+21 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -2,5). | Nach rechts | Nach oben | Nach links
+22 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
+23 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / 2,5). | Nach rechts unten | Nach oben | Nach links oben
+24 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / -2,5). | Nach unten | Nach oben | Nach oben
+25 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / -2,5). | Nach links | Nach oben | Nach rechts
+26 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / -2,5). | Nach links unten | Nach oben | Nach rechts oben
+27 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / -2,5). | Nach rechts | Nach oben | Nach links
+28 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
+29 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / 2,5). | Nach rechts unten | Nach oben | Nach links oben
+30 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / 2,5). | Nach unten | Nach oben | Nach oben
+31 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 1,5). | Nach links oben | Nach oben | Nach rechts unten
+32 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1,5 / 2,5). | Nach links unten | Nach oben | Nach rechts oben
+33 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 2,5). | Nach rechts | Nach oben | Nach links
+34 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / 1,5). | Nach rechts oben | Nach oben | Nach links unten
+35 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1 / -2,5). | Nach rechts unten | Nach oben | Nach links oben
+36 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 2,5). | Nach links | Nach oben | Nach rechts
 37 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 1). | Nach links oben | Nach oben | Nach rechts unten
-38 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / -2,5). | Nach rechts | Nach oben | Nach links
-39 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (2,5 / -2). | Nach rechts | Nach oben | Nach links
-40 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / 1). | Nach links oben | Nach oben | Nach rechts unten
-41 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (2,5 / -2). | Nach rechts | Nach oben | Nach links
-42 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (2,5 / -2). | Nach rechts | Nach oben | Nach links
-43 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / -2,5). | Nach links | Nach oben | Nach rechts
-44 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -2). | Nach rechts | Nach oben | Nach links
-45 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -1). | Nach rechts oben | Nach oben | Nach links unten
-46 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / 2,5). | Nach rechts | Nach oben | Nach links
-47 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2,5). | Nach links | Nach oben | Nach rechts
-48 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / -1). | Nach rechts oben | Nach oben | Nach links unten
-49 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 1). | Nach links oben | Nach oben | Nach rechts unten
-50 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4,5 / 1). | Nach links oben | Nach oben | Nach rechts unten
-51 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / -1). | Nach rechts oben | Nach oben | Nach links unten
-52 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / 1,5). | Nach rechts oben | Nach oben | Nach links unten
-53 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -1). | Nach links oben | Nach oben | Nach rechts unten
-54 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / -1). | Nach rechts oben | Nach oben | Nach links unten
-55 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 2,5). | Nach links | Nach oben | Nach rechts
-56 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / 2,5). | Nach rechts | Nach oben | Nach links
-57 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / 1,5). | Nach rechts oben | Nach oben | Nach links unten
-58 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -1). | Nach links oben | Nach oben | Nach rechts unten
-59 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / 2,5). | Nach links | Nach oben | Nach rechts
-60 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / -2,5). | Nach links | Nach oben | Nach rechts
-61 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / 1). | Nach rechts oben | Nach oben | Nach links unten
-62 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2). | Nach links | Nach oben | Nach rechts
-63 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -1). | Nach rechts oben | Nach oben | Nach links unten
-64 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 2,5). | Nach links | Nach oben | Nach rechts
-65 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / 2,5). | Nach links | Nach oben | Nach rechts
-66 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2,5). | Nach links | Nach oben | Nach rechts
-67 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3 / -2). | Nach links | Nach oben | Nach rechts
+38 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1,5 / 2,5). | Nach links unten | Nach oben | Nach rechts oben
+39 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / -2,5). | Nach rechts | Nach oben | Nach links
+40 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4 / 1). | Nach rechts oben | Nach oben | Nach links unten
+41 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / -2,5). | Nach unten | Nach oben | Nach oben
+42 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / 2,5). | Nach links | Nach oben | Nach rechts
+43 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4,5 / 1). | Nach links oben | Nach oben | Nach rechts unten
+44 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / -2,5). | Nach links unten | Nach oben | Nach rechts oben
+45 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3 / -2,5). | Nach rechts | Nach oben | Nach links
+46 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / 2,5). | Nach rechts unten | Nach oben | Nach links oben
+47 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / -2,5). | Nach unten | Nach oben | Nach oben
+48 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / 2,5). | Nach links | Nach oben | Nach rechts
+49 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / -1,5). | Nach links oben | Nach oben | Nach rechts unten
+50 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1,5 / -2,5). | Nach links unten | Nach oben | Nach rechts oben
+51 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / 1,5). | Nach rechts oben | Nach oben | Nach links unten
+52 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1,5 / -2,5). | Nach rechts unten | Nach oben | Nach links oben
+53 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / -2,5). | Nach unten | Nach oben | Nach oben
+54 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / -2,5). | Nach links | Nach oben | Nach rechts
+55 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 1). | Nach links oben | Nach oben | Nach rechts unten
+56 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (4 / -2,5). | Nach rechts | Nach oben | Nach links
+57 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / 1). | Nach rechts oben | Nach oben | Nach links unten
+58 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1,5 / 2,5). | Nach rechts unten | Nach oben | Nach links oben
+59 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / 2,5). | Nach unten | Nach oben | Nach oben
+60 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 2,5). | Nach links | Nach oben | Nach rechts
+61 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1,5 / 2,5). | Nach links unten | Nach oben | Nach rechts oben
+62 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-3,5 / 2,5). | Nach rechts | Nach oben | Nach links
+63 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-4,5 / 1,5). | Nach rechts oben | Nach oben | Nach links unten
+64 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (1 / -2,5). | Nach rechts unten | Nach oben | Nach links oben
+65 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (0 / 2,5). | Nach unten | Nach oben | Nach oben
+66 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (3,5 / 1). | Nach links oben | Nach oben | Nach rechts unten
+67 | Die Erde ist ein Stabmagnet: sein Südpol liegt im Norden, sein Nordpol im Süden. Die Erde liegt in der Mitte bei (0 / 0), oben ist Norden. Der Punkt P liegt bei (-1 / -2,5). | Nach links unten | Nach oben | Nach rechts oben
 ```
 
 ### Aufgabe warum-nach-norden
@@ -167,44 +167,44 @@ Nr. | angaben | Lösung | F4 | F5
 - Aufgabe: Warum zeigt die Spitze einer Kompassnadel nach Norden?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Im Norden liegt ein magnetischer Südpol der Erde, und er zieht den Nordpol der Nadel an. – Ungleiche Pole ziehen sich an. Die Spitze ist der Nordpol der Nadel, also zieht sie ein Südpol an.
-  - ✗ Im Norden liegt ein magnetischer Nordpol der Erde, und er zieht den Nordpol der Nadel an. – Ein Nordpol würde den Nordpol der Nadel abstoßen. Gleiche Pole stoßen sich ab.
-  - ✗ Im Norden liegt ein magnetischer Nordpol der Erde, und er stößt die Südseite der Nadel ab. – Die Südseite der Nadel wird von einem Nordpol angezogen, nicht abgestoßen. Prüfe, welcher Pol im Norden liegt.
-  - ✗ Die Nadel dreht sich nach der Sonne, die im Süden am höchsten steht. – Die Sonne hat damit nichts zu tun. Ein Kompass funktioniert auch nachts und im Keller.
-- Lösung: Im Norden liegt ein magnetischer Südpol der Erde, und er zieht den Nordpol der Nadel an.
+  - ✓ Im Norden liegt ein magnetischer Südpol, und er zieht den Nordpol der Nadel an. – Ungleiche Pole ziehen sich an. Die Spitze ist der Nordpol der Nadel, also zieht sie ein Südpol an.
+  - ✗ Im Norden liegt ein magnetischer Nordpol, und er zieht den Nordpol der Nadel an. – Ein Nordpol würde den Nordpol der Nadel abstoßen. Gleiche Pole stoßen sich ab.
+  - ✗ Im Norden liegt ein magnetischer Südpol, und er stößt den Nordpol der Nadel ab. – Ein Südpol stößt einen Nordpol nicht ab, er zieht ihn an. Abstoßen gibt es nur zwischen gleichen Polen.
+  - ✗ Im Norden liegt ein magnetischer Nordpol, und er stößt den Südpol der Nadel ab. – Ein Nordpol zieht den Südpol der Nadel an. Läge im Norden ein Nordpol, zeigte die Spitze nach Süden.
+- Lösung: Im Norden liegt ein magnetischer Südpol, und er zieht den Nordpol der Nadel an.
 - Erklärung: Der Nordpol der Nadel zeigt zum magnetischen Südpol der Erde, und der liegt im geografischen Norden.
 - Link: [../?via=tutor#warum-nach-norden](../?via=tutor#warum-nach-norden)
 
 ### Aufgabe pol-im-norden
 
-- Aufgabe: Welche Aussage über die Pole der Erde ist richtig?
+- Aufgabe: Die Forscherin hat eine Nadel, die sich auch nach oben und unten neigen kann. Sie hält sie nahe dem geografischen Nordpol. Wohin zeigt die Spitze?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Der geografische Nordpol ist ein magnetischer Südpol. – Dort zieht der Erdmagnet den Nordpol der Kompassnadel an. Das geht nur mit einem Südpol.
-  - ✗ Der geografische Nordpol ist ein magnetischer Nordpol. – Dann würde der Nordpol der Nadel abgestoßen und zeigte nach Süden.
-  - ✗ Der geografische Südpol ist auch ein magnetischer Südpol. – Die Erde ist ein Magnet mit zwei verschiedenen Polen. Am geografischen Südpol liegt der andere.
-  - ✗ Die Erde hat nur im Norden einen magnetischen Pol. – Jeder Magnet hat zwei Pole. Der zweite liegt im Süden.
-- Lösung: Der geografische Nordpol ist ein magnetischer Südpol.
-- Erklärung: Am geografischen Nordpol liegt ein magnetischer Südpol. Am geografischen Südpol liegt ein magnetischer Nordpol.
+  - ✓ Schräg nach unten, in die Erde hinein. – Nahe den Polen läuft das Erdfeld schräg in die Erde hinein. Nahe dem geografischen Nordpol liegt der magnetische Südpol, und die Linien laufen in ihn hinein.
+  - ✗ Schräg nach oben, aus der Erde heraus. – So wäre es nahe dem geografischen Südpol. Dort liegt der magnetische Nordpol, und die Feldlinien kommen aus der Erde heraus.
+  - ✗ Waagerecht nach Norden, wie überall. – Waagerecht läuft das Feld nur nahe am Äquator. Nahe den Polen läuft es schräg in die Erde.
+  - ✗ Waagerecht nach Süden, vom Pol weg. – Nahe dem geografischen Nordpol liegt ein magnetischer Südpol. Er zieht die Spitze an, nicht weg.
+- Lösung: Schräg nach unten, in die Erde hinein.
+- Erklärung: Nahe dem geografischen Nordpol liegt der magnetische Südpol. Die Feldlinien laufen dort schräg in die Erde hinein, und die Spitze zeigt mit.
 - Link: [../?via=tutor#pol-im-norden](../?via=tutor#pol-im-norden)
 
 ### Aufgabe kompass-am-magnet
 
-- Aufgabe: Du legst einen Kompass dicht neben einen starken Stabmagneten. Die Nadel zeigt nicht mehr nach Norden. Warum?
+- Aufgabe: Dein Kompass liegt auf dem Tisch und zeigt nach Norden. Jetzt legst du den Nordpol eines starken Stabmagneten dicht östlich neben den Kompass. Wohin zeigt die Spitze?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ Das Feld des Magneten ist dort viel stärker als das der Erde, und die Nadel folgt ihm. – Die Nadel folgt immer dem stärkeren Feld an ihrem Ort. Nahe am Magneten ist das sein Feld.
-  - ✗ Der Magnet hat das Magnetfeld der Erde dauerhaft aufgehoben. – Das Feld der Erde bleibt bestehen. Ein kleiner Magnet kann es nicht verändern, nur an seinem Ort übertönen.
-  - ✗ Der Kompass ist durch den Magneten kaputtgegangen und zeigt nie wieder nach Norden. – Ein Kompass zeigt wieder nach Norden, wenn der Magnet weg ist.
-  - ✗ Die Nadel wird vom Nordpol des Magneten immer nach oben gezogen. – Die Nadel dreht sich nach den Feldlinien des Magneten. Die laufen in verschiedene Richtungen.
-- Lösung: Das Feld des Magneten ist dort viel stärker als das der Erde, und die Nadel folgt ihm.
-- Erklärung: Die Nadel zeigt in Richtung des stärksten Feldes an ihrem Ort.
+  - ✓ Nach Westen, vom Magneten weg. – Dicht am Magneten ist sein Feld viel stärker als das der Erde. Sein Nordpol stößt den Nordpol der Nadel ab.
+  - ✗ Nach Osten, zum Magneten hin. – Der Nordpol des Magneten zieht die Spitze nicht an. Die Spitze ist selbst ein Nordpol, und gleiche Pole stoßen sich ab.
+  - ✗ Nach Norden, wie ohne Magnet. – Dicht am Magneten ist sein Feld viel stärker als das Erdfeld. Die Nadel folgt dem stärkeren Feld.
+  - ✗ Nach Süden, quer zum Magneten. – Der Magnet liegt östlich. Sein Feld zieht oder drückt die Nadel in Ost-West-Richtung, nicht nach Süden.
+- Lösung: Nach Westen, vom Magneten weg.
+- Erklärung: Die Nadel folgt dem stärksten Feld an ihrem Ort. Dicht am Magneten ist das sein Feld, und sein Nordpol stößt die Spitze ab.
 - Link: [../?via=tutor#kompass-am-magnet](../?via=tutor#kompass-am-magnet)
 
 ### Aufgabe pole-der-erde
 
-- Aufgabe: Ordne jedem Ort der Erde den Pol des Erdmagneten zu, der dort liegt.
+- Aufgabe: Ordne jedem Ort der Erde zu, wie das Erdfeld dort ist.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
-- Lösung: Am geografischen Nordpol – ein magnetischer Südpol; Am geografischen Südpol – ein magnetischer Nordpol
-- Erklärung: Der Nordpol einer Kompassnadel zeigt zum geografischen Norden. Dort muss ein magnetischer Südpol liegen, denn er zieht den Nordpol der Nadel an.
+- Lösung: Nahe dem geografischen Nordpol – magnetischer Südpol; Nahe dem geografischen Südpol – magnetischer Nordpol; Am Äquator – Feld waagerecht
+- Erklärung: Der Nordpol einer Kompassnadel zeigt zum geografischen Norden. Dort muss ein magnetischer Südpol liegen. Am Äquator läuft das Feld waagerecht vom Süden nach Norden.
 - Link: [../?via=tutor#pole-der-erde](../?via=tutor#pole-der-erde)

@@ -48,21 +48,18 @@
 <p>Erklären, wie ein Transformator Spannungen verändert, und die Spannungen berechnen.</p>
 <h3>Ausprobieren</h3>
 <p>Nach dieser Seite kannst du erklären, wie ein Transformator (kurz Trafo) die Spannung ändert, und die Spannung an der Sekundärspule berechnen. Du kennst die Induktion und weißt, was Wechselspannung ist.</p>
-<p>Das Bild zeigt zwei Spulen auf einem Eisenring. Links liegt die <strong>Primärspule</strong> an der Quelle, rechts liegt die <strong>Sekundärspule</strong> am Voltmeter. Mit den Knöpfen wählst du die Windungen beider Spulen, die Spannung an der Primärspule und die Art der Spannung. Beide Voltmeter sind Zeigergeräte: Die Zahl für den Wert steht nicht da, du liest ihn an der Skala ab. Den Messbereich des unteren Voltmeters stellst du selbst ein: Ist er zu klein, steht der Zeiger am Anschlag. Wie hängt U₂ von den Windungen ab? Was zeigt das Gerät bei Gleichspannung?</p>
-<p>Interaktiv: Zwei Spulen auf einem Eisenring. Die Primärspule (200 Windungen) liegt an 12 V Wechselspannung, die Sekundärspule hat 400 Windungen. Das Voltmeter an der Sekundärspule zeigt 24 V, so viel wie 12 V mal 400 : 200. Bei halb so vielen Windungen wäre es die Hälfte. Schließt man die Primärspule statt dessen an eine Batterie, zeigt das Voltmeter nur im Augenblick des Einschaltens einen kurzen Ausschlag und danach null.</p>
+<p>Stell dir das Ladegerät deines Handys vor: Es steckt in der Steckdose mit 230 V, aber das Handy braucht nur wenige Volt. In vielen Ladegeräten und in jedem Umspannwerk steckt dafür ein Transformator.</p>
+<p>Das Bild zeigt zwei Spulen auf einem Eisenkern. Links liegt die <strong>Primärspule</strong> an der Quelle, rechts liegt die <strong>Sekundärspule</strong> am Voltmeter. Mit den Knöpfen wählst du die Windungen beider Spulen, die Spannung an der Primärspule und die Art der Spannung. Beide Voltmeter sind Zeigergeräte: Die Zahl für den Wert steht nicht da, du liest ihn an der Skala ab. Den Messbereich des unteren Voltmeters stellst du selbst ein: Ist er zu klein, steht der Zeiger am Anschlag. Wie hängt U₂ von den Windungen ab? Was zeigt das Gerät bei Gleichspannung?</p>
+<p>Interaktiv: Zwei Spulen auf einem Eisenkern. Die Primärspule (200 Windungen) liegt an 12 V Wechselspannung, die Sekundärspule hat 400 Windungen. Das Voltmeter an der Sekundärspule zeigt 24 V, so viel wie 12 V mal 400 : 200. Bei halb so vielen Windungen wäre es die Hälfte. Schließt man die Primärspule statt dessen an eine Batterie, zeigt das Voltmeter nur im Augenblick des Einschaltens einen kurzen Ausschlag und danach null.</p>
 <h3>Wie der Transformator rechnet</h3>
-<p>Fließt Wechselstrom durch die Primärspule, entsteht in ihr ein Magnetfeld, das sich ständig ändert. Der Eisenring leitet es durch die Sekundärspule. Dort ändert sich das Feld auch, und es wird eine Spannung induziert: eine Wechselspannung.</p>
+<p>Fließt Wechselstrom durch die Primärspule, entsteht in ihr ein Magnetfeld, das sich ständig ändert. Der Eisenkern leitet es durch die Sekundärspule. Dort ändert sich das Feld auch, und es wird eine Spannung induziert: eine Wechselspannung.</p>
 <p>$U_2 = U_1 \cdot \frac{n_2}{n_1}$</p>
-<p>Dabei sind $n_1$ und $n_2$ die Windungen der Primär- und der Sekundärspule. Die Spannung verhält sich wie die Windungen. Doppelt so viele Windungen auf der Sekundärseite geben doppelt so viel Spannung. Mit weniger Windungen sekundär wird die Spannung kleiner. Ohne Verluste bleibt die Leistung gleich: $U_1 \cdot I_1 = U_2 \cdot I_2$. Hoch transformierte Spannung bedeutet also kleineren Strom.</p>
+<p>Dabei sind $n_1$ und $n_2$ die Windungen der Primär- und der Sekundärspule. Die Spannung verhält sich wie die Windungen. Doppelt so viele Windungen auf der Sekundärseite geben doppelt so viel Spannung. Mit weniger Windungen sekundär wird die Spannung kleiner. Ohne Verluste bleibt die Leistung gleich: $U_1 \cdot I_1 = U_2 \cdot I_2$. Hoch transformierte Spannung bedeutet also kleineren Strom. Der Strom ändert sich im umgekehrten Verhältnis der Windungen: $I_2 = I_1 \cdot \frac{n_1}{n_2}$.</p>
 <p><strong>Merke: Merke</strong></p>
 <p>Ein Trafo arbeitet nur mit Wechselspannung. Bei Gleichspannung ändert sich das Feld nur beim Ein- und Ausschalten, und die Sekundärspannung ist sonst null. Ein Trafo erzeugt keine Energie: Er wandelt nur Spannung und Strom um. Beim Ausschalten gibt es einen kurzen Ausschlag in die andere Richtung. An Gleichspannung zieht die Primärspule dauernd einen großen Strom und wird heiß: Das probierst du nicht aus.</p>
 <h3>Übung</h3>
 <ul>
 <li><p>Aufgabe <code>trafo-sekundaerspannung</code> (unten)</p>
-</li>
-<li><p>Aufgabe <code>trafo-art</code> (unten)</p>
-</li>
-<li><p>Aufgabe <code>trafo-strom-windungen</code> (unten)</p>
 </li>
 <li><p>Aufgabe <code>trafo-messbereich</code> (unten)</p>
 </li>
@@ -73,156 +70,96 @@
 </ul>
 <h3>Aufgabe trafo-sekundaerspannung</h3>
 <ul>
-<li>Aufgabe: „Ein Trafo hat {e.n1} Windungen auf der Primärspule und {e.n2} Windungen auf der Sekundärspule. Er liegt an {e.u1} V Wechselspannung. Welche Spannung liegt an der Sekundärspule?“</li>
-<li>Antwortformat: eine Zahl eintippen (V)</li>
-<li>Tipp der App: „Die Spannung verhält sich wie die Windungen: Wie oft passen {e.n1} Windungen in {e.n2}?“</li>
+<li>Aufgabe: „{e.text}“</li>
+<li>Antwortformat: eine Zahl eintippen</li>
+<li>Tipp der App: „Welche Art Spannung liegt an? Ist eine Spannung, ein Strom oder eine Leistung gefragt? Für jede gilt eine andere Regel auf der Seite.“</li>
 <li>Lösungsweg:<ul>
-<li>$U_2 = U_1 \cdot \frac{n_2}{n_1} = {e.u1}\ \text{V} \cdot \frac{{e.n2}}{{e.n1}} = {answer}\ \text{V}$</li>
+<li>Wechselspannung: $U_2 = U_1 \cdot \frac{n_2}{n_1}$. Gleichspannung, schon eingeschaltet: Das Feld ändert sich nicht, sekundär 0 V.</li>
+<li>Strom ohne Verluste: im umgekehrten Verhältnis, $I_2 = I_1 \cdot \frac{n_1}{n_2}$. Leistung ohne Verluste: sekundär so groß wie primär.</li>
+<li>Hier: {answer} {e.einheit}.</li>
 </ul>
 </li>
 <li>Typische Fehler und was die App sagt:<ul>
-<li>F1: „Du hast die Windungen verkehrt herum eingesetzt. Die Sekundärspannung wächst mit den Windungen der Sekundärspule, also steht n₂ im Zähler.“</li>
-<li>F2: „Die Spannung bleibt nur gleich, wenn beide Spulen gleich viele Windungen haben. Hier sind es verschieden viele.“</li>
+<li>F1: „Prüfe zuerst, was gefragt ist und welche Spannung anliegt. Die Spannung ändert sich wie die Windungen, aber nur bei Wechselspannung. Der Strom ändert sich umgekehrt, und die Leistung bleibt ohne Verluste gleich.“</li>
 </ul>
 </li>
 <li>Link zu Nummer n: <code>../?trafo-sekundaerspannung=n&amp;via=tutor#trafo-sekundaerspannung</code></li>
 <li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
 </ul>
-<pre><code>Nr. | e.n1 | e.n2 | e.u1 | Lösung | F1 | F2
-1 | 100 | 50 | 12 | 6 V (erlaubte Abweichung: 0,05 V) | 24 | 12
-2 | 400 | 200 | 12 | 6 V (erlaubte Abweichung: 0,05 V) | 24 | 12
-3 | 200 | 800 | 24 | 96 V (erlaubte Abweichung: 0,05 V) | 6 | 24
-4 | 100 | 200 | 6 | 12 V (erlaubte Abweichung: 0,05 V) | 3 | 6
-5 | 400 | 600 | 6 | 9 V (erlaubte Abweichung: 0,05 V) | 4 | 6
-6 | 200 | 100 | 12 | 6 V (erlaubte Abweichung: 0,05 V) | 24 | 12
-7 | 400 | 800 | 12 | 24 V (erlaubte Abweichung: 0,05 V) | 6 | 12
-8 | 200 | 50 | 24 | 6 V (erlaubte Abweichung: 0,05 V) | 96 | 24
-9 | 100 | 1200 | 6 | 72 V (erlaubte Abweichung: 0,05 V) | 0,5 | 6
-10 | 200 | 400 | 6 | 12 V (erlaubte Abweichung: 0,05 V) | 3 | 6
-11 | 200 | 300 | 6 | 9 V (erlaubte Abweichung: 0,05 V) | 4 | 6
-12 | 100 | 50 | 24 | 12 V (erlaubte Abweichung: 0,05 V) | 48 | 24
-13 | 200 | 800 | 6 | 24 V (erlaubte Abweichung: 0,05 V) | 1,5 | 6
-14 | 100 | 600 | 6 | 36 V (erlaubte Abweichung: 0,05 V) | 1 | 6
-15 | 100 | 800 | 6 | 48 V (erlaubte Abweichung: 0,05 V) | 0,75 | 6
-16 | 400 | 100 | 24 | 6 V (erlaubte Abweichung: 0,05 V) | 96 | 24
-17 | 200 | 600 | 24 | 72 V (erlaubte Abweichung: 0,05 V) | 8 | 24
-18 | 400 | 300 | 6 | 4,5 V (erlaubte Abweichung: 0,05 V) | 8 | 6
-19 | 200 | 600 | 6 | 18 V (erlaubte Abweichung: 0,05 V) | 2 | 6
-20 | 100 | 300 | 24 | 72 V (erlaubte Abweichung: 0,05 V) | 8 | 24
-21 | 400 | 50 | 24 | 3 V (erlaubte Abweichung: 0,05 V) | 192 | 24
-22 | 400 | 600 | 12 | 18 V (erlaubte Abweichung: 0,05 V) | 8 | 12
-23 | 200 | 1200 | 6 | 36 V (erlaubte Abweichung: 0,05 V) | 1 | 6
-24 | 200 | 400 | 12 | 24 V (erlaubte Abweichung: 0,05 V) | 6 | 12
-25 | 200 | 100 | 6 | 3 V (erlaubte Abweichung: 0,05 V) | 12 | 6
-26 | 400 | 600 | 24 | 36 V (erlaubte Abweichung: 0,05 V) | 16 | 24
-27 | 100 | 400 | 6 | 24 V (erlaubte Abweichung: 0,05 V) | 1,5 | 6
-28 | 400 | 50 | 12 | 1,5 V (erlaubte Abweichung: 0,05 V) | 96 | 12
-29 | 200 | 100 | 24 | 12 V (erlaubte Abweichung: 0,05 V) | 48 | 24
-30 | 200 | 600 | 12 | 36 V (erlaubte Abweichung: 0,05 V) | 4 | 12
-31 | 100 | 300 | 12 | 36 V (erlaubte Abweichung: 0,05 V) | 4 | 12
-32 | 400 | 1200 | 12 | 36 V (erlaubte Abweichung: 0,05 V) | 4 | 12
-33 | 100 | 200 | 24 | 48 V (erlaubte Abweichung: 0,05 V) | 12 | 24
-34 | 200 | 50 | 12 | 3 V (erlaubte Abweichung: 0,05 V) | 48 | 12
-35 | 400 | 1200 | 6 | 18 V (erlaubte Abweichung: 0,05 V) | 2 | 6
-36 | 400 | 200 | 24 | 12 V (erlaubte Abweichung: 0,05 V) | 48 | 24
-37 | 100 | 50 | 6 | 3 V (erlaubte Abweichung: 0,05 V) | 12 | 6
-38 | 400 | 800 | 6 | 12 V (erlaubte Abweichung: 0,05 V) | 3 | 6
-39 | 100 | 800 | 12 | 96 V (erlaubte Abweichung: 0,05 V) | 1,5 | 12
-40 | 400 | 200 | 6 | 3 V (erlaubte Abweichung: 0,05 V) | 12 | 6
-41 | 400 | 800 | 24 | 48 V (erlaubte Abweichung: 0,05 V) | 12 | 24
-42 | 400 | 1200 | 24 | 72 V (erlaubte Abweichung: 0,05 V) | 8 | 24
-43 | 100 | 200 | 12 | 24 V (erlaubte Abweichung: 0,05 V) | 6 | 12
-44 | 400 | 300 | 12 | 9 V (erlaubte Abweichung: 0,05 V) | 16 | 12
-45 | 200 | 800 | 12 | 48 V (erlaubte Abweichung: 0,05 V) | 3 | 12
-46 | 100 | 300 | 6 | 18 V (erlaubte Abweichung: 0,05 V) | 2 | 6
-47 | 100 | 400 | 24 | 96 V (erlaubte Abweichung: 0,05 V) | 6 | 24
-48 | 200 | 400 | 24 | 48 V (erlaubte Abweichung: 0,05 V) | 12 | 24
-49 | 100 | 400 | 12 | 48 V (erlaubte Abweichung: 0,05 V) | 3 | 12
-50 | 400 | 100 | 6 | 1,5 V (erlaubte Abweichung: 0,05 V) | 24 | 6
-51 | 200 | 300 | 12 | 18 V (erlaubte Abweichung: 0,05 V) | 8 | 12
-52 | 400 | 300 | 24 | 18 V (erlaubte Abweichung: 0,05 V) | 32 | 24
-53 | 200 | 300 | 24 | 36 V (erlaubte Abweichung: 0,05 V) | 16 | 24
-54 | 400 | 100 | 12 | 3 V (erlaubte Abweichung: 0,05 V) | 48 | 12
-55 | 200 | 1200 | 12 | 72 V (erlaubte Abweichung: 0,05 V) | 2 | 12
-56 | 200 | 50 | 6 | 1,5 V (erlaubte Abweichung: 0,05 V) | 24 | 6
-57 | 100 | 600 | 12 | 72 V (erlaubte Abweichung: 0,05 V) | 2 | 12
-</code></pre>
-<h3>Aufgabe trafo-art</h3>
-<ul>
-<li>Aufgabe: „Ein Trafo hat {e.n1} Windungen primär und {e.n2} Windungen sekundär. Er liegt an {e.u1} V {e.art} und ist schon eine Weile eingeschaltet. Wie viel Volt zeigt ein Voltmeter an der Sekundärspule?“</li>
-<li>Antwortformat: eine Zahl eintippen (V)</li>
-<li>Tipp der App: „Ein Trafo braucht ein Feld, das sich ändert. Ändert sich das Feld bei dieser Spannung?“</li>
-<li>Lösungsweg:<ul>
-<li>Die Art der Spannung entscheidet: Nur eine Wechselspannung ändert das Feld ständig.</li>
-<li>Hier steht {e.art}. Ein Voltmeter an der Sekundärspule zeigt {answer} V.</li>
-</ul>
-</li>
-<li>Typische Fehler und was die App sagt:<ul>
-<li>F1: „Prüfe zwei Dinge. Ein Trafo arbeitet nur mit Wechselspannung. Bei Gleichspannung ändert sich das Feld nach dem Einschalten nicht mehr. Bei Wechselspannung steht die Windungszahl der Sekundärspule im Zähler.“</li>
-</ul>
-</li>
-<li>Link zu Nummer n: <code>../?trafo-art=n&amp;via=tutor#trafo-art</code></li>
-<li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
-</ul>
-<pre><code>Nr. | e.n1 | e.n2 | e.u1 | e.art | Lösung | F1
-1 | 200 | 100 | 24 | Wechselspannung | 12 V (erlaubte Abweichung: 0,05 V) | 48
-2 | 200 | 100 | 24 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 12
-3 | 100 | 200 | 12 | Wechselspannung | 24 V (erlaubte Abweichung: 0,05 V) | 6
-4 | 400 | 100 | 12 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 3
-5 | 200 | 800 | 6 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 24
-6 | 100 | 200 | 12 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 24
-7 | 100 | 400 | 6 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 24
-8 | 100 | 300 | 6 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 18
-9 | 400 | 200 | 24 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 12
-10 | 200 | 400 | 12 | Gleichspannung (Batterie) | 0 V (erlaubte Abweichung: 0,05 V) | 24
-</code></pre>
-<h3>Aufgabe trafo-strom-windungen</h3>
-<ul>
-<li>Aufgabe: „Ein Trafo ohne Verluste hat {n1} Windungen primär und {n2} Windungen sekundär. Primär fließen {i} A. Welcher Strom fließt sekundär?“</li>
-<li>Antwortformat: eine Zahl eintippen (A)</li>
-<li>Tipp der App: „Mehr Windungen sekundär geben mehr Spannung. Die Leistung bleibt gleich, also wird der Strom kleiner. Um denselben Faktor.“</li>
-<li>Lösungsweg:<ul>
-<li>Die Spannung wächst wie die Windungen: sekundär {n2} zu {n1}. Die Leistung bleibt gleich.</li>
-<li>Also ist der Strom um denselben Faktor kleiner: {i} A mal {n1} geteilt durch {n2} ergibt {answer} A.</li>
-</ul>
-</li>
-<li>Typische Fehler und was die App sagt:<ul>
-<li>F1: „Du hast gedacht, mehr Windungen geben auch mehr Strom. Mehr Windungen geben mehr Spannung, und bei gleicher Leistung dafür weniger Strom.“</li>
-</ul>
-</li>
-<li>Link zu Nummer n: <code>../?trafo-strom-windungen=n&amp;via=tutor#trafo-strom-windungen</code></li>
-<li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt. <code>{answer}</code> ist die Lösung.</li>
-</ul>
-<pre><code>Nr. | n1 | n2 | i | Lösung | F1
-1 | 400 | 100 | 1 | 4 A (erlaubte Abweichung: 0,01 A) | 0,25
-2 | 400 | 50 | 2 | 16 A (erlaubte Abweichung: 0,01 A) | 0,25
-3 | 400 | 50 | 4 | 32 A (erlaubte Abweichung: 0,01 A) | 0,5
-4 | 200 | 50 | 4 | 16 A (erlaubte Abweichung: 0,01 A) | 1
-5 | 100 | 50 | 4 | 8 A (erlaubte Abweichung: 0,01 A) | 2
-6 | 400 | 100 | 2 | 8 A (erlaubte Abweichung: 0,01 A) | 0,5
-7 | 200 | 800 | 2 | 0,5 A (erlaubte Abweichung: 0,01 A) | 8
-8 | 200 | 100 | 1 | 2 A (erlaubte Abweichung: 0,01 A) | 0,5
-9 | 200 | 800 | 1 | 0,25 A (erlaubte Abweichung: 0,01 A) | 4
-10 | 100 | 50 | 1 | 2 A (erlaubte Abweichung: 0,01 A) | 0,5
-11 | 100 | 800 | 4 | 0,5 A (erlaubte Abweichung: 0,01 A) | 32
-12 | 100 | 800 | 2 | 0,25 A (erlaubte Abweichung: 0,01 A) | 16
-13 | 400 | 800 | 4 | 2 A (erlaubte Abweichung: 0,01 A) | 8
-14 | 400 | 800 | 2 | 1 A (erlaubte Abweichung: 0,01 A) | 4
-15 | 200 | 800 | 4 | 1 A (erlaubte Abweichung: 0,01 A) | 16
-16 | 200 | 50 | 1 | 4 A (erlaubte Abweichung: 0,01 A) | 0,25
-17 | 200 | 100 | 4 | 8 A (erlaubte Abweichung: 0,01 A) | 2
-18 | 400 | 50 | 1 | 8 A (erlaubte Abweichung: 0,01 A) | 0,125
-19 | 400 | 800 | 1 | 0,5 A (erlaubte Abweichung: 0,01 A) | 2
-20 | 400 | 100 | 4 | 16 A (erlaubte Abweichung: 0,01 A) | 1
-21 | 100 | 50 | 2 | 4 A (erlaubte Abweichung: 0,01 A) | 1
-22 | 200 | 50 | 2 | 8 A (erlaubte Abweichung: 0,01 A) | 0,5
-23 | 200 | 100 | 2 | 4 A (erlaubte Abweichung: 0,01 A) | 1
+<pre><code>Nr. | e.text | e.einheit | Lösung | F1
+1 | Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 12 (erlaubte Abweichung: 0,01) | 48
+2 | Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 48
+3 | Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 3
+4 | Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 0,5 (erlaubte Abweichung: 0,01) | 2
+5 | Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 1,5 (erlaubte Abweichung: 0,01) | 6
+6 | Ein Trafo ohne Verluste hat 1200 Windungen primär und 300 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 8 (erlaubte Abweichung: 0,01) | 0,5
+7 | Ein Trafo hat 400 Windungen primär und 1200 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 690
+8 | Ein Trafo ohne Verluste hat 100 Windungen primär und 50 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 115 (erlaubte Abweichung: 0,01) | 57,5
+9 | Ein Trafo ohne Verluste hat 100 Windungen primär und 400 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 0,5 (erlaubte Abweichung: 0,01) | 8
+10 | Ein Trafo ohne Verluste hat 600 Windungen primär und 200 Windungen sekundär. Primär liegen 24 V an, und es fließen 1 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 24 (erlaubte Abweichung: 0,01) | 8
+11 | Ein Trafo ohne Verluste hat 100 Windungen primär und 300 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 115 (erlaubte Abweichung: 0,01) | 345
+12 | Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 36 (erlaubte Abweichung: 0,01) | 4
+13 | Ein Trafo hat 100 Windungen primär und 400 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 48 (erlaubte Abweichung: 0,01) | 3
+14 | Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 115 (erlaubte Abweichung: 0,01) | 230
+15 | Ein Trafo ohne Verluste hat 100 Windungen primär und 200 Windungen sekundär. Primär liegen 24 V an, und es fließen 1 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 24 (erlaubte Abweichung: 0,01) | 48
+16 | Ein Trafo hat 200 Windungen primär und 50 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 57,5 (erlaubte Abweichung: 0,01) | 920
+17 | Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 57,5 (erlaubte Abweichung: 0,01) | 920
+18 | Ein Trafo ohne Verluste hat 600 Windungen primär und 200 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 24 (erlaubte Abweichung: 0,01) | 8
+19 | Ein Trafo ohne Verluste hat 100 Windungen primär und 50 Windungen sekundär. Primär liegen 230 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 460 (erlaubte Abweichung: 0,01) | 230
+20 | Ein Trafo hat 100 Windungen primär und 50 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 115 (erlaubte Abweichung: 0,01) | 460
+21 | Ein Trafo ohne Verluste hat 300 Windungen primär und 100 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 3 (erlaubte Abweichung: 0,01) | 0,33
+22 | Ein Trafo ohne Verluste hat 200 Windungen primär und 600 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 115 (erlaubte Abweichung: 0,01) | 345
+23 | Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an einer 12-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 3
+24 | Ein Trafo ohne Verluste hat 100 Windungen primär und 500 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 0,6 (erlaubte Abweichung: 0,01) | 15
+25 | Ein Trafo hat 300 Windungen primär und 100 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 2
+26 | Ein Trafo hat 200 Windungen primär und 50 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 6
+27 | Ein Trafo ohne Verluste hat 200 Windungen primär und 100 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 1 (erlaubte Abweichung: 0,01) | 0,25
+28 | Ein Trafo ohne Verluste hat 100 Windungen primär und 300 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 18 (erlaubte Abweichung: 0,01) | 54
+29 | Ein Trafo hat 100 Windungen primär und 500 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 120
+30 | Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 72 (erlaubte Abweichung: 0,01) | 8
+31 | Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 72 (erlaubte Abweichung: 0,01) | 8
+32 | Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 2 (erlaubte Abweichung: 0,01) | 0,12
+33 | Ein Trafo ohne Verluste hat 200 Windungen primär und 100 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 24 (erlaubte Abweichung: 0,01) | 12
+34 | Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 12 (erlaubte Abweichung: 0,01) | 0,75
+35 | Ein Trafo ohne Verluste hat 1200 Windungen primär und 300 Windungen sekundär. Primär liegen 24 V an, und es fließen 1 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 24 (erlaubte Abweichung: 0,01) | 6
+36 | Ein Trafo hat 1200 Windungen primär und 300 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 3 (erlaubte Abweichung: 0,01) | 48
+37 | Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 4 (erlaubte Abweichung: 0,01) | 0,25
+38 | Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 18 (erlaubte Abweichung: 0,01) | 4,5
+39 | Ein Trafo ohne Verluste hat 200 Windungen primär und 50 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 2 (erlaubte Abweichung: 0,01) | 0,12
+40 | Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär liegen 230 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 460 (erlaubte Abweichung: 0,01) | 115
+41 | Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 690
+42 | Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 48 (erlaubte Abweichung: 0,01) | 12
+43 | Ein Trafo ohne Verluste hat 400 Windungen primär und 100 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 8 (erlaubte Abweichung: 0,01) | 0,5
+44 | Ein Trafo hat 600 Windungen primär und 200 Windungen sekundär. Er liegt an 6 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 2 (erlaubte Abweichung: 0,01) | 18
+45 | Ein Trafo ohne Verluste hat 200 Windungen primär und 50 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 8 (erlaubte Abweichung: 0,01) | 0,5
+46 | Ein Trafo hat 100 Windungen primär und 500 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 120 (erlaubte Abweichung: 0,01) | 4,8
+47 | Ein Trafo hat 300 Windungen primär und 100 Windungen sekundär. Er liegt an einer 24-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 8
+48 | Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an 6 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 18 (erlaubte Abweichung: 0,01) | 2
+49 | Ein Trafo ohne Verluste hat 600 Windungen primär und 200 Windungen sekundär. Primär fließen 0,5 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 1,5 (erlaubte Abweichung: 0,01) | 0,17
+50 | Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 6 (erlaubte Abweichung: 0,01) | 24
+51 | Ein Trafo ohne Verluste hat 1200 Windungen primär und 300 Windungen sekundär. Primär fließen 1 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 4 (erlaubte Abweichung: 0,01) | 0,25
+52 | Ein Trafo hat 200 Windungen primär und 600 Windungen sekundär. Er liegt an einer 12-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 36
+53 | Ein Trafo hat 100 Windungen primär und 300 Windungen sekundär. Er liegt an 230 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 690 (erlaubte Abweichung: 0,01) | 76,67
+54 | Ein Trafo ohne Verluste hat 200 Windungen primär und 100 Windungen sekundär. Primär fließen 2 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 4 (erlaubte Abweichung: 0,01) | 1
+55 | Ein Trafo ohne Verluste hat 100 Windungen primär und 500 Windungen sekundär. Primär liegen 12 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 24 (erlaubte Abweichung: 0,01) | 120
+56 | Ein Trafo ohne Verluste hat 100 Windungen primär und 400 Windungen sekundär. Primär fließen 3 A. Welcher Strom fließt sekundär? Gib das Ergebnis in Ampere (A) an. | A | 0,75 (erlaubte Abweichung: 0,01) | 12
+57 | Ein Trafo hat 300 Windungen primär und 100 Windungen sekundär. Er liegt an einer 12-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 4
+58 | Ein Trafo ohne Verluste hat 400 Windungen primär und 1200 Windungen sekundär. Primär liegen 6 V an, und es fließen 3 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 18 (erlaubte Abweichung: 0,01) | 54
+59 | Ein Trafo ohne Verluste hat 200 Windungen primär und 600 Windungen sekundär. Primär liegen 230 V an, und es fließen 2 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 460 (erlaubte Abweichung: 0,01) | 1380
+60 | Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 12
+61 | Ein Trafo hat 200 Windungen primär und 100 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 115
+62 | Ein Trafo hat 200 Windungen primär und 50 Windungen sekundär. Er liegt an 12 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 3 (erlaubte Abweichung: 0,01) | 48
+63 | Ein Trafo hat 100 Windungen primär und 50 Windungen sekundär. Er liegt an 24 V Wechselspannung. Welche Spannung liegt an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 12 (erlaubte Abweichung: 0,01) | 48
+64 | Ein Trafo hat 100 Windungen primär und 200 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 460
+65 | Ein Trafo hat 100 Windungen primär und 400 Windungen sekundär. Er liegt an einer 6-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 24
+66 | Ein Trafo hat 100 Windungen primär und 400 Windungen sekundär. Er liegt an einer 230-V-Gleichspannung und ist schon eine Weile eingeschaltet. Welche Spannung zeigt ein Voltmeter an der Sekundärspule? Gib das Ergebnis in Volt (V) an. | V | 0 (erlaubte Abweichung: 0,01) | 920
+67 | Ein Trafo ohne Verluste hat 100 Windungen primär und 500 Windungen sekundär. Primär liegen 230 V an, und es fließen 0,5 A. Welche Leistung gibt die Sekundärspule ab? Gib das Ergebnis in Watt (W) an. | W | 115 (erlaubte Abweichung: 0,01) | 575
 </code></pre>
 <h3>Aufgabe trafo-messbereich</h3>
 <ul>
-<li>Aufgabe: „Eine Schülerin misst die Sekundärspannung eines Trafos. Er hat {e.n1} Windungen primär und {e.n2} Windungen sekundär und liegt an {e.u1} V Wechselspannung. Welchen Messbereich stellt sie am Voltmeter ein, damit der Zeiger nicht am Anschlag steht und möglichst weit ausschlägt?“</li>
+<li>Aufgabe: „Eine Schülerin misst die Sekundärspannung eines Trafos. Er hat {e.n1} Windungen primär und {e.n2} Windungen sekundär und liegt an {e.u1} V Wechselspannung. Welchen Messbereich stellt sie am Voltmeter ein, damit der Wert auf die Skala passt und der Zeiger möglichst weit ausschlägt?“</li>
 <li>Antwortformat: eine Antwort wählen</li>
-<li>Tipp der App: „Rechne zuerst die Sekundärspannung aus. Der Messbereich muss mindestens so groß sein, aber möglichst nicht größer.“</li>
+<li>Tipp der App: „Rechne zuerst die Sekundärspannung aus. Der Messbereich ist der größte Wert der Skala: Er muss mindestens so groß sein wie die Spannung, aber möglichst nicht größer.“</li>
 <li>Lösungsweg:<ul>
 <li>Die Sekundärspannung ist {e.u1} V mal {e.n2} geteilt durch {e.n1}, also {e.u2} V.</li>
 <li>Der kleinste Messbereich, der {e.u2} V zeigt, ist {e.bereich}.</li>
@@ -232,63 +169,73 @@
 <li>Aufgaben nach Nummer: die Werte für <code>{…}</code>, die Lösung und was bei den Fehlern herauskommt. Ein Fehler ohne Spalte hat keinen festen Wert; die Meldung der App sagt, ob er vorliegt.</li>
 </ul>
 <pre><code>Nr. | e.n1 | e.n2 | e.u1 | e.u2 | e.bereich | Zur Wahl | Lösung
-1 | 400 | 100 | 6 | 1,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-2 | 400 | 50 | 24 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-3 | 100 | 200 | 6 | 12 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-4 | 400 | 300 | 6 | 4,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-5 | 200 | 400 | 24 | 48 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-6 | 100 | 50 | 6 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-7 | 200 | 300 | 12 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-8 | 200 | 1200 | 6 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-9 | 100 | 400 | 6 | 24 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-10 | 400 | 600 | 24 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-11 | 400 | 300 | 12 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-12 | 100 | 1200 | 6 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-13 | 100 | 600 | 12 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-14 | 400 | 200 | 24 | 12 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-15 | 200 | 600 | 6 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-16 | 400 | 200 | 6 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-17 | 400 | 1200 | 12 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-18 | 200 | 50 | 24 | 6 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-19 | 200 | 50 | 6 | 1,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-20 | 400 | 100 | 12 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-21 | 100 | 200 | 12 | 24 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-22 | 200 | 1200 | 12 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-23 | 100 | 50 | 24 | 12 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-24 | 200 | 400 | 12 | 24 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-25 | 400 | 1200 | 24 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-26 | 200 | 100 | 12 | 6 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-27 | 100 | 200 | 24 | 48 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-28 | 400 | 800 | 12 | 24 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-29 | 100 | 300 | 6 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-30 | 400 | 50 | 12 | 1,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-31 | 200 | 600 | 24 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-32 | 200 | 800 | 12 | 48 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-33 | 200 | 100 | 6 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-34 | 400 | 800 | 24 | 48 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-35 | 200 | 50 | 12 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-36 | 200 | 100 | 24 | 12 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-37 | 100 | 300 | 24 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-38 | 400 | 600 | 12 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-39 | 400 | 600 | 6 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-40 | 200 | 300 | 6 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-41 | 100 | 800 | 12 | 96 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-42 | 400 | 800 | 6 | 12 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-43 | 100 | 600 | 6 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-44 | 400 | 300 | 24 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-45 | 200 | 800 | 24 | 96 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-46 | 200 | 600 | 12 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-47 | 200 | 400 | 6 | 12 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
-48 | 100 | 300 | 12 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-49 | 400 | 1200 | 6 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-50 | 100 | 50 | 12 | 6 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-51 | 200 | 300 | 24 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-52 | 100 | 400 | 12 | 48 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-53 | 200 | 800 | 6 | 24 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
-54 | 100 | 400 | 24 | 96 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
-55 | 100 | 800 | 6 | 48 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
-56 | 400 | 200 | 12 | 6 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
-57 | 400 | 100 | 24 | 6 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+1 | 150 | 300 | 9 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+2 | 600 | 400 | 12 | 8 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+3 | 300 | 100 | 24 | 8 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+4 | 600 | 1200 | 4 | 8 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+5 | 400 | 1200 | 15 | 45 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+6 | 150 | 100 | 24 | 16 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+7 | 600 | 400 | 3 | 2 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+8 | 150 | 600 | 18 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+9 | 50 | 1200 | 3 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+10 | 600 | 150 | 18 | 4,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+11 | 200 | 100 | 9 | 4,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+12 | 300 | 600 | 15 | 30 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+13 | 600 | 1200 | 15 | 30 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+14 | 100 | 600 | 9 | 54 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+15 | 100 | 150 | 6 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+16 | 100 | 300 | 15 | 45 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+17 | 100 | 400 | 4 | 16 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+18 | 200 | 100 | 6 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+19 | 150 | 600 | 4 | 16 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+20 | 600 | 200 | 6 | 2 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+21 | 150 | 100 | 3 | 2 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+22 | 600 | 300 | 18 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+23 | 100 | 50 | 36 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+24 | 50 | 200 | 9 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+25 | 200 | 800 | 18 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+26 | 50 | 200 | 15 | 60 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+27 | 400 | 150 | 24 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+28 | 600 | 400 | 15 | 10 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+29 | 150 | 50 | 3 | 1 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+30 | 200 | 600 | 12 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+31 | 600 | 300 | 4 | 2 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+32 | 200 | 300 | 12 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+33 | 600 | 300 | 15 | 7,5 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+34 | 400 | 200 | 36 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+35 | 300 | 1200 | 15 | 60 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+36 | 300 | 600 | 4 | 8 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+37 | 200 | 800 | 9 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+38 | 300 | 150 | 6 | 3 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+39 | 150 | 100 | 15 | 10 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+40 | 100 | 50 | 18 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+41 | 100 | 400 | 18 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+42 | 200 | 50 | 36 | 9 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+43 | 300 | 800 | 24 | 64 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+44 | 600 | 800 | 3 | 4 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+45 | 100 | 200 | 15 | 30 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+46 | 50 | 200 | 18 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+47 | 200 | 150 | 18 | 13,5 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+48 | 600 | 150 | 6 | 1,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+49 | 150 | 200 | 12 | 16 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+50 | 600 | 300 | 9 | 4,5 | 6 V | 6 V; 12 V; 24 V; 48 V; 96 V | 6 V
+51 | 200 | 100 | 36 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+52 | 600 | 800 | 6 | 8 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+53 | 600 | 800 | 24 | 32 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+54 | 400 | 800 | 36 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+55 | 50 | 600 | 3 | 36 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+56 | 100 | 600 | 15 | 90 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+57 | 600 | 1200 | 36 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+58 | 50 | 300 | 15 | 90 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+59 | 100 | 300 | 18 | 54 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+60 | 50 | 150 | 18 | 54 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+61 | 150 | 300 | 36 | 72 | 96 V | 6 V; 12 V; 24 V; 48 V; 96 V | 96 V
+62 | 400 | 800 | 4 | 8 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+63 | 300 | 150 | 15 | 7,5 | 12 V | 6 V; 12 V; 24 V; 48 V; 96 V | 12 V
+64 | 100 | 150 | 12 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+65 | 150 | 400 | 12 | 32 | 48 V | 6 V; 12 V; 24 V; 48 V; 96 V | 48 V
+66 | 300 | 600 | 9 | 18 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
+67 | 150 | 800 | 3 | 16 | 24 V | 6 V; 12 V; 24 V; 48 V; 96 V | 24 V
 </code></pre>
 <h3>Aufgabe trafo-batterie</h3>
 <ul>
@@ -317,7 +264,7 @@
 </ul>
 </li>
 <li>Lösung: Sie hat die Spulen vertauscht, denn U₂ müsste 18 V sein.</li>
-<li>Erklärung: Das Verhältnis der Spannungen muss dem Verhältnis der Windungen entsprechen. Hier fehlt das Dreifache.</li>
+<li>Erklärung: Das Verhältnis der Spannungen muss dem Verhältnis der Windungen entsprechen. Sekundär sind dreimal so viele Windungen, also müsste U₂ dreimal so groß sein wie U₁: 18 V.</li>
 <li>Link: <a href="../?via=tutor#trafo-fehler">../?via=tutor#trafo-fehler</a></li>
 </ul>
 </main>
