@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "strand": "physik/elektrizitaetslehre",
+  "recapSkip": true,
+  "pages": [
+    {
+      "path": "magnete/permanentmagnete/",
+      "title": "Permanentmagnete",
+      "competencies": [
+        "permanentmagnete"
+      ]
+    },
+    {
+      "path": "magnete/elementarmagnete-modell/",
+      "title": "Das Modell der Elementarmagnete",
+      "competencies": [
+        "elementarmagnete-modell"
+      ]
+    },
+    {
+      "path": "magnete/magnetfeld-feldlinien/",
+      "title": "Magnetfeld und Feldlinien",
+      "competencies": [
+        "magnetfeld-feldlinien"
+      ]
+    },
+    {
+      "path": "magnete/erdmagnetfeld-kompass/",
+      "title": "Erdmagnetfeld und Kompass",
+      "competencies": [
+        "erdmagnetfeld-kompass"
+      ]
+    },
+    {
+      "path": "strom-magnetismus/das-brauchst-du/",
+      "title": "Das brauchst du hier",
+      "recap": "physik/einfacher-stromkreis"
+    },
+    {
+      "path": "strom-magnetismus/magnetwirkung-strom/",
+      "title": "Magnetwirkung des Stroms",
+      "competencies": [
+        "magnetwirkung-strom"
+      ]
+    },
+    {
+      "path": "spule-motor/magnetfeld-spule/",
+      "title": "Magnetfeld einer Spule",
+      "competencies": [
+        "magnetfeld-spule"
+      ]
+    },
+    {
+      "path": "spule-motor/elektromotor/",
+      "title": "Elektromotor",
+      "competencies": [
+        "elektromotor"
+      ]
+    },
+    {
+      "path": "induktion/das-brauchst-du/",
+      "title": "Das brauchst du hier",
+      "recap": [
+        "physik/spannung",
+        "physik/gleich-wechselstrom",
+        "physik/elektrische-leistung"
+      ]
+    },
+    {
+      "path": "induktion/elektromagnetische-induktion/",
+      "title": "Elektromagnetische Induktion",
+      "competencies": [
+        "elektromagnetische-induktion"
+      ]
+    },
+    {
+      "path": "induktion/generator/",
+      "title": "Generator",
+      "competencies": [
+        "generator"
+      ]
+    },
+    {
+      "path": "induktion/transformator/",
+      "title": "Transformator",
+      "competencies": [
+        "transformator"
+      ]
+    },
+    {
+      "path": "induktion/stromversorgung/",
+      "title": "Stromversorgung",
+      "competencies": [
+        "stromversorgung"
+      ]
+    }
+  ]
+}
